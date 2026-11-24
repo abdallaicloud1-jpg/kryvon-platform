@@ -8,7 +8,7 @@
 </style></head><body><div class="shell">
 <header class="top"><div class="brand">KRYVON <small>OWNER CONTROL CENTER · ABDULLAH AYMAN</small></div><div class="topActions"><a class="btn" href="/">واجهة المتجر ↗</a><button class="btn" id="logoutBtn">تسجيل الخروج</button></div></header>
 <section id="loginView" class="login"><h1>دخول المالك</h1><p class="muted">لوحة الإدارة منفصلة ومحمية بصلاحية admin.</p><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn" style="width:100%">تسجيل الدخول</button><p class="hint" id="loginMsg" role="status"></p></section>
-<section id="appView" class="hidden"><div class="layout"><aside class="side"><h3>إدارة KRYVON</h3><button class="active" data-page="overview">نظرة عامة</button><button data-page="services">الخدمات والأسعار</button><button data-page="categories">الأقسام</button><button data-page="orders">الطلبات</button><button data-page="deposits">طلبات شحن الرصيد</button><button data-page="accounting">المحاسبة والأرباح</button><button data-page="customers">العملاء</button><button data-page="promotions">إعلانات وعروض الواجهة</button><button data-page="settings">إعدادات المتجر</button><button data-page="providers">ربط API المزودين</button></aside><main class="main" id="content"><div class="empty">جارٍ التحميل…</div></main></div></section>
+<section id="appView" class="hidden"><div class="layout"><aside class="side"><h3>إدارة KRYVON</h3><button class="active" data-page="overview">نظرة عامة</button><button data-page="services">الخدمات والأسعار</button><button data-page="categories">الأقسام</button><button data-page="orders">الطلبات</button><button data-page="deposits">طلبات شحن الرصيد</button><button data-page="accounting">المحاسبة والأرباح</button><button data-page="customers">العملاء</button><button data-page="telegram">ربط تيليجرام</button><button data-page="promotions">إعلانات وعروض الواجهة</button><button data-page="settings">إعدادات المتجر</button><button data-page="providers">ربط API المزودين</button></aside><main class="main" id="content"><div class="empty">جارٍ التحميل…</div></main></div></section>
 <div class="footer">KRYVON · لوحة المالك الخاصة بعبدالله أيمن · FOUNDER &amp; OWNER: ABDULLAH AYMAN</div></div><div class="toast" id="toast"></div>
 <script>
 (()=>{const URL='https://jdvhiavdpscimbndmygd.supabase.co',KEY='sb_publishable_SL2GK8lz9nqfKxACPE8VoQ_8kGK2oL6',db=window.supabase.createClient(URL,KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let session=null,profile=null,categories=[],services=[],page='overview',settings={};
@@ -37,6 +37,22 @@ if(p==='customers'){
  $$('[data-order-status]').forEach(sel=>sel.onchange=async()=>{let z=await db.from('orders').update({status:sel.value,updated_at:new Date().toISOString()}).eq('id',sel.dataset.orderStatus);if(z.error){toast(err(z.error));return}toast('تم تحديث حالة الطلب')});
  }
  return
+}
+if(p==='telegram'){
+ e.innerHTML='<div class="toolbar"><div><h2 class="sectionTitle">إدارة ربط تيليجرام</h2><div class="hint">إدارة حسابات العملاء المرتبطة ببوت KRYVON وتفعيل استقبال تحديثات البوت.</div></div><button class="btn primary" id="setupTelegramWebhook">تفعيل اتصال البوت</button></div><div class="notice">يجب تفعيل الاتصال مرة واحدة. بعد ذلك يستطيع العميل ربط حسابه من لوحة حسابه، وستصل أكواد تسجيل الدخول إلى المحادثة المرتبطة.</div><div id="telegramWebhookResult" class="hint"></div><div class="toolbar"><h3>الحسابات المرتبطة</h3><button class="btn" id="reloadTelegramLinks">تحديث القائمة</button></div><div id="telegramLinksTable"><div class="empty">جارٍ تحميل الروابط…</div></div>';
+ const table=$('#telegramLinksTable');
+ async function loadTelegramLinks(){
+  table.innerHTML='<div class="empty">جارٍ تحميل الروابط…</div>';
+  const r=await db.functions.invoke('kryvon-telegram',{body:{action:'admin_list_links'}});
+  if(r.error){let msg=r.error.message;try{if(r.error.context?.clone){let x=await r.error.context.clone().json();msg=x.error||msg}}catch(_){}table.innerHTML='<div class="empty">'+esc(msg)+'</div>';return}
+  const links=r.data?.links||[];
+  if(!links.length){table.innerHTML='<div class="empty">لا توجد حسابات مرتبطة بتيليجرام حتى الآن.</div>';return}
+  table.innerHTML='<div class="tablewrap"><table><thead><tr><th>العميل</th><th>البريد الإلكتروني</th><th>حساب تيليجرام</th><th>تاريخ الربط</th><th>الإجراء</th></tr></thead><tbody>'+links.map(x=>'<tr><td>'+esc(x.full_name||'—')+'</td><td>'+esc(x.email||x.user_id)+'</td><td>'+(x.telegram_username?'@'+esc(x.telegram_username):esc(x.telegram_first_name||'حساب مرتبط'))+'</td><td>'+new Date(x.linked_at).toLocaleString('ar-EG')+'</td><td><button class="btn danger small" data-admin-telegram-unlink="'+esc(x.user_id)+'">إلغاء الربط</button></td></tr>').join('')+'</tbody></table></div>';
+  $('[data-admin-telegram-unlink]').forEach(b=>b.onclick=async()=>{if(!confirm('هل تريد إلغاء ربط تيليجرام لهذا العميل؟'))return;b.disabled=true;const z=await db.functions.invoke('kryvon-telegram',{body:{action:'admin_unlink',user_id:b.dataset.adminTelegramUnlink}});b.disabled=false;if(z.error){toast(err(z.error));return}toast('تم إلغاء الربط');loadTelegramLinks()});
+ }
+ $('#reloadTelegramLinks').onclick=loadTelegramLinks;
+ $('#setupTelegramWebhook').onclick=async()=>{const b=$('#setupTelegramWebhook');b.disabled=true;b.textContent='جارٍ تفعيل الاتصال…';$('#telegramWebhookResult').textContent='جارٍ إعداد Webhook والتحقق من استجابة تيليجرام…';const r=await db.functions.invoke('kryvon-telegram',{body:{action:'setup_webhook'}});b.disabled=false;b.textContent='تفعيل اتصال البوت';if(r.error){let msg=r.error.message;try{if(r.error.context?.clone){let x=await r.error.context.clone().json();msg=x.error||msg}}catch(_){}$('#telegramWebhookResult').textContent='تعذر التفعيل: '+msg;return}$('#telegramWebhookResult').textContent='تم تفعيل Webhook بنجاح. عنوان الاتصال: '+(r.data?.webhook_url||'تم إعداده')+' · حالة تيليجرام: '+(r.data?.webhook_info?.url?'متصل':'يرجى مراجعة الحالة');toast('تم تفعيل اتصال بوت تيليجرام')};
+ await loadTelegramLinks();return
 }
 if(p==='promotions'){
  let promos=Array.isArray(settings.promotions)?settings.promotions.map(x=>({...x})):[];
