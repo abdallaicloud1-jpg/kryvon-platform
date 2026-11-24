@@ -107,22 +107,77 @@ if(p==='promotions'){
  drawVideoFrame(0,'ENGINEERED FOR WHAT’S NEXT','SMART SERVICES · CLEAR CONTROL');
  $('#createPromoVideo').onclick=async()=>{
   const btn=$('#createPromoVideo'),statusEl=$('#videoStatus'),download=$('#downloadPromoVideo'),preview=$('#videoPreview');
-  if(!window.MediaRecorder||!canvas.captureStream){statusEl.textContent='المتصفح الحالي لا يدعم تصدير الفيديو. جرّب Chrome أو Edge على الكمبيوتر.';return}
-  btn.disabled=true;download.classList.add('hidden');preview.classList.add('hidden');statusEl.textContent='جارٍ إنشاء الفيديو…';
-  const duration=Number($('#videoDuration').value)||10,title=$('#videoTitle').value.trim(),subtitle=$('#videoSubtitle').value.trim();
-  const template=$('#videoTemplate').value;
-  if(template==='launch'&&!title)$('#videoTitle').value='INTRODUCING OUR NEW SERVICE';
-  if(template==='support'&&!title)$('#videoTitle').value='WE ARE HERE TO HELP';
-  const stream=canvas.captureStream(30);let mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
-  if(!mime){stream.getTracks().forEach(t=>t.stop());btn.disabled=false;statusEl.textContent='لا يوجد ترميز فيديو مدعوم في هذا المتصفح.';return}
-  let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000})}catch(ex){stream.getTracks().forEach(t=>t.stop());btn.disabled=false;statusEl.textContent='تعذر بدء التسجيل: '+err(ex);return}
-  const chunks=[];recorder.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
-  recorder.onerror=ev=>{statusEl.textContent='حدث خطأ أثناء إنشاء الفيديو.';btn.disabled=false;stream.getTracks().forEach(t=>t.stop())};
-  recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob);preview.src=url;preview.classList.remove('hidden');download.href=url;download.download='kryvon-promo-'+Date.now()+'.webm';download.classList.remove('hidden');statusEl.textContent='تم إنشاء الفيديو بنجاح ('+(blob.size/1024/1024).toFixed(1)+' MB). حمّله ثم ارفعه إلى استضافة ملفات عامة لاستخدامه في الإعلان.';btn.disabled=false};
-  let start=performance.now(),raf=0;recorder.start(250);
-  const frame=now=>{const t=(now-start)/1000;drawVideoFrame(t,title,subtitle);if(t<duration&&recorder.state==='recording')raf=requestAnimationFrame(frame);else if(recorder.state==='recording')recorder.stop()};
-  raf=requestAnimationFrame(frame);
- };
+  if(!window.MediaRecorder||typeof canvas.captureStream!=='function'){
+    statusEl.textContent='المتصفح الحالي لا يدعم تصدير الفيديو. استخدم Chrome أو Edge على الكمبيوتر.';
+    return;
+  }
+  btn.disabled=true;download.classList.add('hidden');preview.classList.add('hidden');
+  statusEl.textContent='جارٍ تجهيز الفيديو…';
+  const duration=Math.max(6,Math.min(15,Number($('#videoDuration').value)||10));
+  const title=$('#videoTitle').value.trim()||'ENGINEERED FOR WHAT’S NEXT';
+  const subtitle=$('#videoSubtitle').value.trim()||'SMART SERVICES · CLEAR CONTROL';
+  let stream=null,recorder=null,raf=0,stopTimer=0,startedAt=0,finished=false;
+  const cleanup=()=>{
+    if(stopTimer)clearTimeout(stopTimer);
+    if(raf)cancelAnimationFrame(raf);
+    if(stream)stream.getTracks().forEach(track=>{try{track.stop()}catch(_){}});
+    btn.disabled=false;
+  };
+  const finish=(message)=>{
+    if(finished)return;
+    finished=true;
+    cleanup();
+    statusEl.textContent=message;
+  };
+  try{
+    drawVideoFrame(0,title,subtitle);
+    stream=canvas.captureStream(30);
+    const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+    if(!mime)throw new Error('المتصفح لا يوفر ترميز WebM مدعومًا.');
+    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4000000});
+    const chunks=[];
+    recorder.ondataavailable=event=>{if(event.data&&event.data.size>0)chunks.push(event.data)};
+    recorder.onerror=event=>{
+      const reason=event.error?.message||'خطأ غير معروف من مسجل الفيديو';
+      try{if(recorder.state!=='inactive')recorder.stop()}catch(_){}
+      finish('فشل إنشاء الفيديو: '+reason);
+    };
+    recorder.onstop=()=>{
+      if(finished)return;
+      const blob=new Blob(chunks,{type:mime});
+      if(!blob.size){finish('انتهى التسجيل لكن الملف الناتج فارغ. جرّب مرة أخرى أو استخدم Chrome/Edge.');return}
+      const url=URL.createObjectURL(blob);
+      preview.src=url;preview.classList.remove('hidden');
+      download.href=url;download.download='kryvon-promo-'+Date.now()+'.webm';download.classList.remove('hidden');
+      finish('تم إنشاء الفيديو بنجاح ('+(blob.size/1024/1024).toFixed(1)+' MB). يمكنك معاينته ثم تحميله.');
+    };
+    recorder.onstart=()=>{statusEl.textContent='جارٍ تسجيل الحركة…'};
+    recorder.start(500);
+    startedAt=performance.now();
+    const renderFrame=now=>{
+      if(finished||!recorder||recorder.state!=='recording')return;
+      const elapsed=(now-startedAt)/1000;
+      try{drawVideoFrame(elapsed,title,subtitle)}catch(error){
+        try{recorder.stop()}catch(_){}
+        finish('تعذر رسم أحد إطارات الفيديو: '+(error.message||error));
+        return;
+      }
+      if(elapsed<duration)raf=requestAnimationFrame(renderFrame);
+    };
+    raf=requestAnimationFrame(renderFrame);
+    // Stop independently of requestAnimationFrame so background-tab throttling cannot leave the recorder running forever.
+    stopTimer=setTimeout(()=>{
+      if(recorder&&recorder.state==='recording'){
+        statusEl.textContent='جارٍ إنهاء ملف الفيديو…';
+        try{recorder.requestData()}catch(_){}
+        try{recorder.stop()}catch(error){finish('تعذر إنهاء التسجيل: '+(error.message||error))}
+      }
+    },duration*1000+700);
+  }catch(error){
+    if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(_){}}
+    finish('تعذر إنشاء الفيديو: '+(error.message||String(error)));
+  }
+ };;
  return
 }if(p==='settings'){e.innerHTML='<h2>إعدادات المتجر وبيانات استلام المدفوعات</h2><div class="formgrid"><div class="field"><label>العملة الافتراضية</label><select id="defaultCurrency"><option>USDT</option><option>EGP</option></select></div><div class="field"><label>سعر 1 USDT بالجنيه</label><input id="rate" type="number" step="0.01" value="'+(settings.usdt_to_egp??'')+'"></div><div class="field"><label>نص الإعلان</label><input id="announcement" value="'+esc(settings.announcement_text||'')+'"></div><div class="field"><label>تنسيق بطاقات الخدمات للعملاء</label><select id="catalogLayout"><option value="grid3">شبكة 3×3</option><option value="cards">بطاقات كبيرة تحت بعضها</option><option value="list">عرض أفقي بتفاصيل</option></select></div><div class="field"><label>وضع الصيانة</label><select id="maintenance"><option value="false">إيقاف</option><option value="true">تشغيل</option></select></div><div class="field"><label>Vodafone Cash</label><input id="depVodafone" value="'+esc(settings.deposit_vodafone_cash||'')+'"></div><div class="field"><label>Orange Cash</label><input id="depOrange" value="'+esc(settings.deposit_orange_cash||'')+'"></div><div class="field"><label>Etisalat Cash</label><input id="depEtisalat" value="'+esc(settings.deposit_etisalat_cash||'')+'"></div><div class="field"><label>WE Pay</label><input id="depWe" value="'+esc(settings.deposit_we_pay||'')+'"></div><div class="field"><label>InstaPay</label><input id="depInstapay" value="'+esc(settings.deposit_instapay||'')+'"></div><div class="field"><label>USDT TRC20 Address</label><input id="depTrc20" value="'+esc(settings.deposit_trc20_address||'')+'"></div></div><div class="notice">أدخل بيانات الاستلام بنفسك. لا توجد أرقام أو عناوين افتراضية مضافة.</div><button class="btn primary" id="saveSettings">حفظ الإعدادات</button>';$('#defaultCurrency').value=settings.default_currency||'USDT';$('#maintenance').value=String(!!settings.maintenance_mode);$('#catalogLayout').value=settings.catalog_layout||'grid3';$('#saveSettings').onclick=async()=>{let patch={default_currency:$('#defaultCurrency').value,usdt_to_egp:$('#rate').value===''?null:Number($('#rate').value),announcement_text:$('#announcement').value,maintenance_mode:$('#maintenance').value==='true',catalog_layout:$('#catalogLayout').value,deposit_vodafone_cash:$('#depVodafone').value.trim()||null,deposit_orange_cash:$('#depOrange').value.trim()||null,deposit_etisalat_cash:$('#depEtisalat').value.trim()||null,deposit_we_pay:$('#depWe').value.trim()||null,deposit_instapay:$('#depInstapay').value.trim()||null,deposit_trc20_address:$('#depTrc20').value.trim()||null,updated_at:new Date().toISOString()},r=await db.from('site_settings').update(patch).eq('id',true);toast(r.error?err(r.error):'تم حفظ الإعدادات');if(!r.error)settings={...settings,...patch}};return}
 if(p==='providers'){let r=await db.from('provider_integrations').select('*,services(name,name_ar)').order('created_at',{ascending:false});let providers=r.data||[];e.innerHTML='<h2>ربط API مزودي الخدمة</h2><div class="notice">تقدر تحفظ بيانات المزود وربطه بالخدمة هنا. مفاتيح API السرية لا تُخزن في المتصفح؛ ستُضاف لاحقًا كأسرار على الخادم. التوجيه التلقائي لا يعمل قبل إعداد واختبار Edge Function وربط وثائق المزود.</div><div class="formgrid"><div class="field"><label>اسم المزود</label><input id="providerName" placeholder="Provider name"></div><div class="field"><label>رابط API الأساسي</label><input id="providerUrl" type="url" placeholder="https://api.provider.example"></div><div class="field"><label>نوع الخدمة المسموح ربطها</label><select id="providerType"><option value="diagnostics">فحص وتشخيص</option><option value="official_support">دعم رسمي مصرح</option></select></div><div class="field"><label>الخدمة المرتبطة</label><select id="providerService"><option value="">اختر خدمة</option>'+services.map(s=>'<option value="'+s.id+'">'+esc(s.name_ar||s.name)+'</option>').join('')+'</select></div></div><div class="field"><label>ملاحظات الربط</label><textarea id="providerNotes" placeholder="صيغة الطلب، طريقة التحقق، حالات الرد..."></textarea></div><button class="btn primary" id="saveProvider">حفظ بيانات المزود</button><h3 style="margin-top:24px">المزودون المسجلون</h3><div class="tablewrap"><table><thead><tr><th>المزود</th><th>الخدمة</th><th>النوع</th><th>الحالة</th><th></th></tr></thead><tbody>'+providers.map(v=>'<tr><td>'+esc(v.provider_name)+'<div class="hint">'+esc(v.base_url)+'</div></td><td>'+esc(v.services?.name_ar||v.services?.name||'غير مربوط')+'</td><td>'+esc(v.integration_type)+'</td><td><span class="pill"><i class="dot '+(v.is_enabled?'on':'')+'"></i>'+(v.is_enabled?'مفعل':'مسودة — غير متصل')+'</span></td><td><button class="btn small danger" data-delete-provider="'+v.id+'">حذف</button></td></tr>').join('')+'</tbody></table></div><div class="hint" style="margin-top:12px">لا يوجد إرسال آلي للطلبات حاليًا. بعد تزويدنا بوثائق API الرسمية للخدمة المصرح بها، نضيف معالجة الطلبات والردود على الخادم فقط.</div>';$('#saveProvider').onclick=async()=>{let name=$('#providerName').value.trim(),url=$('#providerUrl').value.trim();if(!name||!url.toLowerCase().startsWith('https://')){toast('أدخل اسم المزود ورابط HTTPS صحيح');return}let row={provider_name:name,base_url:url,service_id:$('#providerService').value||null,integration_type:$('#providerType').value,notes:$('#providerNotes').value.trim(),is_enabled:false,created_by:session.user.id,updated_at:new Date().toISOString()};let x=await db.from('provider_integrations').insert(row);if(x.error){toast(err(x.error));return}toast('تم حفظ بيانات المزود كمسودة آمنة بدون مفاتيح سرية');render('providers')};$$('[data-delete-provider]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف بيانات هذا المزود؟'))return;let x=await db.from('provider_integrations').delete().eq('id',b.dataset.deleteProvider);if(x.error)toast(err(x.error));else{toast('تم الحذف');render('providers')}});return}
