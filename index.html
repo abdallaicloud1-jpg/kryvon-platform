@@ -84,7 +84,7 @@ function renderFilters(){
  $('#backCategories').textContent=lang==='ar'?'← العودة إلى الأقسام':'← Back to categories';$('#backCategories').onclick=()=>{let current=categories.find(x=>x.id===category);category=current?.parent_category_id||'all';renderFilters();renderServices()};$('#backCategories').classList.toggle('hidden',category==='all');
 }
 function renderServices(){
- const grid=$('#serviceGrid'),cg=$('#categoryCards'),search=$('#serviceSearch')?.value.trim().toLowerCase()||'';grid.classList.toggle('catalog-layout-list',(settings.catalog_layout||'grid3')==='list');grid.classList.toggle('catalog-layout-grid3',(settings.catalog_layout||'grid3')==='grid3');
+ const grid=$('#serviceGrid'),cg=$('#categoryCards'),search=$('#serviceSearch')?.value.trim().toLowerCase()||'';grid.classList.toggle('catalog-layout-list',(settings.catalog_layout||'grid3')==='list');grid.classList.toggle('catalog-layout-grid3',(settings.catalog_layout||'grid3')==='grid3');grid.classList.toggle('catalog-layout-cards',(settings.catalog_layout||'grid3')==='cards');
  if(category==='all'&&search){
   const matches=services.filter(s=>[s.name,s.name_ar,s.description,s.description_ar].some(v=>(v||'').toLowerCase().includes(search)));
   cg.classList.remove('hidden');grid.classList.remove('hidden');$('#backCategories').classList.add('hidden');
