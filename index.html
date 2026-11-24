@@ -93,7 +93,7 @@ async function authSubmit(){
  if(mode==='signup'&&password.length<8){$('#authMessage').textContent='كلمة المرور يجب ألا تقل عن 8 أحرف.';return}
  b.disabled=true;b.textContent='جارٍ المعالجة…';
  if(mode==='signup'){
-  const r=await db.auth.signUp({email,password,options:{data:{full_name:name}}});b.disabled=false;b.textContent=t('createAccount');
+  const r=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:'https://kryvon-platform.vercel.app/'} });b.disabled=false;b.textContent=t('createAccount');
   if(r.error){$('#authMessage').textContent=r.error.message;return}
   if(!r.data.session){$('#authMessage').textContent=t('emailSent');return}
   $('#authModal').classList.remove('show');await refresh();toast('تم إنشاء الحساب بنجاح. اربط تيليجرام من لوحة حسابك قبل تسجيل الخروج.');return;
