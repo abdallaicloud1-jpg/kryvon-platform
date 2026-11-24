@@ -1,14 +1,13 @@
 # KRYVON — Official Launch Plan
 
-Last reviewed: 2026-11-24  
-Owner: Abdullah Ayman  
-Production: https://kryvon-platform.vercel.app/  
+Last reviewed: 2026-11-24
+Production: https://kryvon-platform.vercel.app/
 Admin: https://kryvon-platform.vercel.app/admin.html
 
 This is the working launch checklist. A task is complete only after it has been tested and verified. Do not announce a fixed public launch date until all critical launch gates are closed.
 
 ## Status key
-- [x] Implemented and verified
+- [x] Implemented and verified at the stated level
 - [ ] Not yet completed or not yet verified
 - [!] Critical launch blocker / decision required
 
@@ -18,50 +17,58 @@ This is the working launch checklist. A task is complete only after it has been 
 - [x] Public visitors can browse the catalog without signing in.
 - [x] Login is required for account actions and order submission.
 - [x] Support contact is displayed in the storefront.
-- [x] USDT is configured as the default currency; EGP remains supported.
+- [x] EGP is the current default display currency and remains owner-changeable; USDT is supported.
+- [x] Separate USDT and EGP customer wallet balances are implemented.
 - [x] Unknown provider costs remain NULL rather than being treated as zero profit.
-- [x] Admin order/deposit/provider action selectors were corrected in production.
+- [x] Owner order/deposit/provider action selectors were corrected in production.
 - [ ] Test every owner action end-to-end using the real owner session.
 - [ ] Test category/service create, edit, status toggle, and delete/archive behavior.
 - [ ] Verify every customer-facing edit appears correctly in Arabic and English.
 
 ### A2. Accounts and access
-- [ ] Test registration, sign-in, sign-out, password reset, and email confirmation.
+- [x] Telegram linking and OTP login flow are implemented in Supabase Edge Function `kryvon-telegram` v4.
+- [x] Owner Telegram OTP login was confirmed working by the owner.
+- [ ] Test customer registration, sign-in, sign-out, password reset, and email confirmation.
 - [ ] Verify Supabase redirect URLs and email delivery using a test account.
 - [ ] Verify customer, owner, and admin permissions.
-- [ ] Implement and test Telegram account linking and two-factor authentication.
+- [ ] Test Telegram linking and OTP login end-to-end with a dedicated customer account.
 - [ ] Review owner account protection and session management.
 
 ### A3. Wallet and payments — critical
-- [x] Adopt separate USDT and EGP wallets per customer; no automatic currency conversion.
-- [x] Replace the one-wallet-per-user key with a composite (user_id, currency) key and backfill missing zero-balance currency rows.
-- [!] Decide whether service orders debit the wallet automatically at submission, and define cancellation/refund behavior.
-- [x] Implement currency-isolated wallet credits, owner adjustments, and deposit approvals transactionally.
-- [ ] Implement and test service-order debit/refund behavior (separate launch blocker).
+- [x] Separate currency wallets per customer; no automatic conversion between wallet balances.
+- [x] Currency-isolated wallet credits, owner adjustments, and deposit approvals are implemented transactionally.
+- [x] Database order creation rejects services with NULL prices.
+- [x] Direct client INSERT access to the orders table is revoked; authenticated customers use the guarded order RPC.
+- [x] Order creation now inserts the order, debits the matching-currency wallet, and writes the debit ledger entry in one database transaction.
+- [x] Insufficient balance causes the order operation to fail and roll back instead of leaving an unpaid order.
+- [ ] Run a successful order/debit test with a dedicated funded test account.
+- [ ] Test insufficient balance and confirm no order or debit remains.
+- [ ] Define and implement cancellation/refund behavior before paid orders are accepted.
 - [ ] Test approved, rejected, duplicate, and repeated deposit-review requests.
 - [ ] Verify payment receiving destinations and ownership before publishing them.
-- [ ] Verify the USDT/EGP rate source and store the rate snapshot used for each conversion.
+- [ ] Implement and verify payment gateway processing and signed/verified webhooks.
 - [ ] Run a complete test: deposit → wallet credit → order debit → completion/cancellation → refund if applicable.
 - [ ] Keep real-money payment acceptance disabled until all payment tests pass.
 
 ### A4. Services and provider integrations
 - [ ] Review the active catalog and confirm canonical categories.
 - [ ] Review service names, descriptions, display prices, and availability.
+- [ ] Set prices for the 207 services currently missing a price; do not invent values.
 - [ ] Enter and verify provider cost for each service intended for sale.
 - [ ] Add provider API documentation and credentials through server-side secrets only.
 - [ ] Implement provider request/response handling and callback verification.
 - [ ] Test success, failure, timeout, duplicate callback, and retry scenarios.
-- [ ] Keep any service without a verified execution path clearly marked unavailable or manual.
+- [ ] Keep any service without a verified execution path unavailable or clearly marked manual.
 
 ### A5. Security, reliability, and quality
-- [!] Review the five Supabase SECURITY DEFINER function warnings. Preserve admin-only behavior; do not simply revoke authenticated execution until the admin UI is migrated and tested.
-- [ ] Move privileged database operations behind a safe non-exposed boundary or narrow authenticated wrappers, with explicit authorization checks.
-- [ ] Enable leaked-password protection in Supabase Auth settings.
+- [!] Review the Supabase SECURITY DEFINER warnings. The customer order RPC is intentionally callable by authenticated users, but it derives the customer identity from auth.uid(), locks the service row, and performs the wallet operation atomically. Review the remaining privileged functions individually; do not blindly revoke functions used by the owner console.
 - [ ] Review RLS policies, grants, exposed schemas, and browser-side secrets.
+- [ ] Enable leaked-password protection in Supabase Auth settings.
 - [ ] Test owner console and customer journeys on desktop and mobile.
 - [ ] Add automated end-to-end tests for registration, orders, deposits, and owner actions.
 - [ ] Check backups and recovery procedure.
 - [ ] Check production runtime errors and performance before and after launch.
+- [ ] Add error monitoring and a documented incident/rollback procedure.
 
 ### A6. Legal and launch operations
 - [ ] Publish Terms of Service.
@@ -74,9 +81,9 @@ This is the working launch checklist. A task is complete only after it has been 
 
 ## Track B — Marketing and audience growth
 
-### B1. Teaser phase — start now
-- [ ] Publish the first KRYVON teaser image and approved teaser copy on Facebook.
-- [ ] Pin the teaser post to the Facebook page.
+### B1. Teaser phase
+- [ ] Publish approved KRYVON teaser material.
+- [ ] Pin the teaser post to the official page.
 - [ ] Reply to comments and collect genuine questions and interest.
 - [ ] Track reach, engagement, shares, messages, and profile visits.
 
@@ -98,8 +105,8 @@ This is the working launch checklist. A task is complete only after it has been 
 - [ ] Prepare launch video, feature posts, FAQs, and support response templates.
 - [ ] Define a test advertising budget and campaign audience.
 - [ ] Test tracking links and conversion measurement.
-- [ ] Start with a controlled campaign; compare cost per qualified lead and registration.
-- [ ] Scale spend only when service delivery, support capacity, and unit economics are proven.
+- [ ] Start with a controlled campaign; compare cost per qualified inquiry and registration.
+- [ ] Scale only when service delivery, support capacity, and unit economics are proven.
 
 ## Launch gates — all must pass
 1. No known critical security issue affecting customer accounts, wallet balances, or owner actions.
@@ -111,12 +118,11 @@ This is the working launch checklist. A task is complete only after it has been 
 
 ## Marketing measurement
 Track weekly:
-- Facebook reach and engagement
+- Reach and engagement
 - Link clicks and landing-page visits
 - Qualified inquiries and registrations
 - First successful order
 - Completed orders and repeat customers
-- Advertising spend and cost per qualified registration
 - Support response time and unresolved issues
 
 Do not treat likes or impressions alone as evidence of commercial success.
