@@ -43,6 +43,7 @@ Migration files are stored under `supabase/migrations/` and should be applied in
 Recent migrations:
 - `202611240004_restore_usdt_default_and_null_unknown_order_costs.sql`
 - `202611240005_index_provider_and_deposit_foreign_keys.sql`
+- `20261124190000_multi_currency_customer_wallets.sql`
 
 ## Not yet ready for public commercial launch
 - Real payment gateway processing and verified payment webhooks.
@@ -51,7 +52,7 @@ Recent migrations:
 - Customer support ticketing and operational SLA.
 - Telegram notifications and two-factor authentication integration.
 - Automated end-to-end tests for signup, order creation, deposit review, and owner workflows.
-- Verified current USDT/EGP rate source and final payment receiving details.
+- Verified final payment receiving details.
 - Production legal pages: terms, privacy, refund/cancellation policy, and service-specific disclosures.
 - Custom company domain, analytics, SEO metadata review, and launch monitoring.
 
