@@ -40,8 +40,9 @@ Counts change as the owner edits the catalog and customers begin using the store
 ## Database migrations
 Migration files are stored under `supabase/migrations/` and should be applied in order. The connected Supabase project has the core platform, security, nested category, catalog, provider integration, and 2026-11-24 currency/cost-snapshot migrations recorded.
 
-Latest migration:
+Recent migrations:
 - `202611240004_restore_usdt_default_and_null_unknown_order_costs.sql`
+- `202611240005_index_provider_and_deposit_foreign_keys.sql`
 
 ## Not yet ready for public commercial launch
 - Real payment gateway processing and verified payment webhooks.
