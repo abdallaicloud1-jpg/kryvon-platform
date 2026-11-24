@@ -7,7 +7,7 @@
 .serviceEditOverlay{position:fixed;inset:0;z-index:20000;background:rgba(2,7,18,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.serviceEditDialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#14243b,#0b1423);border:1px solid #345273;border-radius:20px;padding:22px;box-shadow:0 30px 100px #000b}.serviceEditDialog h2{margin:0}.serviceEditDialog .toolbar{margin-top:0}
 </style></head><body><div class="shell">
 <header class="top"><div class="brand">KRYVON <small>OWNER CONTROL CENTER · ABDULLAH AYMAN</small></div><div class="topActions"><a class="btn" href="/">واجهة المتجر ↗</a><button class="btn" id="logoutBtn">تسجيل الخروج</button></div></header>
-<section id="loginView" class="login"><h1>دخول المالك</h1><p class="muted">لوحة الإدارة منفصلة ومحمية بصلاحية admin.</p><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn" style="width:100%">تسجيل الدخول</button><p class="hint" id="loginMsg" role="status"></p></section>
+<section id="loginView" class="login"><h1>دخول المالك</h1><p class="muted">لوحة الإدارة منفصلة ومحمية بصلاحية admin.</p><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn" style="width:100%">إرسال كود تيليجرام</button><div id="ownerOtpWrap" class="hidden"><div class="field"><label>كود تيليجرام المكوّن من 6 أرقام</label><input id="ownerOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div><button class="btn primary" id="ownerVerifyBtn" style="width:100%">تأكيد الكود والدخول</button></div><p class="hint" id="loginMsg" role="status"></p></section>
 <section id="appView" class="hidden"><div class="layout"><aside class="side"><h3>إدارة KRYVON</h3><button class="active" data-page="overview">نظرة عامة</button><button data-page="services">الخدمات والأسعار</button><button data-page="categories">الأقسام</button><button data-page="orders">الطلبات</button><button data-page="deposits">طلبات شحن الرصيد</button><button data-page="accounting">المحاسبة والأرباح</button><button data-page="customers">العملاء</button><button data-page="activity">سجل العمليات</button><button data-page="telegram">ربط تيليجرام</button><button data-page="promotions">إعلانات وعروض الواجهة</button><button data-page="settings">إعدادات المتجر</button><button data-page="providers">ربط API المزودين</button></aside><main class="main" id="content"><div class="empty">جارٍ التحميل…</div></main></div></section>
 <div class="footer">KRYVON · لوحة المالك الخاصة بعبدالله أيمن · FOUNDER &amp; OWNER: ABDULLAH AYMAN</div></div><div class="toast" id="toast"></div>
 <script>
@@ -295,7 +295,37 @@ function categoryEditor(c={}){
  e.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-$('#loginBtn').onclick=async()=>{let email=$('#email').value.trim(),password=$('#password').value;$('#loginBtn').disabled=true;$('#loginMsg').textContent='جارٍ التحقق…';let r=await db.auth.signInWithPassword({email,password});$('#loginBtn').disabled=false;if(r.error){$('#loginMsg').textContent=err(r.error);return}await gate(r.data.session)};
-$('#password').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});$('#logoutBtn').onclick=async()=>{await db.auth.signOut();gate(null)};$$('[data-page]').forEach(b=>b.onclick=()=>render(b.dataset.page));db.auth.onAuthStateChange((event,s)=>{session=s;if(event==='SIGNED_OUT'){profile=null;$('#loginView').classList.remove('hidden');$('#appView').classList.add('hidden');}});(async()=>{let r=await db.auth.getSession();await gate(r.data.session)})();
+let pendingOwnerAuth=null;
+async function ownerFunctionCall(body){
+ const r=await db.functions.invoke('kryvon-telegram',{body});
+ if(r.error){let message=r.error.message;try{if(r.error.context?.clone){const x=await r.error.context.clone().json();message=x.error||message}}catch(_){}return {error:message}}
+ if(r.data?.error)return {error:r.data.error};
+ return {data:r.data};
+}
+$('#loginBtn').onclick=async()=>{
+ const email=$('#email').value.trim(),password=$('#password').value;
+ if(!email||!password){$('#loginMsg').textContent='أدخل البريد الإلكتروني وكلمة المرور.';return}
+ $('#loginBtn').disabled=true;$('#loginMsg').textContent='جارٍ التحقق وإرسال كود المالك…';
+ const r=await ownerFunctionCall({action:'login_start',email,password});
+ $('#loginBtn').disabled=false;
+ if(r.error){$('#loginMsg').textContent=r.error;return}
+ pendingOwnerAuth={email,password,pending_token:r.data.pending_token};
+ $('#ownerOtpWrap').classList.remove('hidden');$('#loginBtn').textContent='إعادة طلب الكود';$('#loginMsg').textContent='تم إرسال كود تحقق إلى تيليجرام المرتبط بحساب المالك. أدخل الكود لإكمال الدخول.';
+ $('#ownerOtp').focus();
+};
+$('#ownerVerifyBtn').onclick=async()=>{
+ if(!pendingOwnerAuth){$('#loginMsg').textContent='ابدأ تسجيل الدخول من جديد.';return}
+ const code=$('#ownerOtp').value.trim();if(!/^\\d{6}$/.test(code)){ $('#loginMsg').textContent='أدخل كودًا مكوّنًا من 6 أرقام.';return}
+ const b=$('#ownerVerifyBtn');b.disabled=true;$('#loginMsg').textContent='جارٍ تأكيد الكود…';
+ const r=await ownerFunctionCall({action:'login_verify',email:pendingOwnerAuth.email,password:pendingOwnerAuth.password,pending_token:pendingOwnerAuth.pending_token,code});
+ b.disabled=false;
+ if(r.error){$('#loginMsg').textContent=r.error;return}
+ const s=await db.auth.setSession({access_token:r.data.session.access_token,refresh_token:r.data.session.refresh_token});
+ if(s.error){$('#loginMsg').textContent=s.error.message;return}
+ pendingOwnerAuth=null;$('#password').value='';$('#ownerOtpWrap').classList.add('hidden');$('#loginBtn').textContent='إرسال كود تيليجرام';$('#loginMsg').textContent='تم التحقق بنجاح.';
+ await gate(s.data.session);
+};
+$('#password').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});
+$('#ownerOtp')?.addEventListener('keydown',e=>{if(e.key==='Enter')$('#ownerVerifyBtn').click()});$('#logoutBtn').onclick=async()=>{await db.auth.signOut();gate(null)};$$('[data-page]').forEach(b=>b.onclick=()=>render(b.dataset.page));db.auth.onAuthStateChange((event,s)=>{session=s;if(event==='SIGNED_OUT'){profile=null;$('#loginView').classList.remove('hidden');$('#appView').classList.add('hidden');}});(async()=>{let r=await db.auth.getSession();await gate(r.data.session)})();
 })();
 </script></body></html>
