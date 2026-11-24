@@ -309,17 +309,21 @@ $('#loginBtn').onclick=async()=>{
  const r=await ownerFunctionCall({action:'login_start',email,password});
  $('#loginBtn').disabled=false;
  if(r.error){$('#loginMsg').textContent=r.error;return}
+ if(!r.data?.pending_token){$('#loginMsg').textContent='لم يتم إنشاء طلب تحقق صالح. أعد المحاولة.';return}
  pendingOwnerAuth={email,password,pending_token:r.data.pending_token};
- $('#ownerOtpWrap').classList.remove('hidden');$('#loginBtn').textContent='إعادة طلب الكود';$('#loginMsg').textContent='تم إرسال كود تحقق إلى تيليجرام المرتبط بحساب المالك. أدخل الكود لإكمال الدخول.';
+ $('#ownerOtpWrap').classList.remove('hidden');$('#loginBtn').textContent='إعادة إرسال الكود';$('#ownerVerifyBtn').textContent='تأكيد الكود والدخول';$('#loginMsg').textContent='تم إرسال كود تحقق إلى تيليجرام المرتبط بحساب المالك. أدخل الكود لإكمال الدخول.';
  $('#ownerOtp').focus();
 };
 $('#ownerVerifyBtn').onclick=async()=>{
  if(!pendingOwnerAuth){$('#loginMsg').textContent='ابدأ تسجيل الدخول من جديد.';return}
- const code=$('#ownerOtp').value.trim();if(!/^\\d{6}$/.test(code)){ $('#loginMsg').textContent='أدخل كودًا مكوّنًا من 6 أرقام.';return}
- const b=$('#ownerVerifyBtn');b.disabled=true;$('#loginMsg').textContent='جارٍ تأكيد الكود…';
- const r=await ownerFunctionCall({action:'login_verify',email:pendingOwnerAuth.email,password:pendingOwnerAuth.password,pending_token:pendingOwnerAuth.pending_token,code});
- b.disabled=false;
- if(r.error){$('#loginMsg').textContent=r.error;return}
+ const code=$('#ownerOtp').value.replace(/\\s/g,'').trim();if(!/^\d{6}$/.test(code)){ $('#loginMsg').textContent='أدخل كودًا صحيحًا مكوّنًا من 6 أرقام.';$('#ownerOtp').focus();return}
+ const b=$('#ownerVerifyBtn');b.disabled=true;b.textContent='جارٍ التحقق…';$('#loginMsg').textContent='جارٍ تأكيد الكود…';
+ let r;
+ try { r=await ownerFunctionCall({action:'login_verify',email:pendingOwnerAuth.email,password:pendingOwnerAuth.password,pending_token:pendingOwnerAuth.pending_token,code}); }
+ catch(e) { r={error:e?.message||'تعذر الاتصال بخدمة التحقق.'}; }
+ b.disabled=false;b.textContent='تأكيد الكود والدخول';
+ if(r.error){$('#loginMsg').textContent=r.error;$('#ownerOtp').focus();return}
+ if(!r.data?.session?.access_token||!r.data?.session?.refresh_token){$('#loginMsg').textContent='استجابة التحقق غير مكتملة. أعد إرسال الكود وحاول مرة أخرى.';return}
  const s=await db.auth.setSession({access_token:r.data.session.access_token,refresh_token:r.data.session.refresh_token});
  if(s.error){$('#loginMsg').textContent=s.error.message;return}
  pendingOwnerAuth=null;$('#password').value='';$('#ownerOtpWrap').classList.add('hidden');$('#loginBtn').textContent='إرسال كود تيليجرام';$('#loginMsg').textContent='تم التحقق بنجاح.';
