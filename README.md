@@ -1,35 +1,65 @@
 # KRYVON Platform
 
-ENGINEERED FOR WHAT'S NEXT.
+**ENGINEERED FOR WHAT'S NEXT**  
+Founded and owned by Abdullah Ayman.
+
+## Production
+- Store: https://kryvon-platform.vercel.app/
+- Owner console: https://kryvon-platform.vercel.app/admin.html
+- Hosting: Vercel, connected to GitHub branch `main`; pushes trigger production deployments.
 
 ## Stack
-Static HTML/CSS/JavaScript frontend, Supabase Auth and PostgreSQL with Row Level Security, Vercel hosting, GitHub source control.
+- Static HTML/CSS/JavaScript frontend
+- Supabase Auth and PostgreSQL with Row Level Security
+- Vercel hosting and GitHub source control
 
-## Implemented foundation
-- Bilingual English/Arabic UI with RTL support and responsive layout.
-- Customer signup/login using Supabase Auth and its email-confirmation flow.
-- Public bilingual catalog with category filters, service availability states, and owner-managed prices/descriptions.
-- Customer profile, order history, and wallet balance view (read-only).
-- Owner console UI for service editing, order status updates, customer list, default currency and FX settings.
-- USDT/EGP currency display; conversion remains unavailable until the owner sets a valid current rate.
-- Order creation uses a database trigger to enforce the current service price, currency, and exchange-rate snapshot; customers cannot choose their own order amount or status.
-- Admin-only RLS policies, private authorization helper, and protection against self-promoting a customer profile to admin.
+## Current implemented foundation
+- Arabic/English storefront with RTL support and responsive layout.
+- Public catalog browsing without requiring sign-in; authentication is required for account actions and order submission.
+- Supabase customer registration, sign-in, email confirmation flow, and password reset.
+- Owner-only console with role verification for catalog, categories, orders, deposit requests, customers, settings, promotions, accounting, and provider records.
+- Owner-managed bilingual categories and service names, descriptions, prices, costs, and availability.
+- Customer profile, order history, wallet balance view, and manual wallet deposit requests.
+- USDT is the configured default display currency; EGP is supported with a configured conversion rate that must be verified before launch.
+- Order creation derives service name, current price, currency, and exchange-rate snapshots from the database rather than trusting client-submitted prices.
+- Provider cost and profit snapshots remain NULL when no provider cost is configured; unknown costs are not silently treated as zero.
+- Admin-only database policies and server-side authorization checks; no Supabase service-role key is used in browser code.
+- Support contact is published through the WhatsApp support links.
+
+## Current catalog / operational snapshot
+Database snapshot checked on 2026-11-24:
+- 291 service records.
+- 28 active category records (including nested carrier categories).
+- 291 services currently marked active/available.
+- Provider cost has not yet been entered for the current service catalog.
+- No customer orders or wallet deposit requests were present at the time of the snapshot.
+- No provider integrations were registered and no Supabase Edge Functions were deployed at the time of the snapshot.
+
+Counts change as the owner edits the catalog and customers begin using the store.
 
 ## Database migrations
-Apply in filename order:
-- supabase/migrations/202611240001_kryvon_platform_foundation.sql
-- supabase/migrations/202611240002_catalog_localization_and_rls_cleanup.sql
+Migration files are stored under `supabase/migrations/` and should be applied in order. The connected Supabase project has the core platform, security, nested category, catalog, provider integration, and 2026-11-24 currency/cost-snapshot migrations recorded.
 
-Both migrations have been applied to the connected Supabase project.
+Latest migration:
+- `202611240004_restore_usdt_default_and_null_unknown_order_costs.sql`
 
-## Owner setup still required
-The only existing profile currently has the customer role. Verify which Auth account is the owner, then promote only that verified account to admin in Supabase SQL Editor:
-UPDATE public.profiles SET role='admin' WHERE id='<verified-auth-user-uuid>';
+## Not yet ready for public commercial launch
+- Real payment gateway processing and verified payment webhooks.
+- Automated provider API execution and callbacks; provider records are currently drafts only.
+- Complete provider cost entry and price validation for all published services.
+- Customer support ticketing and operational SLA.
+- Telegram notifications and two-factor authentication integration.
+- Automated end-to-end tests for signup, order creation, deposit review, and owner workflows.
+- Verified current USDT/EGP rate source and final payment receiving details.
+- Production legal pages: terms, privacy, refund/cancellation policy, and service-specific disclosures.
+- Custom company domain, analytics, SEO metadata review, and launch monitoring.
 
-Set the current USDT/EGP exchange rate in the owner console. Enable leaked-password protection in Supabase Auth and confirm the production redirect URL for email verification.
-
-## Catalog status
-Seven safe categories are present. Four starter services are currently published; their existing EGP prices are starter values, not verified prices from another provider. Populate the rest of the final catalog and confirm every price before opening the store to customers. Services that bypass device/account security controls are intentionally excluded; use official diagnostics, account recovery and authorized support instead.
-
-## Not yet enabled
-Real-money deposits/withdrawals, payment gateway webhooks, professional assignment/payout workflows, external service-provider integrations, scheduled security monitoring, push notifications, and Android/iOS apps require additional provider setup and testing. No Supabase service-role key is used in browser code.
+## Owner launch checklist
+1. Verify the current USDT/EGP rate and payment receiving destinations.
+2. Review the 28 categories and remove/archive only confirmed duplicates.
+3. Enter a real provider cost for every service intended for sale.
+4. Test the full customer journey with a dedicated test account.
+5. Test every owner action using the actual owner account.
+6. Configure and test email redirect URLs, password protection settings, and stronger owner authentication.
+7. Add official provider API documentation and credentials using server-side secrets only.
+8. Complete policies and legal review before accepting real payments.
