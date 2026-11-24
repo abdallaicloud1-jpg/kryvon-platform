@@ -102,7 +102,7 @@ async function authSubmit(){
   const code=$('#authTelegramOtp')?.value.trim()||'';
   const r=await telegramCall({action:'login_verify',email:pendingModalAuth.email,password:pendingModalAuth.password,pending_token:pendingModalAuth.pending_token,code});
   b.disabled=false;b.textContent='تأكيد كود تيليجرام';
-  if(r.error){$('#authMessage').textContent=r.error;return}
+  if(r.error){$('#authMessage').textContent=r.error;if(r.error.includes('غير مرتبط بتيليجرام'))offerTelegramEnrollment('#authMessage',email);return}
   const s=await db.auth.setSession({access_token:r.data.session.access_token,refresh_token:r.data.session.refresh_token});
   if(s.error){$('#authMessage').textContent=s.error.message;return}
   pendingModalAuth=null;$('#authModal').classList.remove('show');await refresh();toast('تم التحقق وتسجيل الدخول بنجاح');return;
@@ -155,6 +155,12 @@ async function telegramCall(body){
  if(error){let message=error.message||'تعذر الاتصال بخدمة تيليجرام';try{if(error.context?.clone){const payload=await error.context.clone().json();message=payload.error||message}}catch(_){}return {error:message}}
  if(data?.error)return {error:data.error};
  return {data:data||{}};
+}
+function offerTelegramEnrollment(containerSelector,email){
+ const host=$(containerSelector);if(!host||!email)return;
+ let wrap=$(containerSelector+'Recovery');if(!wrap){wrap=document.createElement('div');wrap.id=containerSelector.replace('#','')+'Recovery';wrap.style.marginTop='12px';host.after(wrap)}
+ wrap.innerHTML='<button type="button" class="btn primary" id="sendEnrollmentEmail">إرسال رابط دخول آمن إلى البريد</button><p class="sub" style="margin-top:8px">لأن الحساب غير مرتبط بتيليجرام، سنرسل رابط دخول إلى بريدك المؤكد. افتحه على نفس الجهاز لإكمال ربط تيليجرام.</p>';
+ $('#sendEnrollmentEmail').onclick=async()=>{const b=$('#sendEnrollmentEmail');b.disabled=true;b.textContent='جارٍ الإرسال…';const x=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:'https://kryvon-platform.vercel.app/'}});b.disabled=false;b.textContent='إرسال رابط دخول آمن إلى البريد';wrap.querySelector('p').textContent=x.error?x.error.message:'تم إرسال رابط الدخول إلى بريدك. افتحه ثم أكمل ربط تيليجرام من الشاشة التي ستظهر.'};
 }
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2800)}
 function money(n,c){return n==null?'—':new Intl.NumberFormat(lang==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2}).format(Number(n))+' '+c}
@@ -237,7 +243,7 @@ $('#langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';setLang();if(session)dashb
   const code=$('#gateTelegramOtp')?.value.trim()||'';
   const r=await telegramCall({action:'login_verify',email:pendingGateAuth.email,password:pendingGateAuth.password,pending_token:pendingGateAuth.pending_token,code});
   b.disabled=false;b.textContent='تأكيد كود تيليجرام';
-  if(r.error){$('#gateMessage').textContent=r.error;return}
+  if(r.error){$('#gateMessage').textContent=r.error;if(r.error.includes('غير مرتبط بتيليجرام'))offerTelegramEnrollment('#gateMessage',email);return}
   const s=await db.auth.setSession({access_token:r.data.session.access_token,refresh_token:r.data.session.refresh_token});
   if(s.error){$('#gateMessage').textContent=s.error.message;return}
   pendingGateAuth=null;$('#gateTelegramOtpWrap')?.remove();$('#gateMessage').textContent='تم التحقق بنجاح';loginGateDismissed=false;await refresh();return;
