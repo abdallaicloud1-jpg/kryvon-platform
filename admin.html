@@ -87,6 +87,7 @@ if(p==='promotions'){
    promos=parsed;settings={...settings,promotions:parsed,featured_service_ids:picks};toast('تم حفظ الإعلانات والخدمات المميزة');
  };
  const canvas=$('#videoCanvas'),ctx=canvas.getContext('2d');
+ $('#videoTemplate').onchange=()=>{const presets={brand:['ENGINEERED FOR WHAT’S NEXT','SMART SERVICES · CLEAR CONTROL'],launch:['INTRODUCING OUR NEW SERVICE','DISCOVER THE KRYVON EXPERIENCE'],support:['WE ARE HERE TO HELP','KRYVON SUPPORT · CLEAR GUIDANCE']};const p=presets[$('#videoTemplate').value]||presets.brand;$('#videoTitle').value=p[0];$('#videoSubtitle').value=p[1];drawVideoFrame(0,p[0],p[1])};
  const drawVideoFrame=(t,title,subtitle)=>{
   const w=canvas.width,h=canvas.height;
   const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#101f38');bg.addColorStop(.55,'#080d18');bg.addColorStop(1,'#201748');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
