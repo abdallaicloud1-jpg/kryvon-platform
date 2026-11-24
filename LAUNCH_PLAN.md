@@ -33,10 +33,11 @@ This is the working launch checklist. A task is complete only after it has been 
 - [ ] Review owner account protection and session management.
 
 ### A3. Wallet and payments — critical
-- [!] Decide whether the wallet is multi-currency (one balance per user per currency) or whether every deposit is converted into a single USDT wallet using a verified, timestamped rate.
-- [!] Fix the current one-wallet-per-user currency mismatch risk before approving real deposits.
+- [x] Adopt separate USDT and EGP wallets per customer; no automatic currency conversion.
+- [x] Replace the one-wallet-per-user key with a composite (user_id, currency) key and backfill missing zero-balance currency rows.
 - [!] Decide whether service orders debit the wallet automatically at submission, and define cancellation/refund behavior.
-- [ ] Implement the approved wallet and order-payment model transactionally.
+- [x] Implement currency-isolated wallet credits, owner adjustments, and deposit approvals transactionally.
+- [ ] Implement and test service-order debit/refund behavior (separate launch blocker).
 - [ ] Test approved, rejected, duplicate, and repeated deposit-review requests.
 - [ ] Verify payment receiving destinations and ownership before publishing them.
 - [ ] Verify the USDT/EGP rate source and store the rate snapshot used for each conversion.
