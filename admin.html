@@ -8,7 +8,7 @@
 </style></head><body><div class="shell">
 <header class="top"><div class="brand">KRYVON <small>OWNER CONTROL CENTER · ABDULLAH AYMAN</small></div><div class="topActions"><a class="btn" href="/">واجهة المتجر ↗</a><button class="btn" id="logoutBtn">تسجيل الخروج</button></div></header>
 <section id="loginView" class="login"><h1>دخول المالك</h1><p class="muted">لوحة الإدارة منفصلة ومحمية بصلاحية admin.</p><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn primary" id="loginBtn" style="width:100%">تسجيل الدخول</button><p class="hint" id="loginMsg" role="status"></p></section>
-<section id="appView" class="hidden"><div class="layout"><aside class="side"><h3>إدارة KRYVON</h3><button class="active" data-page="overview">نظرة عامة</button><button data-page="services">الخدمات والأسعار</button><button data-page="categories">الأقسام</button><button data-page="orders">الطلبات</button><button data-page="deposits">طلبات شحن الرصيد</button><button data-page="accounting">المحاسبة والأرباح</button><button data-page="customers">العملاء</button><button data-page="telegram">ربط تيليجرام</button><button data-page="promotions">إعلانات وعروض الواجهة</button><button data-page="settings">إعدادات المتجر</button><button data-page="providers">ربط API المزودين</button></aside><main class="main" id="content"><div class="empty">جارٍ التحميل…</div></main></div></section>
+<section id="appView" class="hidden"><div class="layout"><aside class="side"><h3>إدارة KRYVON</h3><button class="active" data-page="overview">نظرة عامة</button><button data-page="services">الخدمات والأسعار</button><button data-page="categories">الأقسام</button><button data-page="orders">الطلبات</button><button data-page="deposits">طلبات شحن الرصيد</button><button data-page="accounting">المحاسبة والأرباح</button><button data-page="customers">العملاء</button><button data-page="activity">سجل العمليات</button><button data-page="telegram">ربط تيليجرام</button><button data-page="promotions">إعلانات وعروض الواجهة</button><button data-page="settings">إعدادات المتجر</button><button data-page="providers">ربط API المزودين</button></aside><main class="main" id="content"><div class="empty">جارٍ التحميل…</div></main></div></section>
 <div class="footer">KRYVON · لوحة المالك الخاصة بعبدالله أيمن · FOUNDER &amp; OWNER: ABDULLAH AYMAN</div></div><div class="toast" id="toast"></div>
 <script>
 (()=>{const URL='https://jdvhiavdpscimbndmygd.supabase.co',KEY='sb_publishable_SL2GK8lz9nqfKxACPE8VoQ_8kGK2oL6',db=window.supabase.createClient(URL,KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let session=null,profile=null,categories=[],services=[],page='overview',settings={};
@@ -37,6 +37,27 @@ if(p==='customers'){
  $$('[data-order-status]').forEach(sel=>sel.onchange=async()=>{let z=await db.from('orders').update({status:sel.value,updated_at:new Date().toISOString()}).eq('id',sel.dataset.orderStatus);if(z.error){toast(err(z.error));return}toast('تم تحديث حالة الطلب')});
  }
  return
+}
+if(p==='activity'){
+ e.innerHTML='<div class="toolbar"><div><h2 class="sectionTitle">سجل عمليات العملاء</h2><div class="hint">سجل تلقائي لإنشاء الحسابات والطلبات وطلبات الشحن وحركات المحافظ وتغييرات الحالات.</div></div><button class="btn" id="reloadActivity">تحديث السجل</button></div><div class="formgrid"><div class="field"><label>بحث في السجل</label><input id="activitySearch" placeholder="اسم العميل أو نوع العملية أو رقم المرجع"></div><div class="field"><label>نوع العملية</label><select id="activityType"><option value="">كل العمليات</option><option value="orders">الطلبات</option><option value="wallet_deposit_requests">طلبات شحن الرصيد</option><option value="wallet_transactions">حركات المحافظ</option><option value="profiles">الحسابات</option></select></div></div><div id="activityTable"><div class="empty">جارٍ تحميل السجل…</div></div>';
+ const host=$('#activityTable');
+ async function loadActivity(){
+  host.innerHTML='<div class="empty">جارٍ تحميل السجل…</div>';
+  const r=await db.from('customer_activity_logs').select('id,customer_user_id,actor_user_id,actor_role,entity_type,entity_id,action,summary,details,created_at').order('created_at',{ascending:false}).limit(500);
+  if(r.error){host.innerHTML='<div class="notice">تعذر تحميل سجل العمليات: '+esc(err(r.error))+'</div>';return}
+  const rows=r.data||[];
+  const ids=[...new Set(rows.map(x=>x.customer_user_id).filter(Boolean))];
+  let names={};
+  if(ids.length){const p=await db.from('profiles').select('id,full_name').in('id',ids);if(!p.error)names=Object.fromEntries((p.data||[]).map(x=>[x.id,x.full_name||'—']))}
+  const draw=()=>{
+   const q=($('#activitySearch').value||'').trim().toLowerCase(),type=$('#activityType').value;
+   const filtered=rows.filter(x=>(!type||x.entity_type===type)&&(!q||[x.summary,x.action,x.entity_id,x.customer_user_id,names[x.customer_user_id]].some(v=>String(v||'').toLowerCase().includes(q))));
+   if(!filtered.length){host.innerHTML='<div class="empty">لا توجد عمليات مطابقة في السجل.</div>';return}
+   host.innerHTML='<div class="hint">عرض '+filtered.length+' عملية من آخر 500 عملية مسجلة.</div><div class="tablewrap"><table><thead><tr><th>التاريخ والوقت</th><th>العميل</th><th>العملية</th><th>النوع</th><th>الفاعل</th><th>المرجع</th><th>التفاصيل</th></tr></thead><tbody>'+filtered.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString('ar-EG')+'</td><td>'+esc(names[x.customer_user_id]||String(x.customer_user_id||'—').slice(0,8))+'</td><td>'+esc(x.summary)+'</td><td>'+esc(x.entity_type)+'</td><td>'+esc(x.actor_role==='admin'?'المالك':x.actor_role==='customer'?'العميل':'النظام')+'</td><td>'+esc(String(x.entity_id||'—').slice(0,12))+'</td><td><details><summary>عرض</summary><pre style="white-space:pre-wrap;max-width:360px;direction:ltr;text-align:left;color:var(--muted)">'+esc(JSON.stringify(x.details||{},null,2))+'</pre></details></td></tr>').join('')+'</tbody></table></div>';
+  };
+  $('#activitySearch').oninput=draw;$('#activityType').onchange=draw;draw();
+ }
+ $('#reloadActivity').onclick=loadActivity;await loadActivity();return
 }
 if(p==='telegram'){
  e.innerHTML='<div class="toolbar"><div><h2 class="sectionTitle">إدارة ربط تيليجرام</h2><div class="hint">إدارة حسابات العملاء المرتبطة ببوت KRYVON وتفعيل استقبال تحديثات البوت.</div></div><button class="btn primary" id="setupTelegramWebhook">تفعيل اتصال البوت</button></div><div class="notice">يجب تفعيل الاتصال مرة واحدة. بعد ذلك يستطيع العميل ربط حسابه من لوحة حسابه، وستصل أكواد تسجيل الدخول إلى المحادثة المرتبطة.</div><div id="telegramWebhookResult" class="hint"></div><div class="toolbar"><h3>الحسابات المرتبطة</h3><button class="btn" id="reloadTelegramLinks">تحديث القائمة</button></div><div id="telegramLinksTable"><div class="empty">جارٍ تحميل الروابط…</div></div>';
