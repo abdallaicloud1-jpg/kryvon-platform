@@ -43,3 +43,36 @@ update public.service_categories set name='Realme Network Unlock',name_ar='دع�
 update public.service_categories set name='PC Activation',name_ar='تفعيل برامج الكمبيوتر' where slug='pc-software-licensing';
 update public.service_categories set name='Recharge Cards',name_ar='كروت الشحن' where slug='recharge-cards';
 update public.service_categories set name='iCloud Account Services',name_ar='خدمات حسابات iCloud' where slug='apple-account-support';
+
+
+-- The two supplied Xiaomi check prices are published as diagnostics-only services.
+insert into public.services
+(category_id,name,slug,description,price,currency,estimated_time,is_active,name_ar,description_ar,requirements,requirements_ar,status,show_status_badge,sort_order)
+select c.id,'Xiaomi Region / Lost Status Check','xiaomi-region-lost-status-check',
+'Xiaomi / Redmi / POCO region and lost-status check. Status information only; no account-lock removal or security bypass.',
+0.61,'USDT','Instant to 12 hours',true,
+'فحص المنطقة وحالة الفقد لأجهزة Xiaomi',
+'فحص حالة المنطقة وحالة الفقد لأجهزة Xiaomi وRedmi وPOCO. يعرض نتيجة الفحص فقط ولا يتضمن إزالة قفل الحساب أو تجاوز الحماية.',
+'Provide the device IMEI or serial number only through the secure order flow. Do not send account passwords or one-time codes.',
+'إرسال رقم IMEI أو الرقم التسلسلي من خلال طلب الخدمة فقط. لا ترسل كلمات المرور أو رموز التحقق.',
+'available',true,1
+from public.service_categories c where c.slug='xiaomi-account-support'
+on conflict (slug) do update set
+ category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,currency=excluded.currency,
+ estimated_time=excluded.estimated_time,is_active=true,name_ar=excluded.name_ar,description_ar=excluded.description_ar,
+ requirements=excluded.requirements,requirements_ar=excluded.requirements_ar,status='available',show_status_badge=true;
+insert into public.services
+(category_id,name,slug,description,price,currency,estimated_time,is_active,name_ar,description_ar,requirements,requirements_ar,status,show_status_badge,sort_order)
+select c.id,'Xiaomi / Redmi / POCO Full Device Check','xiaomi-redmi-poco-full-device-check',
+'Full device status check for Xiaomi, Redmi and POCO. Diagnostic information only.',
+0.05,'USDT','Instant',true,
+'فحص شامل لحالة جهاز Xiaomi / Redmi / POCO',
+'فحص شامل لحالة الجهاز وتقديم معلومات التشخيص فقط.',
+'Provide the device model and IMEI or serial number through the secure order flow.',
+'أرسل موديل الجهاز ورقم IMEI أو الرقم التسلسلي من خلال طلب الخدمة.',
+'available',true,2
+from public.service_categories c where c.slug='xiaomi-account-support'
+on conflict (slug) do update set
+ category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,currency=excluded.currency,
+ estimated_time=excluded.estimated_time,is_active=true,name_ar=excluded.name_ar,description_ar=excluded.description_ar,
+ requirements=excluded.requirements,requirements_ar=excluded.requirements_ar,status='available',show_status_badge=true;
