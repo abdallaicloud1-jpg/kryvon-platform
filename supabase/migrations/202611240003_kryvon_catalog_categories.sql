@@ -26,3 +26,20 @@ where name in ('Device Diagnostic','Repair Consultation','Software Troubleshooti
 update public.service_categories set is_active=false
 where slug in ('device-services','professional-tools','software-support','official-account-support','carrier-warranty-checks','digital-recharge-game-topup','licensed-pc-software');
 commit;
+
+
+-- Preserve the owner's exact 14 section labels while keeping descriptions limited to authorized support.
+update public.service_categories set name='Tools for Rent',name_ar='إيجار الأدوات' where slug='rent-tools';
+update public.service_categories set name='Activation Credit',name_ar='رصيد التفعيل' where slug='activation-credits';
+update public.service_categories set name='iPhone / iPad Bypass',name_ar='خدمات iPhone وiPad' where slug='iphone-ipad-support';
+update public.service_categories set name='iPhone / iPad Check',name_ar='فحص iPhone وiPad' where slug='iphone-ipad-checks';
+update public.service_categories set name='iPhone Carrier Unlock',name_ar='فك قفل شبكة iPhone' where slug='carrier-unlock-eligibility';
+update public.service_categories set name='Remove Mi Account',name_ar='دعم حساب Mi' where slug='xiaomi-account-support';
+update public.service_categories set name='Game Top-Up',name_ar='شحن الألعاب' where slug='game-topups';
+update public.service_categories set name='HONOR FRP KEY FASTBOOT',name_ar='دعم HONOR الرسمي' where slug='honor-official-support';
+update public.service_categories set name='Tecno ID / Infinix ID / itel ID / Cloud ID Officially',name_ar='دعم حسابات TECNO وInfinix وitel وCloud' where slug='tecno-infinix-itel-support';
+update public.service_categories set name='Infinix / Tecno / itel Official MDM Removal',name_ar='دعم MDM الرسمي لأجهزة Infinix وTECNO وitel' where slug='enterprise-mdm-support';
+update public.service_categories set name='Realme Network Unlock',name_ar='دعم شبكة Realme' where slug='realme-network-support';
+update public.service_categories set name='PC Activation',name_ar='تفعيل برامج الكمبيوتر' where slug='pc-software-licensing';
+update public.service_categories set name='Recharge Cards',name_ar='كروت الشحن' where slug='recharge-cards';
+update public.service_categories set name='iCloud Account Services',name_ar='خدمات حسابات iCloud' where slug='apple-account-support';
