@@ -188,4 +188,6 @@ begin
   order by u.created_at desc;
 end;
 $function$;
+revoke all on function public.admin_customer_list() from public;
+revoke all on function public.admin_customer_list() from anon;
 grant execute on function public.admin_customer_list() to authenticated;
