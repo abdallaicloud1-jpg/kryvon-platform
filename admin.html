@@ -203,13 +203,15 @@ if(p==='customers'){
  return
 }
 if(p==='activity'){
- e.innerHTML='<div class="toolbar"><div><h2 class="sectionTitle">سجل عمليات العملاء</h2><div class="hint">سجل تلقائي لإنشاء الحسابات والطلبات وطلبات الشحن وحركات المحافظ وتغييرات الحالات.</div></div><button class="btn" id="reloadActivity">تحديث السجل</button></div><div class="formgrid"><div class="field"><label>بحث في السجل</label><input id="activitySearch" placeholder="اسم العميل أو نوع العملية أو رقم المرجع"></div><div class="field"><label>نوع العملية</label><select id="activityType"><option value="">كل العمليات</option><option value="orders">الطلبات</option><option value="wallet_deposit_requests">طلبات شحن الرصيد</option><option value="wallet_transactions">حركات المحافظ</option><option value="profiles">الحسابات</option></select></div></div><div id="activityTable"><div class="empty">جارٍ تحميل السجل…</div></div>';
+ e.innerHTML='<div class="toolbar"><div><h2 class="sectionTitle">سجل عمليات العملاء</h2><div class="hint">سجل تلقائي لإنشاء الحسابات والطلبات وطلبات الشحن وحركات المحافظ وتغييرات الحالات.</div></div><button class="btn" id="reloadActivity">تحديث السجل</button></div><div class="formgrid"><div class="field"><label>بحث في السجل</label><input id="activitySearch" placeholder="اسم العميل أو نوع العملية أو رقم المرجع"></div><div class="field"><label>نوع العملية</label><select id="activityType"><option value="">كل العمليات</option><option value="orders">الطلبات</option><option value="wallet_deposit_requests">طلبات شحن الرصيد</option><option value="wallet_transactions">حركات المحافظ</option><option value="profiles">الحسابات</option></select></div></div><div id="activityStats" class="stats"><div class="stat">إجمالي السجلات<b>—</b></div><div class="stat">الطلبات<b>—</b></div><div class="stat">شحن الرصيد<b>—</b></div><div class="stat">حركات المحفظة<b>—</b></div></div><div id="activityTable"><div class="empty">جارٍ تحميل السجل…</div></div>';
  const host=$('#activityTable');
  async function loadActivity(){
   host.innerHTML='<div class="empty">جارٍ تحميل السجل…</div>';
   const r=await db.from('customer_activity_logs').select('id,customer_user_id,actor_user_id,actor_role,entity_type,entity_id,action,summary,details,created_at').order('created_at',{ascending:false}).limit(500);
   if(r.error){host.innerHTML='<div class="notice">تعذر تحميل سجل العمليات: '+esc(err(r.error))+'</div>';return}
   const rows=r.data||[];
+  const activityCounts={orders:rows.filter(x=>x.entity_type==='orders').length,deposits:rows.filter(x=>x.entity_type==='wallet_deposit_requests').length,wallet:rows.filter(x=>x.entity_type==='wallet_transactions').length};
+  $('#activityStats').innerHTML='<div class="stat">إجمالي السجلات<b>'+rows.length+'</b></div><div class="stat">الطلبات<b>'+activityCounts.orders+'</b></div><div class="stat">شحن الرصيد<b>'+activityCounts.deposits+'</b></div><div class="stat">حركات المحفظة<b>'+activityCounts.wallet+'</b></div>';
   const ids=[...new Set(rows.map(x=>x.customer_user_id).filter(Boolean))];
   let names={};
   if(ids.length){const p=await db.from('profiles').select('id,full_name').in('id',ids);if(!p.error)names=Object.fromEntries((p.data||[]).map(x=>[x.id,x.full_name||'—']))}
