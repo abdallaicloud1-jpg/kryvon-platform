@@ -264,31 +264,29 @@ if(p==='promotions'){
    });
    return html+'</section>';
  }).join('')+'</div><h3 style="margin-top:26px">السلايدات والإعلانات</h3><div id="promoEditor"></div><button class="btn primary" id="savePromos" style="margin-top:16px">حفظ ونشر كل التغييرات</button><section class="panel" style="margin-top:28px;padding:18px;border:1px solid #31506e"><div class="toolbar"><div><h3 style="margin:0">استوديو KRYVON للفيديو</h3><div class="hint">أنشئ فيديو ترويجي متحرك من داخل لوحة الإدارة وصدّره كملف WebM.</div></div><span class="pill">BETA · محلي داخل المتصفح</span></div><div class="formgrid"><div class="field"><label>العنوان الرئيسي</label><input id="videoTitle" value="ENGINEERED FOR WHAT’S NEXT"></div><div class="field"><label>النص الفرعي</label><input id="videoSubtitle" value="SMART SERVICES · CLEAR CONTROL"></div><div class="field"><label>مدة الفيديو</label><select id="videoDuration"><option value="6">6 ثوانٍ</option><option value="10" selected>10 ثوانٍ</option><option value="15">15 ثانية</option></select></div><div class="field"><label>قالب الفيديو</label><select id="videoTemplate"><option value="brand">هوية KRYVON</option><option value="launch">إطلاق خدمة جديدة</option><option value="support">دعم ومساعدة</option></select></div></div><div style="margin:12px 0"><canvas id="videoCanvas" width="1280" height="720" style="width:100%;max-width:760px;display:block;border-radius:14px;border:1px solid #31506e;background:#080d18"></canvas></div><div class="actions"><button class="btn primary" id="createPromoVideo">إنشاء وتصدير الفيديو</button><a class="btn hidden" id="downloadPromoVideo" download="kryvon-promo.webm">تحميل الفيديو</a></div><video id="videoPreview" class="hidden" controls playsinline style="width:100%;max-width:760px;margin-top:14px;border-radius:14px"></video><p class="hint" id="videoStatus">اختر قالبًا وعدّل النصوص ثم أنشئ الفيديو. الشعار المتحرك يستخدم نواة K ومسارات إلكترونية تدور حولها. التصدير الحالي WebM.</p></section>';
+ const editPromo=(index)=>{
+   const p=promos[index]||{},overlay=document.createElement('div');overlay.className='serviceEditOverlay';overlay.id='promoEditOverlay';
+   overlay.innerHTML='<section class="serviceEditDialog"><div class="toolbar"><div><h2>تعديل الإعلان رقم '+(index+1)+'</h2><div class="hint">حرّر الإعلان داخل نافذة زجاجية مستقلة</div></div><button class="btn" id="promoClose" type="button">إغلاق ✕</button></div><div class="formgrid"><div class="field"><label>عنوان الإعلان</label><input id="promoTitle" value="'+esc(p.title||'')+'"></div><div class="field"><label>نوع الوسائط</label><select id="promoType"><option value="generated">تصميم متحرك ينشئه الموقع</option><option value="image">صورة خارجية</option><option value="video">فيديو MP4 خارجي</option></select></div><div class="field" style="grid-column:1/-1"><label>الوصف</label><textarea id="promoDescription">'+esc(p.description||'')+'</textarea></div><div class="field" style="grid-column:1/-1"><label>رابط الوسائط</label><input id="promoMedia" value="'+esc(p.media_url||'')+'"></div><div class="field"><label>نص الزر</label><input id="promoCtaText" value="'+esc(p.cta_text||'')+'"></div><div class="field"><label>رابط الزر</label><input id="promoCtaUrl" value="'+esc(p.cta_url||'')+'"></div></div><div class="actions"><button class="btn primary" id="promoSave" type="button">حفظ بيانات الإعلان</button><button class="btn" id="promoCancel" type="button">إلغاء</button></div></section>';
+   document.body.appendChild(overlay);$('#promoType').value=p.type||'generated';
+   const close=()=>overlay.remove();$('#promoClose').onclick=close;$('#promoCancel').onclick=close;overlay.addEventListener('click',ev=>{if(ev.target===overlay)close()});
+   $('#promoSave').onclick=()=>{promos[index]={...p,title:$('#promoTitle').value.trim(),type:$('#promoType').value,description:$('#promoDescription').value.trim(),media_url:$('#promoMedia').value.trim(),cta_text:$('#promoCtaText').value.trim(),cta_url:$('#promoCtaUrl').value.trim()};close();drawPromos();toast('تم تحديث الإعلان في المحرر؛ اضغط حفظ ونشر لتطبيقه')};
+ };
  const drawPromos=()=>{
    let html='';
-   promos.forEach((p,i)=>{
-     html+='<section class="panel promoEditorCard" style="margin:12px 0"><div class="toolbar"><b>إعلان رقم '+(i+1)+'</b><label><input type="checkbox" data-pactive="'+i+'" '+(p.active===false?'':'checked')+'> ظاهر على الواجهة</label><button class="btn small danger" data-premove="'+i+'">حذف</button></div>';
-     html+='<div class="formgrid"><div class="field"><label>عنوان الإعلان</label><input data-pfield="title" data-pindex="'+i+'" value="'+esc(p.title||'')+'"></div>';
-     html+='<div class="field"><label>نوع الوسائط</label><select data-pfield="type" data-pindex="'+i+'"><option value="generated" '+(p.type==='generated'?'selected':'')+'>تصميم متحرك ينشئه الموقع</option><option value="image" '+(p.type==='image'?'selected':'')+'>صورة خارجية</option><option value="video" '+(p.type==='video'?'selected':'')+'>فيديو MP4 خارجي</option></select></div>';
-     html+='<div class="field" style="grid-column:1/-1"><label>الوصف</label><textarea data-pfield="description" data-pindex="'+i+'">'+esc(p.description||'')+'</textarea></div>';
-     html+='<div class="field" style="grid-column:1/-1"><label>رابط الوسائط (اتركه فارغًا عند اختيار التصميم المتحرك)</label><input data-pfield="media_url" data-pindex="'+i+'" value="'+esc(p.media_url||'')+'"></div>';
-     html+='<div class="field"><label>نص الزر</label><input data-pfield="cta_text" data-pindex="'+i+'" value="'+esc(p.cta_text||'')+'"></div>';
-     html+='<div class="field"><label>رابط الزر</label><input data-pfield="cta_url" data-pindex="'+i+'" value="'+esc(p.cta_url||'')+'"></div></div></section>';
-   });
+   promos.forEach((p,i)=>{html+='<section class="panel promoEditorCard" style="margin:12px 0"><div class="toolbar"><div><b>إعلان رقم '+(i+1)+'</b><div class="hint">'+esc(p.title||'بدون عنوان')+' · '+(p.type==='image'?'صورة':p.type==='video'?'فيديو':'تصميم متحرك')+'</div></div><label><input type="checkbox" data-pactive="'+i+'" '+(p.active===false?'':'checked')+'> ظاهر على الواجهة</label><div class="actions"><button class="btn" data-pedit="'+i+'">فتح المحرر</button><button class="btn small danger" data-premove="'+i+'">حذف</button></div></div></section>'});
    $('#promoEditor').innerHTML=html||'<div class="empty">لا توجد إعلانات. اضغط إضافة سلايد / إعلان.</div>';
+   $$('[data-pedit]').forEach(btn=>btn.onclick=()=>editPromo(Number(btn.dataset.pedit)));
+   $$('[data-pactive]').forEach(input=>input.onchange=()=>{promos[Number(input.dataset.pactive)].active=input.checked});
    $$('[data-premove]').forEach(btn=>btn.onclick=()=>{promos.splice(Number(btn.dataset.premove),1);drawPromos()});
  };
  drawPromos();
- $('#addPromo').onclick=()=>{promos.push({title:'عنوان إعلان KRYVON',description:'اكتب وصف العرض أو الخدمة هنا',type:'generated',media_url:'',cta_text:'اكتشف المزيد',cta_url:'#store',active:true});drawPromos()};
+ $('#addPromo').onclick=()=>{promos.push({title:'عنوان إعلان KRYVON',description:'اكتب وصف العرض أو الخدمة هنا',type:'generated',media_url:'',cta_text:'اكتشف المزيد',cta_url:'#store',active:true});drawPromos();editPromo(promos.length-1)};
  $('#savePromos').onclick=async()=>{
-   const parsed=promos.map((p,i)=>{
-     const x={...p};
-     $$('[data-pindex="'+i+'"]').forEach(el=>x[el.dataset.pfield]=el.value.trim());
-     const active=$('[data-pactive="'+i+'"]');x.active=active?active.checked:true;return x;
-   });
+   const parsed=promos.map(p=>({...p}));
    for(const x of parsed){
      if(!String(x.title||'').trim()){toast('اكتب عنوان كل إعلان');return}
-     if(x.type!=='generated'&&x.media_url&&!/^https:\/\//i.test(x.media_url)){toast('رابط الوسائط يجب أن يبدأ بـ HTTPS');return}if(x.type!=='generated'&&!x.media_url){toast('أضف رابط الصورة أو الفيديو، أو اختر التصميم المتحرك الذي ينشئه الموقع');return}
+     if(x.type!=='generated'&&x.media_url&&!/^https:\/\//i.test(x.media_url)){toast('رابط الوسائط يجب أن يبدأ بـ HTTPS');return}
+     if(x.type!=='generated'&&!x.media_url){toast('أضف رابط الصورة أو الفيديو، أو اختر التصميم المتحرك الذي ينشئه الموقع');return}
      if(x.cta_url&&!/^https:\/\//i.test(x.cta_url)&&!x.cta_url.startsWith('#')){toast('رابط الزر يجب أن يكون HTTPS أو رابطًا داخليًا');return}
    }
    const picks=$$('.featuredPick:checked').map(el=>el.value);
