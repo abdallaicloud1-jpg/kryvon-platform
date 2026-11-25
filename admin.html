@@ -346,6 +346,7 @@ if(p==='promotions'){
   overlay.querySelector('#closePromoCategory').onclick=close;overlay.querySelector('#closePromoCategoryDone').onclick=close;overlay.addEventListener('click',ev=>{if(ev.target===overlay)close()});
   const filterRows=()=>{const q=overlay.querySelector('#promoServiceSearch').value.trim().toLowerCase(),f=overlay.querySelector('#promoServiceFilter').value;overlay.querySelectorAll('[data-promo-service-row]').forEach(row=>{const item=services.find(x=>x.id===row.dataset.promoServiceRow),status=item?.status||'paused',featuredNow=row.querySelector('.featuredPick')?.checked;row.hidden=!!((q&&!row.textContent.toLowerCase().includes(q))||!(f==='all'||f==='featured'&&featuredNow||f==='available'&&status==='available'&&item?.is_active!==false||f==='paused'&&(status==='paused'||item?.is_active===false)||f==='maintenance'&&status==='maintenance'))})};
   overlay.querySelector('#promoServiceSearch').oninput=filterRows;overlay.querySelector('#promoServiceFilter').onchange=filterRows;
+  overlay.querySelectorAll('.featuredPick').forEach(ch=>ch.onchange=()=>{if(ch.checked){if(!featured.includes(ch.value))featured.push(ch.value)}else featured=featured.filter(id=>id!==ch.value)});
   overlay.querySelectorAll('[data-promo-status]').forEach(sel=>sel.onchange=async()=>{const id=sel.dataset.promoStatus,status=sel.value;sel.disabled=true;const z=await db.from('services').update({status,is_active:status==='available',updated_at:new Date().toISOString()}).eq('id',id).select('id').single();sel.disabled=false;if(z.error||!z.data?.id){toast('تعذر تحديث حالة الخدمة: '+err(z.error||'لم يتم تأكيد التحديث'));return}await load();overlay.remove();document.body.classList.remove('adminModalOpen');await render('promotions');toast(status==='available'?'تم تفعيل الخدمة':status==='maintenance'?'تم وضع الخدمة في الصيانة':'تم إيقاف الخدمة')});
   overlay.querySelectorAll('[data-promo-edit-service]').forEach(btn=>btn.onclick=()=>{const item=services.find(x=>x.id===btn.dataset.promoEditService);if(item)serviceEditor(item)});
  };
@@ -360,7 +361,7 @@ if(p==='promotions'){
      if(x.type!=='generated'&&!x.media_url){toast('أضف رابط الصورة أو الفيديو، أو اختر التصميم المتحرك الذي ينشئه الموقع');return}
      if(x.cta_url&&!/^https:\/\//i.test(x.cta_url)&&!x.cta_url.startsWith('#')){toast('رابط الزر يجب أن يكون HTTPS أو رابطًا داخليًا');return}
    }
-   const picks=$$('.featuredPick:checked').map(el=>el.value);
+   const picks=[...featured];
    const z=await db.from('site_settings').update({promotions:parsed,featured_service_ids:picks,updated_at:new Date().toISOString()}).eq('id',true);
    if(z.error){toast(err(z.error));return}
    promos=parsed;settings={...settings,promotions:parsed,featured_service_ids:picks};toast('تم حفظ الإعلانات والخدمات المميزة');
