@@ -165,9 +165,20 @@ Deno.serve(async (req: Request) => {
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
       if (!email || !password || password.length > 256) return json({ error: "أدخل البريد الإلكتروني وكلمة المرور." }, 400);
+      const emailHash = await sha256("kryvon-login:" + email);
+      const lockCheck = await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "check" });
+      if (lockCheck.error) return json({ error: "تعذر التحقق من حالة حماية تسجيل الدخول. حاول لاحقًا." }, 503);
+      const waitSeconds = Number(lockCheck.data || 0);
+      if (waitSeconds > 0) return json({ error: "تم إيقاف تسجيل الدخول مؤقتًا. حاول بعد " + waitSeconds + " ثانية.", retry_after: waitSeconds }, 429);
       let authData;
       try { authData = await passwordGrant(email, password); }
-      catch (e) { return json({ error: e.message }, 401); }
+      catch (e) {
+        const failed = await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "fail" });
+        if (failed.error) return json({ error: "بيانات الدخول غير صحيحة، وتعذر تحديث عداد الحماية." }, 401);
+        const wait = Number(failed.data || 0);
+        return json({ error: wait > 0 ? "بيانات الدخول غير صحيحة. تم إيقاف المحاولات لمدة " + wait + " ثانية." : e.message, retry_after: wait }, 401);
+      }
+      await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "reset" });
       const userId = authData.user.id;
       await revokeSession(authData.access_token);
       const { data: link } = await admin.from("telegram_links").select("chat_id,telegram_username").eq("user_id", userId).maybeSingle();
@@ -226,9 +237,19 @@ Deno.serve(async (req: Request) => {
         if (bumped.data.attempts >= 5) return json({ error: "تم تجاوز عدد المحاولات المسموح. ابدأ تسجيل الدخول من جديد." }, 429);
         return json({ error: "كود التحقق غير صحيح." }, 401);
       }
+      const emailHash = await sha256("kryvon-login:" + email);
+      const lockCheck = await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "check" });
+      if (lockCheck.error) return json({ error: "تعذر التحقق من حالة حماية تسجيل الدخول." }, 503);
+      const waitSeconds = Number(lockCheck.data || 0);
+      if (waitSeconds > 0) return json({ error: "تم إيقاف تسجيل الدخول مؤقتًا. حاول بعد " + waitSeconds + " ثانية.", retry_after: waitSeconds }, 429);
       let authData;
       try { authData = await passwordGrant(email, password); }
-      catch (e) { return json({ error: e.message }, 401); }
+      catch (e) {
+        const failed = await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "fail" });
+        const wait = Number(failed.data || 0);
+        return json({ error: wait > 0 ? "بيانات الدخول غير صحيحة. تم إيقاف المحاولات لمدة " + wait + " ثانية." : e.message, retry_after: wait }, 401);
+      }
+      await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "reset" });
       if (authData.user.id !== challenge.user_id || email !== String(challenge.email).toLowerCase()) {
         await revokeSession(authData.access_token);
         return json({ error: "بيانات الحساب لا تطابق طلب التحقق." }, 401);
