@@ -260,10 +260,10 @@ body[data-ramadan-theme="royal"] .heroPositionTag,body[data-ramadan-theme="royal
 @media(max-width:560px){.ramadanBanner{padding:12px 14px}.ramadanBanner b{font-size:14px}.ramadanCrescent{font-size:26px}}
 @media(max-width:700px){#themeToggleBtn,#favoritesJumpBtn{padding:7px 8px;font-size:9px}.top .actions{gap:4px;flex-wrap:wrap;justify-content:flex-end}.top .actions .btn{padding:7px 8px;font-size:9px}}
 /* KRYVON live Ramadan and membership visual identities */
-body[data-ramadan-theme]{position:relative}
-body[data-ramadan-theme]::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 78% 24%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 45% 72%,#ffe6a6 50%,transparent 60%),radial-gradient(1px 1px at 90% 82%,#fff 50%,transparent 60%);background-size:260px 240px;animation:ramadanStars 16s linear infinite}
-body[data-ramadan-theme]::after{content:"☾";position:fixed;z-index:0;pointer-events:none;top:92px;inset-inline-end:7vw;font-size:clamp(76px,12vw,150px);line-height:1;color:#f7d98b;opacity:.12;text-shadow:0 0 36px #e9bd5b;animation:ramadanMoon 7s ease-in-out infinite}
-body[data-ramadan-theme]>*{position:relative;z-index:1}
+body[data-ramadan-theme]{position:relative;isolation:isolate}
+body[data-ramadan-theme]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 78% 24%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 45% 72%,#ffe6a6 50%,transparent 60%),radial-gradient(1px 1px at 90% 82%,#fff 50%,transparent 60%);background-size:260px 240px;animation:ramadanStars 16s linear infinite}
+body[data-ramadan-theme]::after{content:"☾";position:fixed;z-index:-1;pointer-events:none;top:92px;inset-inline-end:7vw;font-size:clamp(76px,12vw,150px);line-height:1;color:#f7d98b;opacity:.12;text-shadow:0 0 36px #e9bd5b;animation:ramadanMoon 7s ease-in-out infinite}
+
 #ramadanBanner{position:relative;overflow:hidden}
 #ramadanBanner:after{content:"✦  ·  ✧  ·  ✦";position:absolute;inset-inline-end:18px;top:12px;color:#f5d58b;opacity:.8;letter-spacing:9px;animation:ramadanTwinkle 3s ease-in-out infinite}
 body[data-ramadan-theme="crescent"]{--ramadan-accent:#69dfc0}
