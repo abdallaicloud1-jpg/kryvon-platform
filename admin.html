@@ -228,21 +228,21 @@ if(p==='promotions'){
     stopping=true;
     if(raf)cancelAnimationFrame(raf);
     statusEl.textContent='جارٍ إنهاء وتكوين ملف WebM…';
-    try{if(recorder&&recorder.state!=='inactive'){try{recorder.requestData()}catch(_){}recorder.stop()}}
+    try{if(recorder&&recorder.state!=='inactive'){recorder.stop()}}
     catch(error){finish('تعذر إيقاف التسجيل: '+(error.message||String(error)));return}
     finalizeTimer=setTimeout(()=>{
       if(!finished)finish('المتصفح لم يُكمل إغلاق ملف الفيديو. أعد المحاولة في Chrome أو Edge مع إبقاء صفحة الإدارة مفتوحة.');
-    },7000);
+    },20000);
   };
   try{
     drawVideoFrame(0,title,subtitle);
-    stream=canvas.captureStream(30);
+    stream=canvas.captureStream(24);
     const tracks=stream.getVideoTracks();
     if(!tracks.length)throw new Error('لم يتم إنشاء مسار فيديو من مساحة الرسم.');
     const supported=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].filter(type=>{try{return MediaRecorder.isTypeSupported(type)}catch(_){return false}});
     if(!supported.length)throw new Error('لا يوجد ترميز WebM مدعوم في هذا المتصفح.');
     const mime=supported[0];
-    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});
+    recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1800000});
     const chunks=[];
     recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data)});
     recorder.addEventListener('error',event=>{
@@ -270,7 +270,7 @@ if(p==='promotions'){
       download.href=url;download.download='kryvon-promo-'+Date.now()+'.webm';download.classList.remove('hidden');
       finish('تم إنشاء الفيديو بنجاح · '+(blob.size/1024/1024).toFixed(2)+' MB · اضغط «تحميل الفيديو» لحفظه.');
     },{once:true});
-    recorder.start(500);
+    recorder.start(1000);
     startTimer=setTimeout(()=>{
       if(!startedAt&&!finished)finish('المتصفح لم يبدأ التسجيل. تأكد أن الصفحة مفتوحة في تبويب نشط، ثم أعد المحاولة.');
     },5000);
