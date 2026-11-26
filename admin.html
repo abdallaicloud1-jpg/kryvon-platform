@@ -106,6 +106,75 @@ body.adminModalOpen{overflow:hidden}
 #ownerSideMenu .sideIdentity{display:none!important}.ownerNavBackdrop{display:none!important}#content{width:100%;min-width:0}
 @media(max-width:850px){#ownerSideMenu{max-height:none!important}.ownerNavBar{margin-bottom:10px}}
 .trustDeviceField{margin:12px 0!important;padding:11px 12px;border:1px solid #00d4ff44;border-radius:12px;background:linear-gradient(110deg,#00d4ff0c,#765bff12)}.trustDeviceOption{display:flex!important;align-items:flex-start;gap:10px;cursor:pointer;color:#eaf4ff!important}.trustDeviceOption input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#00d4ff}.trustDeviceOption span{display:grid;gap:5px}.trustDeviceOption b{font-size:13px}.trustDeviceOption small{font-size:11px;line-height:1.6;color:#9fb0c7}
+
+/* KRYVON OWNER CONSOLE — matching evergreen / white / orange design */
+:root{color-scheme:light;--bg:#f1f6f2;--panel:#fff;--panel2:#f5f9f6;--line:#dce8df;--cyan:#176b4b;--violet:#e88936;--text:#193a2b;--muted:#6d8175;--green:#19845b;--red:#c94f55}
+body{background:radial-gradient(ellipse at 85% 0%,#dcefe2 0,transparent 42%),#f1f6f2;color:#193a2b;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px}
+.shell{max-width:1500px;padding:26px}
+.brand{font-size:26px;color:#176b4b;letter-spacing:2px}
+.brand small{font-size:12px;color:#728579;letter-spacing:1px}
+.top{padding:4px 0 18px;border-bottom:1px solid #dce8df}
+.side,.main,.login{background:#fff;border:1px solid #dce8df;border-radius:22px;box-shadow:0 12px 34px #205b3510}
+.side{background:linear-gradient(180deg,#fff,#f6faf7);padding:18px 14px}
+.main{background:#fff;padding:24px;min-width:0}
+.side button{font-size:15px;font-weight:650;color:#567062;padding:13px 14px;border-radius:12px}
+.side button.active,.side button:hover{background:#e9f4ec;border-color:#c7e2cf;color:#176b4b}
+.side button.active span{color:#176b4b}
+.navGroupTitle{color:#9a7858;font-size:12px;font-weight:800}
+.sideMark{color:#fff;background:linear-gradient(135deg,#176b4b,#e88936);box-shadow:0 0 20px #176b4b20}
+.sideIdentity b{color:#194b34;font-size:16px}
+.sideIdentity small{font-size:11px;color:#7b8d82}
+.btn{background:#fff;color:#315a43;border:1px solid #d7e5da;border-radius:12px;padding:12px 17px;font-size:15px;font-weight:700;transition:.18s}
+.btn:hover{border-color:#e88936;transform:translateY(-1px);box-shadow:0 6px 16px #e8893615}
+.btn.primary{background:linear-gradient(115deg,#176b4b,#25865d);color:#fff;border:0;box-shadow:0 7px 18px #176b4b20}
+.btn.danger{color:#b8444c;border-color:#edc8c9;background:#fff7f6}
+.stats{gap:14px}
+.stat{background:linear-gradient(145deg,#fff,#f2f8f3);border:1px solid #dce8df;border-radius:18px;padding:20px}
+.stat b{font-size:30px;color:#176b4b}
+h1,h2,h3,h4{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#214c36}
+h1{font-size:30px;font-weight:800}h2{font-size:25px;font-weight:800}h3{font-size:20px;font-weight:750}
+.sectionTitle{font-size:23px;font-weight:800}
+.muted,.hint{color:#6d8175}.hint{font-size:15px;line-height:1.85}
+input,select,textarea{background:#fff;color:#193a2b;border:1px solid #d5e4d9;border-radius:12px;padding:13px 14px;font-size:15px}
+input:focus,select:focus,textarea:focus{border-color:#27865c;box-shadow:0 0 0 3px #27865c18;outline:0}
+.field{gap:8px;margin:13px 0}.field label{font-size:15px;color:#526b5d;font-weight:700}
+.toolbar{gap:14px;margin:14px 0 18px}
+.tablewrap{border:1px solid #dce8df;border-radius:15px;background:#fff}
+table{background:#fff}
+th,td{padding:15px 13px;border-color:#edf1ed;font-size:14px;color:#294c39}
+th{background:#f1f7f2;color:#5d7567;font-size:14px;font-weight:800}
+tr:hover td{background:#fbfdfb}
+.pill{font-size:13px;background:#f2f8f3;border-color:#d5e7d9;color:#315c43;padding:6px 11px}
+.dot.on{background:#19845b;box-shadow:0 0 10px #19845b55}
+.notice{background:#fff8ee;border-color:#f0d7b7;color:#8b5b2e;font-size:15px}
+.empty{font-size:15px;color:#6d8175}
+.toast{background:#176b4b;border:1px solid #e88936;color:#fff;font-size:15px;padding:14px 18px}
+.categoryEditPanel,.serviceEditDialog,.apiDialog{background:linear-gradient(145deg,#fff,#f3f8f4);border-color:#dce8df;color:#193a2b}
+.serviceEditOverlay,.apiModal{background:#244b35aa}
+.statusBadge[data-status="completed"]{color:#176b4b;background:#eaf5ed;border-color:#b9dec4}
+.statusBadge[data-status="rejected"],.statusBadge[data-status="cancelled"]{color:#b8444c;background:#fff2f1;border-color:#efc4c4}
+.apiCategory{background:linear-gradient(145deg,#fff,#f4f8f5);border-color:#dce8df}
+.apiCategory[open]{border-color:#e88936;box-shadow:0 12px 30px #e8893610}
+.apiCategory summary{color:#214c36}
+.apiCatIcon{background:linear-gradient(135deg,#e7f4eb,#fff1e3);border-color:#dce8df;color:#176b4b}
+.apiCatTitle b{font-size:16px;color:#214c36}
+.apiCatTitle small,.apiServiceMeta,.apiHint{color:#718579;font-size:13px}
+.apiMini{color:#557062;border-color:#d7e5da;background:#f7faf7;font-size:12px}
+.apiService{background:#fff;border-color:#dce8df}
+.apiServiceName{font-size:15px;color:#214c36}
+.apiServiceMeta{font-size:12px}
+.apiProviderItem{background:#f7faf7;border-color:#e0eae2}
+.apiProviderItem b{font-size:14px;color:#315a43}
+.apiProviderItem small{font-size:12px;color:#718579}
+.apiLinkState{font-size:12px}
+.apiLinkState.linked{color:#176b4b;background:#eff8f1;border-color:#b9dec4}
+.apiAdd{background:#fff8ef;color:#a96627;border-color:#e9c89f;font-size:14px}
+*{scrollbar-color:#8bb99a #edf4ef}
+*::-webkit-scrollbar-track{background:#edf4ef;border-color:#dce8df}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#176b4b,#e88936);border-color:#edf4ef}
+@media(max-width:850px){.shell{padding:16px}.main{padding:18px}.side{gap:10px}}
+@media(max-width:520px){.shell{padding:11px}.main{padding:14px}.brand{font-size:22px}.stats{gap:9px}.stat{padding:14px}.stat b{font-size:25px}h1{font-size:25px}h2{font-size:22px}h3{font-size:18px}.side button{font-size:14px;padding:11px 9px}.btn{font-size:14px;padding:10px 12px}th,td{font-size:13px;padding:11px 9px}}
+
 </style></head><body><div class="shell">
 <header class="top"><div class="brand">KRYVON <small>ENGINEERED FOR WHAT'S NEXT</small></div><div class="topActions"><a class="btn" href="/index.html">واجهة العميل ↗</a><button type="button" class="btn primary" id="openOwnerLogin">دخول المالك</button><button type="button" class="btn hidden" id="logoutBtn">تسجيل الخروج</button></div></header>
 <section id="publicView">
