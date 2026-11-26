@@ -285,3 +285,101 @@ button,.btn{min-height:44px}.btn.small{padding:10px 13px;font-size:12px}.service
 /* Minimum readable sizes for small metadata and compact labels */
 .heroPositionTag,.heroConsoleTop,.heroConsoleLive,.heroConsoleSteps span,.heroConsoleSteps b,.heroConsoleSteps small,.serviceDetails,.promoGeneratedTag,.promoGeneratedFoot,.gsmSpecialtyStrip span,.categoryCard b,.footer,.accountStat small,.serviceFoot .pill,.contactPaymentsNote,.contactLink small{font-size:12px!important}
 .installClose{width:44px;min-width:44px;height:44px;min-height:44px}
+
+
+
+/* KRYVON refreshed visual system — evergreen, warm white & orange */
+:root{
+ --bg:#f2f7f3;--panel:#ffffff;--panel2:#f7faf7;--line:#dce8df;
+ --cyan:#187b55;--violet:#e98a35;--white:#18372a;--muted:#6d8175;
+ --green:#19845b;--red:#d95757;--amber:#d9852c;
+ --kryvon-green:#176b4b;--kryvon-orange:#e88936;--kryvon-soft:#eaf4ed;
+}
+body{background:radial-gradient(ellipse at 85% -8%,#dcefe2 0,transparent 42%),var(--bg);color:#18372a;font-family:'IBM Plex Sans Arabic','Inter',sans-serif;font-size:16px}
+body[dir=rtl]{font-family:'IBM Plex Sans Arabic',sans-serif}
+.top{background:#ffffffed;border-bottom:1px solid #dce8df;box-shadow:0 4px 24px #1a50300a}
+.brand{color:#176b4b}
+.mark{background:radial-gradient(circle,#eaf7ee,#d9eee0 60%,transparent 72%);box-shadow:0 0 22px #19845b20}
+.mark:before{background:radial-gradient(circle at 35% 30%,#fff 0,#a8e5bd 17%,#23895c 52%,#176b4b 85%);box-shadow:0 0 12px #258e60,0 0 28px #258e6055}
+.mark:after{background:repeating-conic-gradient(from 0deg,#e88936 0deg 2.5deg,transparent 2.5deg 18deg);filter:drop-shadow(0 0 4px #e88936)}
+.links a,.navlink{color:#526b5d;font-size:15px}
+.links a:hover,.navlink:hover{color:#176b4b}
+.btn{background:#fff;color:#24543d;border:1px solid #d5e4d9;border-radius:13px;padding:12px 18px;font-size:15px;font-weight:700;box-shadow:0 3px 10px #1b55300a}
+.btn:hover{border-color:#e88936;transform:translateY(-1px);box-shadow:0 7px 18px #d77c3020}
+.btn.primary{background:linear-gradient(115deg,#176b4b,#25885e);color:#fff;border:0;box-shadow:0 8px 22px #176b4b25}
+.btn.primary:hover{background:linear-gradient(115deg,#125b3f,#207c55)}
+.btn.ghost{background:#f7faf7;color:#315e47}
+.hero{color:#18372a}
+.eyebrow,.kicker{color:#c87528;font-size:13px;letter-spacing:1.2px}
+.dot{background:#e88936;box-shadow:0 0 12px #e8893680}
+h1{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:800;line-height:1.25;letter-spacing:-1px}
+h1 span{background:linear-gradient(100deg,#176b4b,#e88936);-webkit-background-clip:text;background-clip:text}
+.lead{font-size:18px;line-height:1.95;color:#587064}
+.heroCard{background:linear-gradient(145deg,#fff,#edf6ef);border-color:#d5e6da;box-shadow:0 20px 55px #245b3912}
+.orb{border-color:#78b995;box-shadow:inset 0 0 45px #19845b12,0 0 40px #e8893615}
+.orb:before,.orb:after{border-color:#e8893570}
+.orb b{color:#176b4b}
+.stat,.accountStat{background:#fff;border-color:#deebe1;box-shadow:0 6px 20px #1c57300a}
+.stat b,.accountStat b{color:#176b4b}
+.stat small,.accountStat small{font-size:13px;color:#6d8175}
+.section h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:clamp(25px,3vw,34px);font-weight:800;color:#194b34}
+.sub{font-size:15px;color:#6d8175}
+.service,.panel{background:#fff;border:1px solid #dce8df;border-radius:20px;box-shadow:0 10px 28px #1b57300a}
+#serviceGrid .service,#featuredGrid .service{background:linear-gradient(150deg,#fff,#f3f8f4);border-color:#dce9df;box-shadow:0 12px 30px #205b3510}
+#serviceGrid .service:nth-child(3n+2),#featuredGrid .service:nth-child(3n+2){background:linear-gradient(150deg,#fff,#fff8f0);border-color:#f0dfca}
+#serviceGrid .service:nth-child(3n),#featuredGrid .service:nth-child(3n){background:linear-gradient(150deg,#fff,#edf7f0);border-color:#d6e9dc}
+#serviceGrid .service h3,#featuredGrid .service h3{font-size:18px;line-height:1.65;color:#244a36}
+#serviceGrid .service p,#featuredGrid .service p{font-size:15px;color:#6b7e72}
+.service h3{font-size:18px;color:#244a36}
+.service p{font-size:15px;color:#6b7e72;line-height:1.85}
+.serviceIcon,.categoryIcon{background:linear-gradient(135deg,#e8f4eb,#fff1e3);border:1px solid #d9e9dc;color:#176b4b}
+.price,.publicServicePrice{color:#176b4b;font-size:18px}
+.pill,.publicStatus{color:#176b4b;border-color:#a8d4b8;background:#eff8f1;font-size:12px}
+.pill.paused,.publicStatus.off{color:#bd4e4e;border-color:#e9b9b9;background:#fff3f2}
+.filter{background:#fff;color:#526b5d;border-color:#dce8df;font-size:14px;padding:10px 16px}
+.filter.active{background:#e8f4eb;border-color:#83bd98;color:#176b4b}
+.categoryCard{background:linear-gradient(145deg,#fff,#f1f8f2);border-color:#dce8df;color:#214c35}
+.categoryCard:nth-child(4n+2){background:linear-gradient(145deg,#fff,#fff7ed)}
+.categoryCard:nth-child(4n+3){background:linear-gradient(145deg,#fff,#eff8f2)}
+.categoryCard b{font-size:16px}
+.categoryCard small{font-size:13px}
+.categoryArrow{color:#d17a2c}
+.promoSlide{background:linear-gradient(120deg,#e8f4eb,#fff7ec 75%,#fff);border-color:#dce8df;box-shadow:0 14px 35px #205b3510}
+.promoSlide p{color:#5e7567;font-size:16px}
+.promoSlide h3{color:#194b34}
+.field label{font-size:14px;color:#526b5d;font-weight:700}
+.field input,.field textarea,.field select,.tablewrap select,.storeSearch{background:#fff;color:#18372a;border-color:#d4e3d8;border-radius:12px;font-size:15px;padding:13px 14px}
+.field input:focus,.field textarea:focus,.field select:focus,.storeSearch:focus{border-color:#27865c;box-shadow:0 0 0 3px #27865c18}
+.dashboard{gap:20px}
+.side{background:#fff;border:1px solid #dce8df;border-radius:20px;box-shadow:0 10px 30px #205b350b}
+.side button{font-size:15px;color:#526b5d;padding:13px 14px;border-radius:12px}
+.side button.active,.side button:hover{background:#eaf4ed;border-color:#c9e2d0;color:#176b4b}
+.accountHero{background:linear-gradient(115deg,#176b4b,#24865d 72%,#e88936);border:0;box-shadow:0 14px 34px #176b4b22}
+.accountHero .sub{color:#e8f5eb}
+.accountBalance{color:#fff;font-size:32px}
+.notice,.announcement{background:#fff8ee;border-color:#f1d8b8;color:#8d5b2c;font-size:15px}
+.securityNotice{background:#fff8ed;border-color:#f1d7b1;color:#81552b}
+.securityNotice p{color:#896b49;font-size:14px}
+.tablewrap{border-color:#dce8df;border-radius:14px}
+table{background:#fff}
+th,td{padding:15px 13px;font-size:14px;border-color:#edf1ed}
+th{color:#5e7567;background:#f3f8f4}
+td{color:#284c38}
+.empty{color:#6d8175;font-size:15px;border-color:#d4e3d8}
+.modalbox,.loginCard{background:#fff;color:#18372a;border-color:#dce8df;box-shadow:0 24px 70px #173f281c}
+.modalbox h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:25px}
+.close{color:#6d8175}
+.toast{background:#176b4b;color:#fff;border-color:#e88936;font-size:15px}
+.supportFloat{background:linear-gradient(110deg,#e88936,#f0a04e);color:#fff;box-shadow:0 10px 28px #e8893635}
+.footer{border-color:#dce8df;color:#6d8175}
+@media(max-width:560px){
+ body{font-size:15px}.shell{padding-inline:14px}
+ .btn{font-size:14px;padding:11px 14px}
+ h1{font-size:clamp(34px,9vw,46px);line-height:1.3}
+ .lead{font-size:16px}
+ .section h2{font-size:26px}
+ .service h3,#serviceGrid .service h3,#featuredGrid .service h3{font-size:17px}
+ .service p,#serviceGrid .service p,#featuredGrid .service p{font-size:14px}
+ .categoryCard b{font-size:14px}
+ th,td{font-size:13px;padding:12px 10px}
+}
