@@ -1199,3 +1199,95 @@ body:not(.member-mode) .kryvonStoreTrust span{color:#68736c}
 body:not(.member-mode) .supportFloat{background:#2D6A4F;color:#fff;box-shadow:0 10px 28px rgba(45,106,79,.2)}
 body:not(.member-mode) .footer{color:#68736c;border-color:rgba(45,106,79,.15)}
 body:not(.member-mode) .empty{color:#68736c;border-color:rgba(45,106,79,.25)}
+
+
+/* KRYVON official palette — service details and order dialogs */
+body:not(.member-mode) #serviceDetailsModal,
+body:not(.member-mode) #orderModal{
+  background:rgba(34,39,37,.58);
+  backdrop-filter:blur(9px);
+}
+body:not(.member-mode) #serviceDetailsModal .modalbox,
+body:not(.member-mode) #orderModal .modalbox,
+body:not(.member-mode) #serviceDetailsModal .serviceDetailsBox,
+body:not(.member-mode) #orderModal .orderBox{
+  color:#222725;
+  background:#FAF9F6;
+  border:1px solid rgba(45,106,79,.24);
+  box-shadow:0 26px 80px rgba(34,39,37,.22);
+}
+body:not(.member-mode) #serviceDetailsModal h2,
+body:not(.member-mode) #serviceDetailsModal h3,
+body:not(.member-mode) #orderModal h2,
+body:not(.member-mode) #orderModal h3,
+body:not(.member-mode) #serviceDetailsModal strong,
+body:not(.member-mode) #orderModal strong{color:#222725}
+body:not(.member-mode) #serviceDetailsModal p,
+body:not(.member-mode) #orderModal p,
+body:not(.member-mode) #serviceDetailsModal .sub,
+body:not(.member-mode) #orderModal .sub,
+body:not(.member-mode) #serviceDetailsModal label,
+body:not(.member-mode) #orderModal label{color:#59645d}
+body:not(.member-mode) #serviceDetailsModal .close,
+body:not(.member-mode) #orderModal .close{
+  color:#2D6A4F;background:#fff;border:1px solid rgba(45,106,79,.18);
+  border-radius:10px;width:36px;height:36px;line-height:1;
+}
+body:not(.member-mode) #serviceDetailsModal .close:hover,
+body:not(.member-mode) #orderModal .close:hover{background:#edf2ec;color:#214f3b}
+body:not(.member-mode) #serviceDetailsModal .btn,
+body:not(.member-mode) #orderModal .btn{
+  color:#222725;background:#fff;border:1px solid rgba(45,106,79,.28);
+}
+body:not(.member-mode) #serviceDetailsModal .btn.primary,
+body:not(.member-mode) #orderModal .btn.primary{
+  color:#fff;background:#2D6A4F;border-color:#2D6A4F;
+  box-shadow:0 7px 18px rgba(45,106,79,.17);
+}
+body:not(.member-mode) #serviceDetailsModal .btn.primary:hover,
+body:not(.member-mode) #orderModal .btn.primary:hover{background:#24563f}
+body:not(.member-mode) #serviceDetailsModal .btn.ghost,
+body:not(.member-mode) #orderModal .btn.ghost{color:#2D6A4F;background:transparent}
+body:not(.member-mode) #serviceDetailsModal input,
+body:not(.member-mode) #serviceDetailsModal textarea,
+body:not(.member-mode) #serviceDetailsModal select,
+body:not(.member-mode) #orderModal input,
+body:not(.member-mode) #orderModal textarea,
+body:not(.member-mode) #orderModal select,
+body:not(.member-mode) #orderModal .field input,
+body:not(.member-mode) #orderModal .field textarea,
+body:not(.member-mode) #orderModal .field select{
+  color:#222725;background:#fff;border:1px solid rgba(45,106,79,.26);
+}
+body:not(.member-mode) #serviceDetailsModal input::placeholder,
+body:not(.member-mode) #serviceDetailsModal textarea::placeholder,
+body:not(.member-mode) #orderModal input::placeholder,
+body:not(.member-mode) #orderModal textarea::placeholder{color:#7a847d;opacity:1}
+body:not(.member-mode) #serviceDetailsModal input:focus,
+body:not(.member-mode) #serviceDetailsModal textarea:focus,
+body:not(.member-mode) #serviceDetailsModal select:focus,
+body:not(.member-mode) #orderModal input:focus,
+body:not(.member-mode) #orderModal textarea:focus,
+body:not(.member-mode) #orderModal select:focus{
+  outline:none;border-color:#2D6A4F;box-shadow:0 0 0 3px rgba(45,106,79,.12)
+}
+body:not(.member-mode) #serviceDetailsModal .serviceIcon,
+body:not(.member-mode) #orderModal .serviceIcon{
+  color:#2D6A4F;background:rgba(45,106,79,.09);border-color:rgba(45,106,79,.18)
+}
+body:not(.member-mode) #serviceDetailsModal .price,
+body:not(.member-mode) #orderModal .price{color:#2D6A4F}
+body:not(.member-mode) #serviceDetailsModal .pill,
+body:not(.member-mode) #orderModal .pill{
+  color:#2D6A4F;background:rgba(45,106,79,.07);border-color:rgba(45,106,79,.28)
+}
+body:not(.member-mode) #serviceDetailsModal .notice,
+body:not(.member-mode) #orderModal .notice{
+  color:#455249;background:rgba(233,196,106,.18);border-color:rgba(233,196,106,.62)
+}
+body:not(.member-mode) #serviceDetailsModal .empty,
+body:not(.member-mode) #orderModal .empty{
+  color:#59645d;background:#fff;border-color:rgba(45,106,79,.22)
+}
+body:not(.member-mode) #serviceDetailsModal .divider,
+body:not(.member-mode) #orderModal .divider{border-color:rgba(45,106,79,.15)}
