@@ -712,3 +712,82 @@ body.rental-tools-mode #serviceGrid.rental-tools-grid{display:grid;grid-template
 .rentalOrderBox .btn:not(.primary){background:#f2f6f3;color:#355c4b;border:1px solid #dce8e0}
 @media(max-width:900px){#serviceGrid.rental-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#serviceGrid.rental-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#serviceGrid.rental-tools-grid .rentalToolCard{min-height:116px;padding:12px 8px}.rentalPlansBox,.rentalOrderBox{padding:20px 16px!important}.rentalStepper{gap:2px;padding:9px 6px}.rentalStepper>div{min-width:39px}.rentalStepper b{font-size:9px}.rentalOrderSummary,.rentalConfirmCard{grid-template-columns:90px 1fr}}
+
+
+/* KRYVON calm light refresh — soft sage, porcelain and clear typography */
+:root{
+ --bg:#f4f7f5;--panel:#ffffff;--panel2:#edf3f0;--line:#dce7e1;
+ --cyan:#4e8c7b;--violet:#8298a6;--white:#263b34;--muted:#6e8179;
+ --green:#4c9279;--red:#c97978;--amber:#c99a59;
+ --kryvon-ink:#263b34;--kryvon-ink-strong:#1e382f;--kryvon-muted:#687d73;
+ --kryvon-green:#4c8875;--kryvon-green-2:#639d89;--kryvon-orange:#c99a59;
+ --kv-ink:#263b34;--kv-muted:#687d73;--kv-line:#dce7e1;
+}
+html,body{background:#f4f7f5!important;color:#263b34!important}
+body,body[dir=rtl],button,input,select,textarea{
+ font-family:'Noto Sans Arabic','Inter',sans-serif!important;
+}
+h1,h2,h3,h4,.sectionHead h2,.memberWelcome .welcomeName{
+ font-family:'Noto Sans Arabic','Inter',sans-serif!important;
+ letter-spacing:0!important;
+}
+body .top{background:rgba(250,252,250,.92)!important;border-bottom:1px solid #e1eae5!important;backdrop-filter:blur(18px)}
+body .brand,body .nav .actions{color:#29483d!important}
+body .panel,body .dashboardMain,body .side,body .memberWelcome,body .memberWalletCard,
+body .memberDepositCard,body .memberSecurity,body .orderCard,body .accountStat,
+body .categoryCard,body #serviceGrid .service,body #featuredGrid .service,
+body .gsmQuickLink,body .gsmStatusCard,body .promoSlide,body .promoSlideCard,
+body .walletCard,body .balanceCard,body .quickAction,body .floatingBubble,
+body .glassBubble,body .bubbleCard{
+ color:#263b34!important;background:#fff!important;border:1px solid #dce7e1!important;
+ box-shadow:0 8px 26px rgba(45,78,64,.07)!important;backdrop-filter:blur(12px)
+}
+body .modalbox,body .installCard,body .loginGateCard,body #serviceDetailsModal .modalbox{
+ background:#fff!important;color:#263b34!important;border:1px solid #dce7e1!important;
+ box-shadow:0 24px 70px rgba(38,67,54,.16)!important
+}
+body :is(.modalbox,.installCard,.loginGateCard) :is(h1,h2,h3,h4,b,strong){color:#23483b!important}
+body :is(.modalbox,.installCard,.loginGateCard) :is(p,small,label,.sub){color:#687d73!important}
+body :is(input,textarea,select){background:#fff!important;color:#263b34!important;border-color:#d6e2db!important}
+body .btn.primary,body .heroConsoleButton,body #serviceGrid .service .btn.primary{
+ background:linear-gradient(115deg,#4d8775,#6a9d8b)!important;color:#fff!important;border:0!important;
+ box-shadow:0 7px 18px rgba(69,130,109,.17)!important
+}
+body .btn.ghost,body .btn:not(.primary){color:#35594b}
+body .pill,body .statusBadge.isAvailable,body .publicStatus{
+ color:#3e7764!important;background:#edf5f1!important;border-color:#cfe0d7!important
+}
+body .side{background:linear-gradient(180deg,#fff,#f3f7f4)!important}
+body .side button.active,body .side button:hover{background:#eaf2ee!important;color:#356c58!important}
+body .gsmStatusSection{padding:22px 0 34px}
+.memberDiscoveryBanner{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;
+ min-height:230px;padding:30px 38px;overflow:hidden;border:1px solid #d5e4dc;border-radius:26px;
+ background:linear-gradient(115deg,#fff 0%,#edf5f0 58%,#e5f0ec 100%);
+ box-shadow:0 14px 36px rgba(52,91,72,.08)
+}
+.memberDiscoveryCopy{position:relative;z-index:2;max-width:650px}
+.memberDiscoveryCopy h2{font-size:clamp(23px,3vw,34px);line-height:1.55;color:#24483a;margin:12px 0 8px;font-weight:800}
+.memberDiscoveryCopy p{max-width:610px;color:#647a70;line-height:1.9;margin:0 0 18px;font-size:15px}
+.memberDiscoveryArt{position:relative;flex:0 0 230px;width:230px;height:180px;display:grid;place-items:center}
+.discoveryCore{width:86px;height:86px;display:grid;place-items:center;border-radius:28px;
+ background:linear-gradient(145deg,#fff,#dcebe3);border:1px solid #c6ddd0;color:#3d8068;
+ font:800 48px 'Inter';box-shadow:0 10px 30px #548a7024,inset 0 1px #fff;z-index:2}
+.discoveryOrbit{position:absolute;border:1px solid #8eb6a3;border-radius:50%;transform:rotate(-24deg)}
+.discoveryOrbit.orbitOne{width:190px;height:92px}
+.discoveryOrbit.orbitTwo{width:150px;height:150px;border-color:#c5d9ce}
+.discoveryChip{position:absolute;padding:6px 10px;border:1px solid #d0e0d7;border-radius:30px;background:#fff;color:#507967;font:700 10px 'Inter';box-shadow:0 5px 14px #315b4612}
+.chipOne{top:4px;right:34px}.chipTwo{bottom:8px;right:22px}.chipThree{left:8px;top:76px}
+.memberWorkHighlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.workHighlight{display:flex;align-items:center;gap:13px;padding:17px 18px;border:1px solid #dce7e1;border-radius:18px;background:#fff;box-shadow:0 7px 20px rgba(45,78,64,.05)}
+.workHighlightIcon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:#edf5f0;color:#4a8872;font-size:22px}
+.workHighlight b{display:block;color:#2d4b3f;font-size:14px;font-weight:800;line-height:1.6}
+.workHighlight p{margin:3px 0 0;color:#71847a;font-size:12px;line-height:1.7}
+@media(max-width:700px){
+ .memberDiscoveryBanner{min-height:0;padding:23px 20px;gap:8px}
+ .memberDiscoveryArt{flex-basis:110px;width:110px;height:130px;transform:scale(.76);transform-origin:center}
+ .memberDiscoveryCopy h2{font-size:22px}
+ .memberDiscoveryCopy p{font-size:13px}
+ .memberWorkHighlights{grid-template-columns:1fr;gap:9px}
+ .workHighlight{padding:13px 14px}
+}
