@@ -624,3 +624,42 @@ body .btn.primary,body .heroConsoleButton{background:linear-gradient(110deg,#176
  body #serviceGrid .service :is(p,small),body #featuredGrid .service :is(p,small){font-size:13px;line-height:1.8}
  body .modalbox,body .installCard,body .loginGateCard{padding:20px!important;border-radius:21px!important}
 }
+
+
+/* KRYVON ORANGE GLASS — stronger warm orange bubbles, dark readable type */
+:root{--kv-orange:#f28a32;--kv-orange-deep:#d96b1d;--kv-orange-light:#ffc27d;--kv-ink:#49301e;--kv-muted:#74533a;--kv-line:#efb477}
+body .memberSecurity,body .gsmQuickLink,body .gsmStatusCard,body .heroConsoleSteps>div,body .heroConsoleStats>div,
+body .stat,body .accountStat,body .memberWalletCard,body .memberDepositCard,body .orderCard,
+body .categoryCard,body #categoryCards .categoryCard,body #serviceGrid .service,body #featuredGrid .service,
+body .promoSlide,body .promoSlideCard,body .promoCategoryCard,body .walletCard,body .balanceCard,
+body .quickAction,body .floatingBubble,body .glassBubble,body .bubbleCard{
+ color:var(--kv-ink)!important;border:1px solid rgba(195,104,31,.34)!important;
+ background:linear-gradient(145deg,#ffd49f 0%,#ffbd78 48%,#f59a49 100%)!important;
+ box-shadow:0 13px 32px rgba(172,91,29,.18),inset 0 1px rgba(255,255,255,.72)!important;
+ backdrop-filter:blur(16px) saturate(125%)!important;-webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+}
+body .memberSecurity{border-radius:20px!important}
+body .memberSecurity :is(h1,h2,h3,h4,b,strong,.memberSecurityHead),
+body .gsmQuickLink :is(b,strong,h1,h2,h3,h4),body .gsmStatusCard :is(b,strong,h1,h2,h3,h4),
+body .accountStat :is(b,strong),body .memberWalletCard :is(b,strong),body .memberDepositCard :is(b,strong),
+body .orderCard :is(b,strong),body .categoryCard :is(b,strong),body #categoryCards .categoryCard :is(b,strong),
+body #serviceGrid .service :is(b,strong,h3),body #featuredGrid .service :is(b,strong,h3){color:#482b16!important;font-weight:850!important}
+body .memberSecurity :is(p,small,.hint),body .gsmQuickLink :is(p,small),body .gsmStatusCard :is(p,small),
+body .accountStat small,body .memberWalletCard :is(p,small),body .memberDepositCard :is(p,small),
+body .orderCard :is(p,small),body .categoryCard small,body #serviceGrid .service :is(p,small){color:#70482a!important;opacity:1!important}
+body .memberSecurityItem{background:rgba(255,249,239,.72)!important;border:1px solid rgba(153,83,32,.22)!important;color:#56351d!important}
+body .memberSecurityItem :is(b,strong,span,small){color:#56351d!important}
+body .memberSecurity .btn,body .memberSecurity button{background:linear-gradient(110deg,#bd5718,#e87825)!important;color:#fff!important;border:1px solid #b95d20!important}
+body .securityNotice{background:linear-gradient(135deg,#ffd49f,#f6a653)!important;border:1px solid #e5a05d!important;color:#513018!important}
+body .securityNotice p{color:#704522!important}
+body .modalbox,body #serviceDetailsModal .modalbox,body .installCard,body .loginGateCard,body .telegramRequiredGate .loginGateCard{
+ background:linear-gradient(150deg,#fffaf3 0%,#fff0dc 58%,#ffe0b9 100%)!important;color:#49301e!important;
+ border:1px solid #efbd88!important;box-shadow:0 28px 85px rgba(113,61,25,.25),inset 0 1px #fff!important;
+}
+body .modalbox :is(h1,h2,h3,h4),body .installCard :is(h1,h2,h3,h4),body .loginGateCard :is(h1,h2,h3,h4){color:#633714!important}
+body .modalbox :is(p,small,label,.hint,.sub),body .installCard :is(p,small,label,.hint),body .loginGateCard :is(p,small,label,.hint){color:#76543a!important}
+body .modalbox input,body .modalbox textarea,body .modalbox select,body .installCard input,body .loginGateCard input{background:#fffdf9!important;color:#49301e!important;border-color:#e8c29c!important}
+body .modalbox .close,body .installClose{background:#ffead3!important;color:#75431e!important;border-color:#e9bd8e!important}
+body .detailHero,body .detailCell{background:linear-gradient(130deg,#ffe4c5,#fff6e9)!important;border-color:#edc89f!important;color:#603b1f!important}
+body .pill,body .statusBadge.isAvailable,body .publicStatus{color:#6a3b19!important;background:#fff0dc!important;border-color:#e7b47f!important}
+@media(max-width:600px){body .memberSecurity,body .gsmQuickLink,body .gsmStatusCard,body .memberWalletCard,body .memberDepositCard,body .orderCard,body .categoryCard,body #serviceGrid .service{border-radius:18px!important}}
