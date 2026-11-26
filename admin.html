@@ -259,6 +259,35 @@ tr:hover td{background:#fbfdfb}
 #content .pill{color:#176b4b!important;background:#edf8f0!important;border-color:#b9ddc3!important}
 #content .tablewrap{overflow:auto}
 
+
+
+/* KRYVON OWNER ORANGE GLASS — warm orange cards and pale orange dialogs */
+#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard,.custTimelineItem,.custStats>div,.depositPanel,.categoryEditPanel){
+ color:#49301e!important;border-color:#e9b17b!important;
+ background:linear-gradient(145deg,#ffd39b 0%,#ffbd76 50%,#f5a052 100%)!important;
+ box-shadow:0 13px 32px rgba(172,91,29,.16),inset 0 1px rgba(255,255,255,.72)!important;
+}
+#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard,.custTimelineItem,.custStats>div) :is(h1,h2,h3,h4,b,strong){color:#482b16!important;font-weight:850!important}
+#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard,.custTimelineItem,.custStats>div) :is(p,small,.hint,.muted){color:#70482a!important;opacity:1!important}
+#appView .notice{background:linear-gradient(135deg,#fff0dc,#ffd39d)!important;color:#56351d!important;border-color:#e7b47f!important}
+#appView .notice :is(b,strong){color:#482b16!important}
+#appView .stat b,#appView .apiStat b,#appView .custStats b{color:#743b16!important}
+#appView .apiCategory summary,#appView .apiServiceName,#appView .apiCatTitle b{color:#482b16!important}
+#appView .apiCatTitle small,#appView .apiServiceMeta,#appView .apiHint,#appView .hint,#appView .muted{color:#70482a!important}
+#appView .apiProviderItem,#appView .custTimelineItem{background:rgba(255,248,238,.72)!important;color:#56351d!important}
+#appView .serviceEditDialog,#appView .promoGlassDialog,#appView .promoCategoryDialog,#appView .custModalDialog,#appView .apiDialog{
+ color:#49301e!important;background:linear-gradient(150deg,#fffaf3 0%,#fff0dc 58%,#ffe0b9 100%)!important;
+ border:1px solid #efbd88!important;box-shadow:0 30px 95px rgba(113,61,25,.25),inset 0 1px #fff!important;
+}
+#appView .serviceEditDialog :is(h1,h2,h3,h4),#appView .promoGlassDialog :is(h1,h2,h3,h4),#appView .promoCategoryDialog :is(h1,h2,h3,h4),#appView .custModalDialog :is(h1,h2,h3,h4),#appView .apiDialog :is(h1,h2,h3,h4){color:#633714!important}
+#appView .serviceEditDialog :is(.hint,label),#appView .promoGlassDialog :is(.hint,label),#appView .apiDialog :is(.hint,label){color:#76543a!important}
+#appView .serviceEditDialog input,#appView .serviceEditDialog textarea,#appView .serviceEditDialog select,#appView .promoGlassDialog input,#appView .promoGlassDialog textarea,#appView .promoGlassDialog select,#appView .apiDialog input,#appView .apiDialog textarea,#appView .apiDialog select{background:#fffdf9!important;color:#49301e!important;border-color:#e8c29c!important}
+#appView .tablewrap,#appView table{background:#fffaf4!important;color:#49301e!important}
+#appView th{background:#ffe7ca!important;color:#633d1e!important}
+#appView td{color:#563d29!important;border-color:#f0dfcb!important}
+#appView tr:hover td{background:#fff1df!important}
+#appView .serviceEditOverlay,#appView .promoCategoryOverlay,#appView .apiModal,#appView .custModalOverlay{background:rgba(75,42,19,.56)!important;backdrop-filter:blur(13px)!important}
+#appView .btn.primary{background:linear-gradient(110deg,#bd5718,#e87825)!important;color:#fff!important;border:0!important}
 </style></head><body><div class="shell">
 <header class="top"><div class="brand">KRYVON <small>ENGINEERED FOR WHAT'S NEXT</small></div><div class="topActions"><a class="btn" href="/index.html">واجهة العميل ↗</a><button type="button" class="btn primary" id="openOwnerLogin">دخول المالك</button><button type="button" class="btn hidden" id="logoutBtn">تسجيل الخروج</button></div></header>
 <section id="publicView">
