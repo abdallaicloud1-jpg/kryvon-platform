@@ -1060,3 +1060,142 @@ body #featured .featuredTableWrap{overflow:auto}
  body #store .categoryCard{min-height:90px;padding:11px 8px}
  body .kryvonStoreTrust{grid-template-columns:1fr;gap:8px}
 }
+
+
+/* KRYVON official public storefront palette — 2026-11-26 */
+body:not(.member-mode){
+  background:var(--kryvon-cream,#FAF9F6);
+  color:#222725;
+}
+body:not(.member-mode) .top{
+  background:rgba(250,249,246,.94);
+  border-bottom:1px solid rgba(45,106,79,.16);
+  box-shadow:0 5px 22px rgba(34,39,37,.045);
+}
+body:not(.member-mode) .brand{color:#222725}
+body:not(.member-mode) .mark{
+  background:radial-gradient(circle,rgba(45,106,79,.14),rgba(233,196,106,.10) 58%,transparent 72%);
+  box-shadow:0 0 24px rgba(45,106,79,.15);
+}
+body:not(.member-mode) .mark:before{
+  background:radial-gradient(circle at 35% 30%,#fff8df 0,#e9c46a 22%,#2d6a4f 65%,#174633 100%);
+  box-shadow:0 0 12px rgba(45,106,79,.45),0 0 25px rgba(233,196,106,.25);
+}
+body:not(.member-mode) .mark:after{background:repeating-conic-gradient(from 0deg,#E9C46A 0deg 2.5deg,transparent 2.5deg 18deg);filter:drop-shadow(0 0 4px rgba(45,106,79,.35))}
+body:not(.member-mode) .links a,body:not(.member-mode) .navlink{color:#4e5a53}
+body:not(.member-mode) .links a:hover,body:not(.member-mode) .navlink:hover{color:#2D6A4F}
+body:not(.member-mode) .btn{
+  color:#222725;background:#fff;border-color:rgba(45,106,79,.22);
+}
+body:not(.member-mode) .btn:hover{border-color:#2D6A4F;box-shadow:0 7px 20px rgba(45,106,79,.10)}
+body:not(.member-mode) .btn.primary{
+  background:#2D6A4F;color:#fff;border:1px solid #2D6A4F;
+  box-shadow:0 9px 24px rgba(45,106,79,.19)
+}
+body:not(.member-mode) .btn.primary:hover{background:#24563f}
+body:not(.member-mode) .btn.ghost{background:transparent;color:#2D6A4F;border-color:rgba(45,106,79,.35)}
+body:not(.member-mode) .hero{color:#222725}
+body:not(.member-mode) .hero .eyebrow,
+body:not(.member-mode) .hero .kicker,
+body:not(.member-mode) .section .kicker{color:#2D6A4F}
+body:not(.member-mode) .hero .dot{background:#E9C46A;box-shadow:0 0 12px rgba(233,196,106,.55)}
+body:not(.member-mode) .hero h1{color:#222725}
+body:not(.member-mode) .hero h1 span{
+  background:linear-gradient(100deg,#2D6A4F,#477d61);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+body:not(.member-mode) .hero .lead,
+body:not(.member-mode) .hero .heroAudience{color:#59645d}
+body:not(.member-mode) .heroCard{
+  border:1px solid rgba(45,106,79,.18);
+  background:linear-gradient(145deg,#fff 0%,#f1f4ed 100%);
+  box-shadow:0 24px 65px rgba(34,39,37,.09)
+}
+body:not(.member-mode) .orb{border-color:rgba(45,106,79,.38);box-shadow:inset 0 0 45px rgba(45,106,79,.07),0 0 55px rgba(233,196,106,.13)}
+body:not(.member-mode) .orb:before,body:not(.member-mode) .orb:after{border-color:rgba(45,106,79,.32)}
+body:not(.member-mode) .orb b{color:#2D6A4F}
+body:not(.member-mode) .stat{background:#fff;border-color:rgba(45,106,79,.13)}
+body:not(.member-mode) .stat b{color:#2D6A4F}
+body:not(.member-mode) .stat small{color:#68736c}
+body:not(.member-mode) .section h2{color:#222725}
+body:not(.member-mode) .section .sub{color:#68736c}
+body:not(.member-mode) #promotions .promoSlide{
+  border:1px solid rgba(45,106,79,.22);
+  background:linear-gradient(115deg,#2D6A4F 0%,#24563f 72%,#1c4935 100%);
+  box-shadow:0 18px 42px rgba(34,39,37,.12)
+}
+body:not(.member-mode) #promotions .promoSlide h3{color:#fff}
+body:not(.member-mode) #promotions .promoSlide p{color:#edf3ee}
+body:not(.member-mode) #promotions .promoSlide .eyebrow,
+body:not(.member-mode) #promotions .promoSlide .kicker{color:#E9C46A}
+body:not(.member-mode) #promotions .promoSlide .btn{
+  background:#E9C46A;color:#222725;border-color:#E9C46A
+}
+body:not(.member-mode) #promotions .promoSlide .btn:hover{background:#f0d58e;border-color:#f0d58e}
+body:not(.member-mode) #promotions .promoMedia{background:#214d39}
+body:not(.member-mode) #store .storeSearch,
+body:not(.member-mode) #store .heroSearch input{
+  background:#fff;color:#222725;border:1px solid rgba(45,106,79,.25);
+  box-shadow:0 5px 18px rgba(34,39,37,.035)
+}
+body:not(.member-mode) #store .storeSearch:focus,
+body:not(.member-mode) #store .heroSearch input:focus{
+  border-color:#2D6A4F;box-shadow:0 0 0 3px rgba(45,106,79,.11)
+}
+body:not(.member-mode) #store .categoryCard{
+  background:#fff;color:#222725;border:1px solid rgba(45,106,79,.16);
+  box-shadow:0 8px 24px rgba(34,39,37,.055)
+}
+body:not(.member-mode) #store .categoryCard:hover{
+  background:#f3f5ef;border-color:#2D6A4F;box-shadow:0 12px 28px rgba(45,106,79,.10)
+}
+body:not(.member-mode) #store .categoryIcon{
+  color:#2D6A4F;background:rgba(45,106,79,.08);border:1px solid rgba(45,106,79,.14)
+}
+body:not(.member-mode) #store .categoryCard small{color:#778078}
+body:not(.member-mode) #store .filter{
+  color:#4d5951;background:#fff;border-color:rgba(45,106,79,.2)
+}
+body:not(.member-mode) #store .filter.active{
+  color:#fff;background:#2D6A4F;border-color:#2D6A4F
+}
+body:not(.member-mode) #store .service,
+body:not(.member-mode) #featured .service{
+  color:#222725;background:#fff;border:1px solid rgba(45,106,79,.15);
+  box-shadow:0 10px 30px rgba(34,39,37,.055)
+}
+body:not(.member-mode) #store .service:nth-child(3n+2),
+body:not(.member-mode) #featured .service:nth-child(3n+2),
+body:not(.member-mode) #store .service:nth-child(3n),
+body:not(.member-mode) #featured .service:nth-child(3n){background:#fff;border-color:rgba(45,106,79,.15)}
+body:not(.member-mode) #store .service:hover,
+body:not(.member-mode) #featured .service:hover{border-color:#2D6A4F;box-shadow:0 15px 34px rgba(45,106,79,.11)}
+body:not(.member-mode) #store .service:before,
+body:not(.member-mode) #featured .service:before{background:rgba(233,196,106,.16)}
+body:not(.member-mode) #store .serviceIcon,
+body:not(.member-mode) #featured .serviceIcon{
+  color:#2D6A4F;background:rgba(45,106,79,.09);border:1px solid rgba(45,106,79,.15);box-shadow:none
+}
+body:not(.member-mode) #store .service h3,
+body:not(.member-mode) #featured .service h3{color:#222725}
+body:not(.member-mode) #store .service p,
+body:not(.member-mode) #featured .service p{color:#68736c}
+body:not(.member-mode) #store .serviceFoot,
+body:not(.member-mode) #featured .serviceFoot{border-top:1px solid rgba(45,106,79,.12)}
+body:not(.member-mode) #store .price,
+body:not(.member-mode) #featured .price{color:#2D6A4F}
+body:not(.member-mode) #store .pill,
+body:not(.member-mode) #featured .pill{color:#2D6A4F;border-color:rgba(45,106,79,.32);background:rgba(45,106,79,.06)}
+body:not(.member-mode) #store .pill.paused{color:#9b4141;border-color:#d8a2a2;background:#fbefed}
+body:not(.member-mode) #store .pill.maintenance{color:#8b671b;border-color:#e9c46a;background:#fff8e7}
+body:not(.member-mode) #store .announcement{color:#46534a;background:rgba(233,196,106,.16);border-color:rgba(233,196,106,.6)}
+body:not(.member-mode) #featured .sectionHead .kicker{color:#2D6A4F}
+body:not(.member-mode) .catalogTrust>div,
+body:not(.member-mode) .kryvonStoreTrust>div{background:#fff;border-color:rgba(45,106,79,.15);color:#222725}
+body:not(.member-mode) .catalogTrust b,
+body:not(.member-mode) .kryvonStoreTrust b{color:#2D6A4F}
+body:not(.member-mode) .catalogTrust span,
+body:not(.member-mode) .kryvonStoreTrust span{color:#68736c}
+body:not(.member-mode) .supportFloat{background:#2D6A4F;color:#fff;box-shadow:0 10px 28px rgba(45,106,79,.2)}
+body:not(.member-mode) .footer{color:#68736c;border-color:rgba(45,106,79,.15)}
+body:not(.member-mode) .empty{color:#68736c;border-color:rgba(45,106,79,.25)}
