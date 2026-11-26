@@ -32,6 +32,14 @@ begin
     if found then return v_order; end if;
   end if;
 
+  if exists (
+    select 1 from public.site_settings
+    where id = true and maintenance_mode is true
+  ) then
+    raise exception 'KRYVON is under maintenance. New orders are temporarily disabled.'
+      using errcode = 'P0001';
+  end if;
+
   select * into v_service from public.services where id = p_service_id for share;
   if not found or not v_service.is_active or v_service.status <> 'available' then
     raise exception 'Service is unavailable' using errcode = 'P0001';
