@@ -804,3 +804,181 @@ body .gsmStatusSection{padding:22px 0 34px}
 #serviceDetailsModal .modalbox{position:relative;z-index:1}
 #serviceDetailImage{overflow:hidden;display:grid;place-items:center}
 #serviceDetailImage img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+
+
+/* KRYVON public storefront v2 — calm porcelain / sage / technical blue */
+:root{
+ --kv-paper:#f5f8f6;--kv-white:#fff;--kv-sage:#eaf3ee;--kv-sage-2:#dcebe3;
+ --kv-green:#087d5d;--kv-green-dark:#075f49;--kv-blue:#4a91b5;
+ --kv-text:#203b31;--kv-muted:#71847b;--kv-border:#dce7e1;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -15%,#e3f0e9 0,transparent 42%),var(--kv-paper)!important;color:var(--kv-text)!important}
+body .shell{max-width:1320px}
+body .top{height:76px;background:rgba(255,255,255,.9)!important;border-bottom:1px solid var(--kv-border)!important;box-shadow:0 5px 24px rgba(41,76,58,.045)}
+body .brand{color:var(--kv-green-dark)!important;font-size:20px;letter-spacing:2px}
+body .brand .mark{background:radial-gradient(circle,#e6f4ec 0,transparent 70%);box-shadow:0 0 25px #4b9d7d20}
+body .nav .actions{gap:8px}
+body .nav .btn{border-radius:999px;font-weight:700}
+body .nav .btn.ghost{background:#f5f8f6;border:1px solid #e0e9e4;color:#46675a}
+body .nav .btn.primary{background:linear-gradient(110deg,#087d5d,#219b78)!important;color:white!important}
+body .section{padding:34px 0}
+body .sectionHead{align-items:center;margin-bottom:17px}
+body .sectionHead h2,body .section h2{font-family:'IBM Plex Sans Arabic','Inter',sans-serif!important;color:#23483a}
+body .sectionHead .kicker,body .kicker{color:#43846d}
+body .sub{color:var(--kv-muted)}
+/* Main hero */
+body .heroSimple{padding:34px 0 22px;text-align:start}
+body .heroSimpleInner{max-width:none;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:28px;align-items:center}
+body .heroMainCopy{padding:20px 0}
+body .heroSimple .eyebrow{justify-content:flex-start;color:#5c7e70}
+body .heroPositionTag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:30px;background:#e8f3ed;border:1px solid #d4e7dc;color:#477965;font-size:11px;font-weight:700}
+body .heroPositionPulse{width:7px;height:7px;border-radius:50%;background:#219b78;box-shadow:0 0 0 4px #219b781b}
+body .heroSimple h1{font-size:clamp(34px,4.2vw,55px);line-height:1.42;color:#203b31;margin:17px 0 7px}
+body .heroSimple h1 span{background:linear-gradient(90deg,#078464,#4599b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body .heroAudience{color:#3f6455;font-size:18px}
+body .heroSimple .lead{max-width:680px;margin:0;font-size:14px;color:#71847b;line-height:2}
+body .heroSearch{max-width:680px;margin:20px 0 0}
+body .heroSearch .storeSearch{height:56px;border-radius:999px;background:white!important;border:1px solid #dce7e1!important;color:#28483b!important;box-shadow:0 8px 25px rgba(40,81,59,.08);padding-inline:22px}
+body .heroSearch .storeSearch:focus{border-color:#83b59d!important;box-shadow:0 0 0 4px #0b866015}
+body .heroActionRow{justify-content:flex-start;flex-wrap:wrap;margin-top:15px}
+body .heroActionRow .btn{min-width:140px}
+body .heroActionRow .btn.ghost{color:#477965!important;border:1px solid #dce7e1;background:#fff}
+body .gsmSpecialtyStrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+body .gsmSpecialtyStrip span{border:1px solid #dce8e1;background:#fff;border-radius:999px;padding:7px 11px;color:#668174;font-size:10px}
+body .gsmQuickLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:20px}
+body .gsmQuickLink{display:flex;align-items:center;gap:9px;min-width:0;padding:11px;border:1px solid #dce7e1!important;border-radius:15px;background:#fff!important;color:#355c4b!important;text-align:start}
+body .gsmQuickIcon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#edf5f0;color:#087d5d;flex:0 0 34px}
+body .gsmQuickLink b{font-size:11px;color:#2c5141}
+body .gsmQuickLink small{font-size:9px;color:#82948b}
+body .heroGlassConsole{min-height:350px;border:1px solid #d7e7de!important;border-radius:28px;background:radial-gradient(circle at 50% 35%,#d7eee3 0,#edf6f1 42%,#fff 85%)!important;box-shadow:0 18px 48px rgba(41,89,63,.09)!important;color:#2d5947}
+body .heroConsoleTop{border-bottom:1px solid #d9e8df;color:#668579}
+body .heroConsoleLive{color:#168363}
+body .heroConsoleCore h3{color:#254b3b}
+body .heroConsoleCore p{color:#71867b}
+body .heroConsoleOrb{background:radial-gradient(circle,#fff 0,#d6ece0 58%,#a7d3bb 100%);border:1px solid #b9d8c6;box-shadow:0 0 50px #5ba77a28}
+body .heroConsoleOrb span{color:#087d5d}
+body .heroConsoleSteps>div{background:#ffffffd9;border:1px solid #dce9e1;border-radius:13px}
+body .heroConsoleSteps>div b{color:#345d4b}
+body .heroConsoleSteps>div small{color:#82958b}
+body .heroConsoleButton{width:100%;margin-top:14px}
+/* Promotion carousel and category catalog */
+body .promoSection{padding:10px 0 18px}
+body .promoTrack{gap:16px;padding:5px 3px 18px;scrollbar-color:#b8d2c4 transparent}
+body .promoSlide{flex-basis:min(850px,88vw);min-height:230px;border:1px solid #d6e6dd!important;border-radius:23px;background:linear-gradient(115deg,#fff 0%,#edf6f0 62%,#e3f0e9 100%)!important;box-shadow:0 12px 34px rgba(42,83,60,.08)!important;color:#28483b!important}
+body .promoSlide h3{color:#244b3a}
+body .promoSlide p{color:#6c8176}
+body .promoMedia{border:1px solid #d6e5dc;box-shadow:0 8px 22px #305d4314}
+body .featuredSection{padding:18px 0 24px}
+body .featuredTableWrap{background:#fff!important;border:1px solid #dce7e1!important;border-radius:20px;box-shadow:0 8px 25px rgba(43,78,59,.06)}
+body #store{padding-top:30px}
+body #store .sectionHead{padding:0 2px}
+body #store .sectionHead h2{font-size:clamp(23px,3vw,31px)}
+body .catalogTrust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0}
+body .catalogTrust>div{padding:13px 15px;border:1px solid #dce8e1;border-radius:15px;background:#fff}
+body .catalogTrust b{display:block;color:#355f4c;font-size:12px}
+body .catalogTrust span{display:block;color:#83958c;font-size:10px;margin-top:4px}
+body .catalogAvailabilityTabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+body .catalogAvailabilityTabs button{border:1px solid #dce7e1;border-radius:999px;padding:9px 14px;background:#fff;color:#658174;font-size:11px}
+body .catalogAvailabilityTabs button.active{background:#e8f4ed;border-color:#bcd8c8;color:#087d5d;font-weight:800}
+body .categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 20px}
+body .categoryCard{min-height:94px;border:1px solid #e0e9e4!important;border-radius:18px;background:#fff!important;color:#2c4b3c!important;box-shadow:0 7px 22px rgba(42,78,59,.055)!important}
+body .categoryCard:hover{border-color:#a9cdb9!important;background:#fafffc!important;transform:translateY(-3px)}
+body .categoryIcon{width:48px;height:48px;flex-basis:48px;border-radius:14px;background:linear-gradient(145deg,#edf6f0,#e7f1f6)!important;border:1px solid #dce9e1!important;color:#378269!important}
+body .categoryCard b{font-size:13px;color:#294b3b}
+body .categoryCard small{color:#84968d}
+body #serviceGrid .service{background:#fff!important;border:1px solid #e0e9e4!important;color:#2a493a!important;box-shadow:0 8px 24px rgba(40,76,57,.06)!important}
+body #serviceGrid .service h3,body #serviceGrid .service b{color:#2b4b3b}
+body #serviceGrid .service p{color:#74877d}
+body #serviceGrid .service .serviceFoot{border-top:1px solid #edf2ee}
+body #serviceGrid .service .btn:not(.primary){background:#f1f6f3;color:#466e5a;border:1px solid #dce8e1}
+/* Reviews, payment and information areas stay light and consistent */
+body .contactPayments{background:linear-gradient(180deg,#f4f8f5,#eaf3ee)!important;border-top:1px solid #dce7e1}
+body .contactPaymentsHead h2{color:#254b3b}
+body .contactTile{background:#fff!important;border:1px solid #dce7e1!important;color:#385e4d!important;box-shadow:0 6px 18px rgba(40,76,57,.05)}
+body .contactTile .tileIcon{background:#e9f4ed;color:#087d5d}
+/* Auth and account-entry screens share the storefront identity */
+body .loginGate{z-index:10020;background:rgba(232,241,235,.86)!important;backdrop-filter:blur(14px)!important;padding:22px}
+body .loginGateCard{width:min(940px,100%);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0;padding:0!important;overflow:hidden;border:1px solid #d5e5dc!important;border-radius:28px!important;background:#fff!important;box-shadow:0 28px 80px rgba(39,79,57,.18)!important}
+body .loginGateCard>.authBrandPanel{grid-column:1;grid-row:1 / span 12;min-height:570px}
+body .loginGateCard>:not(.authBrandPanel){grid-column:2;margin-inline:32px}
+body .loginGateCard>.loginGateBrand{margin-top:38px!important}
+body .loginGateCard h2{font-size:28px!important;color:#244b3b!important;margin:12px 32px 6px!important}
+body .loginGateCard>.sub,body .loginGateCard>form,body .loginGateCard>.loginNote,body .loginGateCard>.loginLinks{margin-inline:32px}
+body .loginGateCard>form{margin-top:18px}
+body .loginGateCard .field label{color:#456b59}
+body .loginGateCard input{border-radius:13px!important;background:#fbfdfb!important;border:1px solid #dce8e1!important;color:#27483a!important}
+body .loginGateCard .loginNote{background:#f3f8f5!important;border:1px solid #dce9e1!important;color:#71847a!important}
+body .loginGateCard .loginLinks{margin-bottom:34px}
+body .loginGateCard .supportLink{color:#087d5d}
+body .authBrandPanel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:410px;overflow:hidden;padding:34px 24px;background:radial-gradient(circle at 50% 38%,#e1f1e8 0,#edf6f1 42%,#e7f0f4 100%);text-align:center}
+body .authBrandPanel:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#77b99a55 1px,transparent 1px);background-size:24px 24px;opacity:.5}
+body .authBrandOrbit{position:absolute;border:1px solid #84b69c;border-radius:50%;pointer-events:none}
+body .authOrbitA{width:270px;height:130px;transform:rotate(-28deg)}
+body .authOrbitB{width:220px;height:220px;border-color:#b2d2c0}
+body .authBrandCore{position:relative;z-index:1;width:116px;height:116px;display:grid;place-items:center;border-radius:34px;background:linear-gradient(145deg,#fff,#dceee3);border:1px solid #bcd9c7;color:#087d5d;font:800 70px 'Inter';box-shadow:0 18px 42px #3c8d6728,inset 0 1px #fff}
+body .authBrandChip{position:absolute;z-index:2;padding:7px 13px;border-radius:999px;border:1px solid #c9dfd2;background:#ffffffde;color:#4a8067;font:700 10px 'Inter';box-shadow:0 6px 15px #315e4212}
+body .authChipA{top:22%;right:18%}body .authChipB{bottom:29%;right:16%}body .authChipC{top:44%;left:13%}
+body .authBrandCaption{position:relative;z-index:1;margin-top:28px;color:#087d5d;font:700 11px 'Inter';letter-spacing:2px}
+body .authBrandPanel p{position:relative;z-index:1;color:#5d7d6c;font-size:14px;margin:8px 0 0}
+body .loginGateBrand{color:#244b3b!important;font-size:19px!important}
+body .loginGateBrand span{color:#087d5d!important}
+body #authModal .modalbox.authModalBox{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0;padding:0!important;overflow:hidden;border:1px solid #d6e6dc!important;border-radius:26px!important;background:#fff!important;box-shadow:0 25px 70px rgba(39,79,57,.18)!important}
+body #authModal .authBrandPanel{grid-column:1;grid-row:1;min-height:470px}
+body #authModal .authFormPanel{grid-column:2;padding:46px 34px 34px}
+body #authModal .authFormPanel h2{color:#244b3b}
+body #authModal .authFormPanel .sub{color:#74877d}
+body #authModal .authFormPanel input{background:#fbfdfb!important;border:1px solid #dce8e1!important;color:#27483a!important;border-radius:12px}
+body #authModal .close{z-index:4;color:#587568}
+body .modal{background:rgba(232,241,235,.82)!important;backdrop-filter:blur(12px)!important}
+body .modalbox{background:#fff!important;color:#263b34!important;border-color:#dce7e1!important;box-shadow:0 24px 70px rgba(39,79,57,.16)!important}
+body .modalbox h2,body .modalbox h3{color:#254b3b}
+body .modalbox .sub,body .modalbox label{color:#71847b}
+body .modalbox input,body .modalbox textarea,body .modalbox select{background:#fbfdfb!important;color:#263b34!important;border-color:#dce7e1!important}
+body .modalbox .close{color:#668174}
+body .loginGateCard .authBrandPanel{border-inline-end:1px solid #d8e8df}
+@media(max-width:920px){
+ body .heroSimpleInner{grid-template-columns:1fr;gap:16px}
+ body .heroGlassConsole{min-height:300px}
+ body .categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ body .shell{padding-inline:16px}
+ body .top{height:auto;min-height:66px}
+ body .nav{gap:8px}
+ body .brand{font-size:17px}
+ body .heroSimple{padding:20px 0 14px}
+ body .heroMainCopy{padding:10px 0}
+ body .heroSimple h1{font-size:clamp(29px,8vw,39px)}
+ body .heroAudience{font-size:15px}
+ body .heroSimple .lead{font-size:12px}
+ body .gsmQuickLinks{grid-template-columns:1fr}
+ body .heroGlassConsole{padding:17px;border-radius:20px}
+ body .heroConsoleSteps{gap:7px}
+ body .heroConsoleSteps>div{padding:9px 7px}
+ body .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body .categoryCard{min-height:82px;padding:10px}
+ body .categoryIcon{width:39px;height:39px;flex-basis:39px}
+ body .catalogTrust{grid-template-columns:1fr;gap:8px}
+ body .promoSlide{grid-template-columns:1fr;flex-basis:88vw;padding:18px;gap:12px}
+ body .promoMedia{max-height:170px}
+ body .loginGate{padding:12px}
+ body .loginGateCard{display:flex;flex-direction:column;max-height:94vh;overflow:auto;border-radius:22px!important}
+ body .loginGateCard>.authBrandPanel{min-height:205px;max-height:205px;padding:16px}
+ body .loginGateCard .authBrandCore{width:65px;height:65px;border-radius:20px;font-size:39px}
+ body .loginGateCard .authBrandCaption{margin-top:10px;font-size:9px}
+ body .loginGateCard .authBrandPanel p{font-size:11px;margin-top:4px}
+ body .loginGateCard .authBrandChip{font-size:8px;padding:5px 8px}
+ body .loginGateCard>.loginGateBrand{margin:20px 22px 0!important}
+ body .loginGateCard>:not(.authBrandPanel){margin-inline:22px}
+ body .loginGateCard h2{font-size:23px!important;margin:10px 22px 6px!important}
+ body .loginGateCard>.loginLinks{margin-bottom:22px}
+ body #authModal .modalbox.authModalBox{display:flex;flex-direction:column;max-height:92vh;overflow:auto;border-radius:22px!important}
+ body #authModal .authBrandPanel{min-height:185px;max-height:185px;padding:14px}
+ body #authModal .authBrandCore{width:62px;height:62px;border-radius:18px;font-size:36px}
+ body #authModal .authBrandCaption{margin-top:8px;font-size:9px}
+ body #authModal .authBrandPanel p{font-size:11px;margin-top:3px}
+ body #authModal .authBrandChip{font-size:8px;padding:5px 8px}
+ body #authModal .authFormPanel{padding:25px 22px 24px}
+ body #authModal .authFormPanel h2{font-size:23px}
+}
