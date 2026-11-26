@@ -24,14 +24,6 @@ begin
   if not private.is_telegram_linked() then
     raise exception 'Telegram verification required' using errcode = '42501';
   end if;
-  if exists (
-    select 1 from public.site_settings
-    where id = true and maintenance_mode is true
-  ) then
-    raise exception 'KRYVON is under maintenance. New orders are temporarily disabled.'
-      using errcode = 'P0001';
-  end if;
-
   v_key := coalesce(p_idempotency_key, gen_random_uuid());
   if p_idempotency_key is not null then
     select * into v_order
