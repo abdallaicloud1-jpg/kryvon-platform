@@ -663,3 +663,52 @@ body .modalbox .close,body .installClose{background:#ffead3!important;color:#754
 body .detailHero,body .detailCell{background:linear-gradient(130deg,#ffe4c5,#fff6e9)!important;border-color:#edc89f!important;color:#603b1f!important}
 body .pill,body .statusBadge.isAvailable,body .publicStatus{color:#6a3b19!important;background:#fff0dc!important;border-color:#e7b47f!important}
 @media(max-width:600px){body .memberSecurity,body .gsmQuickLink,body .gsmStatusCard,body .memberWalletCard,body .memberDepositCard,body .orderCard,body .categoryCard,body #serviceGrid .service{border-radius:18px!important}}
+
+
+/* Rental tools storefront — light reference cards and green checkout */
+body.rental-tools-mode #store{background:#f4f5f6;color:#182d25;border-radius:28px}
+body.rental-tools-mode #store .sectionHead h2,body.rental-tools-mode #store .sectionHead .kicker{color:#183d30}
+body.rental-tools-mode #catalogCount{color:#587368}
+body.rental-tools-mode #serviceGrid.rental-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;direction:rtl}
+#serviceGrid.rental-tools-grid .rentalToolCard{min-width:0;min-height:122px;padding:14px 10px;border:1px solid #e0e5e2;border-radius:17px;background:#fff;box-shadow:0 5px 18px #173d2c0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#1c2c25;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#serviceGrid.rental-tools-grid .rentalToolCard:hover{transform:translateY(-3px);border-color:#15916d;box-shadow:0 10px 24px #087d5b18}
+.rentalToolLogo{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#f7f9fa;overflow:hidden}
+.rentalToolLogo img{width:100%;height:100%;object-fit:contain}
+.rentalToolCard b{font-size:12px;line-height:1.5;text-align:center;font-weight:750}
+.rentalToolCard small{font-size:10px;color:#6c8379}
+.rentalPlansModal{z-index:10020}
+.rentalPlansBox,.rentalOrderBox{width:min(620px,100%);max-height:min(90vh,900px);overflow:auto;background:#fff!important;color:#19372b!important;border:1px solid #dce7e1!important;border-radius:22px!important;box-shadow:0 24px 70px #183c2d24!important}
+.rentalPlansBox h2,.rentalOrderBox h2{color:#193b2e;margin:7px 0 4px}
+.rentalPlansList{display:grid;gap:11px;margin-top:18px}
+.rentalPlanCard{border:1px solid #dfe9e3;border-radius:15px;padding:14px;background:#fff}
+.rentalPlanIdentity{display:flex;align-items:center;gap:12px}
+.rentalPlanIdentity img,.rentalPlanIdentity>span{width:46px;height:46px;object-fit:contain;border-radius:11px;background:#f5f8f6;display:grid;place-items:center}
+.rentalPlanIdentity b{display:block;color:#1b392d;font-size:14px}
+.rentalPlanIdentity small{display:block;color:#688074;font-size:11px;margin-top:4px}
+.rentalPlanFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #edf1ee}
+.rentalPlanFoot strong{color:#087d5d;background:#edf7f1;border-radius:30px;padding:5px 10px;font-size:13px}
+.rentalStepper{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:20px 0;padding:12px;border:1px solid #dce8e1;border-radius:14px;background:#fbfdfb}
+.rentalStepper>div{display:grid;justify-items:center;gap:5px;color:#7a8c83;min-width:45px}
+.rentalStepper i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e8efeb;font-style:normal;font-size:12px;font-weight:800}
+.rentalStepper b{font-size:10px}
+.rentalStepper>div.active{color:#087d5d}.rentalStepper>div.active i,.rentalStepper>div.done i{background:#0a8061;color:white}
+.rentalStepper>span{height:1px;flex:1;background:#dce8e1}
+.rentalOrderPanel{padding:6px 0 14px}
+.rentalOrderPanel h3{color:#087d5d;text-align:center;margin:10px 0}
+.rentalOrderBox .field label{color:#35594a}
+.rentalOrderBox textarea{width:100%;min-height:100px;background:#fbfdfb;border:1px solid #d8e6de;color:#18372a;border-radius:12px;padding:12px}
+.rentalPaymentChoice{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #0a8b68;border-radius:14px;background:#edf7f2}
+.rentalPaymentChoice>div{flex:1}.rentalPaymentChoice b,.rentalPaymentChoice small{display:block}.rentalPaymentChoice small{font-size:11px;color:#668174;margin-top:4px}
+.rentalPaymentMark,.rentalSelectedMark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0a8061;color:#fff;font-weight:800}
+.rentalSelectedMark{width:23px;height:23px}
+.rentalOrderSummary,.rentalConfirmCard{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:15px;margin-top:13px;border:1px solid #dce9e1;border-radius:14px;background:#fbfdfb}
+.rentalOrderSummary span,.rentalConfirmCard span{color:#6a8175;font-size:12px}
+.rentalOrderSummary b,.rentalConfirmCard b{color:#244b38;font-size:13px}
+.rentalOrderSummary strong,.rentalConfirmCard strong{color:#087d5d;font-size:16px}
+.rentalConfirmCard p{grid-column:1/-1;margin:5px 0 0;color:#61776c;font-size:12px;line-height:1.8}
+.rentalSuccessMark{width:58px;height:58px;margin:15px auto;border-radius:50%;display:grid;place-items:center;background:#e6f6ed;color:#07845e;font-size:30px;font-weight:800}
+.rentalOrderActions{display:flex;gap:9px;margin-top:15px}.rentalOrderActions button{flex:1}
+.rentalOrderBox .btn.primary,.rentalPlansBox .btn.primary{background:#0b8061!important;color:#fff!important;border-color:#0b8061!important;box-shadow:none!important}
+.rentalOrderBox .btn:not(.primary){background:#f2f6f3;color:#355c4b;border:1px solid #dce8e0}
+@media(max-width:900px){#serviceGrid.rental-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#serviceGrid.rental-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#serviceGrid.rental-tools-grid .rentalToolCard{min-height:116px;padding:12px 8px}.rentalPlansBox,.rentalOrderBox{padding:20px 16px!important}.rentalStepper{gap:2px;padding:9px 6px}.rentalStepper>div{min-width:39px}.rentalStepper b{font-size:9px}.rentalOrderSummary,.rentalConfirmCard{grid-template-columns:90px 1fr}}
