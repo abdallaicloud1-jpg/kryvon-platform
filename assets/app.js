@@ -106,7 +106,7 @@ function renderRentalTools(grid,cg,search){
  const visible=ordered.filter(s=>!search||[name(s),desc(s)].some(v=>String(v||'').toLowerCase().includes(search)));
  $('#catalogCount').textContent=formatCount(visible.length)+' أدوات للإيجار';
  grid.innerHTML=visible.map(s=>'<button type="button" class="rentalToolCard" data-rental-tool="'+s.id+'"><span class="rentalToolLogo">'+(s.image_url?'<img src="'+esc(safeHttpUrl(s.image_url))+'" alt="'+esc(name(s))+'" loading="lazy">':'<span>◈</span>')+'</span><b>'+esc(name(s))+'</b><small>إيجار حساب</small></button>').join('')||'<div class="empty emptyCatalog">لا توجد أدوات مطابقة للبحث.</div>';
- $('[data-rental-tool]').forEach(b=>b.onclick=()=>showRentalPlans(services.find(s=>s.id===b.dataset.rentalTool)));
+ document.querySelectorAll('[data-rental-tool]').forEach(b=>b.onclick=()=>showRentalPlans(services.find(s=>s.id===b.dataset.rentalTool)));
 }
 function showRentalPlans(tool){
  if(!tool)return;
@@ -125,8 +125,8 @@ function showServiceDetails(s,push=true){if(!s)return;const st=status(s),active=
 function openOrder(id){selected=services.find(s=>s.id===id);if(!isOrderableService(selected)){toast(lang==='ar'?'الخطة غير جاهزة للطلب بعد.':'This plan is not ready to order yet.');return}if(!session){openAuth('signin');return}orderIdempotencyKey=crypto.randomUUID();rentalOrderStep=1;$('#orderTitle').textContent='تأكيد طلب الإيجار';$('#orderDescription').textContent=name(selected);$('#orderNote').value='';renderRentalOrderStep();$('#orderModal').classList.add('show')}
 
 function renderRentalOrderStep(){
- $('[data-order-panel]').forEach(p=>p.classList.toggle('hidden',Number(p.dataset.orderPanel)!==rentalOrderStep));
- $('.rentalStepper [data-step]').forEach(el=>{const n=Number(el.dataset.step);el.classList.toggle('active',n===rentalOrderStep);el.classList.toggle('done',n<rentalOrderStep)});
+ document.querySelectorAll('[data-order-panel]').forEach(p=>p.classList.toggle('hidden',Number(p.dataset.orderPanel)!==rentalOrderStep));
+ document.querySelectorAll('.rentalStepper [data-step]').forEach(el=>{const n=Number(el.dataset.step);el.classList.toggle('active',n===rentalOrderStep);el.classList.toggle('done',n<rentalOrderStep)});
  $('#orderBack').classList.toggle('hidden',rentalOrderStep===1||rentalOrderStep===4);
  $('#orderNext').classList.toggle('hidden',rentalOrderStep>=3);
  $('#submitOrder').classList.toggle('hidden',rentalOrderStep!==3);
