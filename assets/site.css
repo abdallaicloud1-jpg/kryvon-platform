@@ -418,3 +418,65 @@ td{color:#284c38}
 .installIcon{color:#fff;background:linear-gradient(135deg,#176b4b,#e88936)}
 #telegramRequiredGate .loginGateCard{border-top:4px solid #e88936}
 @media(max-width:560px){.loginGate{padding:14px 10px}.loginGateCard{border-radius:21px}.loginGateCard h1,.loginGateCard h2{font-size:24px}.loginGateCard input{font-size:16px}}
+
+
+/* KRYVON floating glass bubbles — evergreen, ivory and warm orange */
+:root{--bubble-green:#176b4b;--bubble-green-2:#27865e;--bubble-orange:#e88936;--bubble-cream:#fff8ef;--bubble-mint:#edf7f0;--bubble-ink:#214c35;--bubble-line:#d8e8dc}
+:where(.gsmQuickLink,.gsmStatusCard,.heroGlassConsole,.heroConsoleSteps>div,.heroConsoleStats>div,.stat,.accountStat,.accountStats>div,.memberWalletCard,.memberDepositCard,.orderCard,.categoryCard,.service,#categoryCards .categoryCard,#serviceGrid .service,.promoSlide,.promoSlideCard,.promoHero,.promoGroup,.promoStudio,.promoCategoryCard,.promoServicePicker,.apiStat,.apiCategory,.apiService,.apiProviderItem,.settingsCard,.notice,.announcement,.featuredTableWrap,.tablewrap,.custTimelineItem,.custStats>div,.walletCard,.balanceCard,.quickAction,.floatingBubble,.glassBubble,.bubbleCard){
+ color:var(--bubble-ink);
+ border-color:var(--bubble-line);
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,247,240,.94) 68%,rgba(255,248,239,.92));
+ box-shadow:0 12px 32px rgba(30,85,53,.09),inset 0 1px rgba(255,255,255,.95);
+ backdrop-filter:blur(18px) saturate(135%);
+ -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+:where(.gsmQuickLink,.gsmStatusCard,.heroConsoleSteps>div,.heroConsoleStats>div,.stat,.accountStat,.memberWalletCard,.memberDepositCard,.orderCard,.categoryCard,.service,.promoSlide,.promoSlideCard,.promoCategoryCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.walletCard,.balanceCard,.quickAction,.floatingBubble,.glassBubble,.bubbleCard){
+ border-radius:20px;
+}
+:where(.gsmQuickLink,.categoryCard,#categoryCards .categoryCard,.promoCategoryCard,.quickAction):nth-child(even){
+ background:linear-gradient(145deg,#fff 0%,#fff8ef 100%);
+ border-color:#f0ddc7;
+}
+:where(.gsmQuickIcon,.gsmStatusIcon,.categoryIcon,.serviceIcon,.apiCatIcon,.promoCategoryIcon,.walletIcon,.bubbleIcon){
+ color:#176b4b;
+ background:linear-gradient(145deg,#e7f4eb 0%,#fff0df 100%);
+ border:1px solid #d8e8dc;
+ box-shadow:inset 0 1px #fff,0 7px 18px rgba(35,91,57,.07);
+}
+:where(.heroConsoleOrb,.orb){
+ border-color:#9ac9a9;
+ background:radial-gradient(circle at 35% 30%,#fff 0%,#e7f4eb 46%,#fff0df 100%);
+ box-shadow:inset 0 0 28px rgba(23,107,75,.12),0 0 28px rgba(232,137,54,.12);
+}
+:where(.heroConsoleOrb:before,.heroConsoleOrb:after){border-color:#e8893680}
+:where(.heroConsoleOrb span,.heroConsoleCore .kicker,.gsmStatusCard .gsmMetricValue,.heroConsoleStats b){color:#176b4b;text-shadow:none}
+:where(.heroConsoleOrb i,.heroConsoleOrb b){background:#e88936;box-shadow:0 0 12px #e8893680}
+:where(.orderCard:before){background:linear-gradient(180deg,#176b4b,#e88936)}
+:where(.serviceDetailsModal .modalbox,#serviceDetailsModal .modalbox,.modalbox,.installCard,.loginGateCard){
+ background:linear-gradient(150deg,#fff 0%,#f3f9f4 72%,#fff7ed 100%);
+ color:#214c35;border-color:#d8e8dc;
+ box-shadow:0 28px 85px rgba(29,76,47,.18),inset 0 1px #fff;
+}
+:where(.serviceDetailsModal .detailHero,#serviceDetailsModal .detailHero,.serviceDetailsModal .detailCell,#serviceDetailsModal .detailCell){
+ background:linear-gradient(130deg,#eaf5ed,#fff5e8);
+ border-color:#dce9df;color:#315b43;
+}
+:where(.promoSlide:before,.promoHero:before,.promoGroup:before,.promoStudio:before,.gsmStatusCard:before,.memberWalletCard:before,.memberDepositCard:before){
+ background:radial-gradient(circle,rgba(232,137,54,.13),rgba(39,134,94,.06) 55%,transparent 72%);
+}
+:where(.promoSlide:hover,.promoSlideCard:hover,.promoCategoryCard:hover,.gsmQuickLink:hover,.categoryCard:hover,.service:hover,#serviceGrid .service:hover){
+ border-color:#9ac9a9;
+ box-shadow:0 18px 38px rgba(30,85,53,.13),0 0 0 1px rgba(232,137,54,.12);
+}
+:where(.pill,.statusBadge.isAvailable,.publicStatus,.apiLinkState.linked){
+ color:#176b4b;background:#edf8f0;border-color:#b9ddc3;
+}
+:where(.btn.primary,.heroConsoleButton,.service .btn.primary){
+ background:linear-gradient(110deg,#176b4b,#27865e 72%,#e88936);
+ color:#fff;border:0;box-shadow:0 9px 22px rgba(23,107,75,.18);
+}
+:where(.btn.primary:hover,.heroConsoleButton:hover,.service .btn.primary:hover){filter:brightness(1.04);box-shadow:0 12px 26px rgba(23,107,75,.22)}
+:where(.kicker,.promoEyebrow,.apiEyebrow){color:#b96d2b}
+@media(prefers-reduced-motion:no-preference){
+ :where(.gsmQuickLink,.categoryCard,#categoryCards .categoryCard,.service,#serviceGrid .service,.promoCategoryCard,.apiCategory,.memberWalletCard,.memberDepositCard){transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+}
