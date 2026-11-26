@@ -383,3 +383,38 @@ td{color:#284c38}
  .categoryCard b{font-size:14px}
  th,td{font-size:13px;padding:12px 10px}
 }
+
+
+/* Unified customer auth & overlay surfaces */
+.loginGate,.telegramRequiredGate{background:radial-gradient(ellipse at 15% 8%,#dcefe2 0,transparent 44%),radial-gradient(ellipse at 90% 90%,#fff0df 0,transparent 38%),rgba(238,246,240,.94);backdrop-filter:blur(16px)}
+.loginGateCard{background:linear-gradient(155deg,#fff 0%,#f7fbf8 72%,#fff8ef 100%);color:#193a2b;border:1px solid #d6e7da;border-radius:26px;box-shadow:0 28px 80px #234e351c,inset 0 1px #fff;padding:clamp(24px,5vw,40px)}
+.loginGateBrand{color:#176b4b;font:800 23px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:1px}
+.loginGateBrand span{color:#d77b2d}
+.loginGateCard h1,.loginGateCard h2{font-family:'IBM Plex Sans Arabic',sans-serif;color:#194b34;font-size:clamp(25px,4vw,31px);font-weight:800;line-height:1.45;margin:22px 0 8px}
+.loginGateCard p.sub,.loginGateCard .sub{color:#63796c;font-size:15px;line-height:1.9}
+.loginGateCard .field label{color:#355b44;font-size:15px;font-weight:750}
+.loginGateCard input,.loginGateCard select,.loginGateCard textarea{background:#fff;color:#193a2b;border:1px solid #d5e4d9;border-radius:13px;min-height:52px;padding:13px 15px;font-size:16px}
+.loginGateCard input:focus{border-color:#27865c;box-shadow:0 0 0 4px #27865c18;outline:0}
+.loginGateCard .loginNote{background:#f2f8f3;border:1px solid #dce9df;color:#5d7567;border-radius:14px;font-size:14px;line-height:1.9}
+.loginGateCard .navlink,.loginGateCard a{color:#176b4b;font-size:14px;font-weight:750}
+.loginGateCard .navlink:hover,.loginGateCard a:hover{color:#d77b2d}
+.loginGateCard .btn{min-height:48px}
+.loginGateCard .btn.primary{background:linear-gradient(115deg,#176b4b,#27865e);color:#fff}
+.loginGateCard .supportLink{color:#bd702d}
+#authModal .modalbox,.modal .modalbox{background:linear-gradient(155deg,#fff,#f5faf6 78%,#fff8ef);color:#193a2b;border:1px solid #d8e8dc;border-radius:24px;box-shadow:0 28px 85px #1b49301f}
+#authModal .modalbox h2,.modal .modalbox h2{font-family:'IBM Plex Sans Arabic',sans-serif;color:#194b34;font-size:26px;font-weight:800}
+#authModal .modalbox .sub,.modal .modalbox .sub{color:#687e71;font-size:14px;line-height:1.85}
+#authModal .modalbox .field label,.modal .modalbox .field label{color:#355b44;font-size:14px;font-weight:750}
+#authModal .modalbox input,.modal .modalbox input,.modal .modalbox textarea,.modal .modalbox select{background:#fff;color:#193a2b;border:1px solid #d5e4d9;border-radius:12px;min-height:48px;padding:12px 14px;font-size:15px}
+#authModal .modalbox input:focus,.modal .modalbox input:focus{border-color:#27865c;box-shadow:0 0 0 3px #27865c18;outline:0}
+#authModal .close,.modal .close{background:#f1f7f2;color:#557261;border:1px solid #dce8df}
+.installOverlay{background:rgba(237,246,239,.9)}
+.installCard{background:linear-gradient(155deg,#fff,#f5faf6 75%,#fff7ed);color:#193a2b;border:1px solid #dce8df;box-shadow:0 28px 80px #1b49301e}
+.installCard h2{font-family:'IBM Plex Sans Arabic',sans-serif;color:#194b34;font-weight:800}
+.installCard .sub{color:#687e71}
+.installSteps{background:#f4f8f4;border:1px solid #dce8df;color:#4e6858}
+.installSteps ol{color:#4e6858}
+.installClose{background:#f2f7f3;color:#526b5d;border-color:#dce8df}
+.installIcon{color:#fff;background:linear-gradient(135deg,#176b4b,#e88936)}
+#telegramRequiredGate .loginGateCard{border-top:4px solid #e88936}
+@media(max-width:560px){.loginGate{padding:14px 10px}.loginGateCard{border-radius:21px}.loginGateCard h1,.loginGateCard h2{font-size:24px}.loginGateCard input{font-size:16px}}
