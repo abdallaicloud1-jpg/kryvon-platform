@@ -374,3 +374,43 @@ body.member-mode .top #authBtn{display:none!important}
  body.member-mode .top .brand{font-size:10px}
  body.member-mode .memberHeaderBalance{min-width:78px;padding:6px 6px;font-size:8px}
 }
+
+
+/* KRYVON mobile category-card correction — screenshot reference */
+@media(max-width:850px){
+ body:not(.member-mode) #store #categoryCards.categoryGrid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:9px!important;align-items:stretch!important;margin:14px 0 20px!important;
+ }
+ body:not(.member-mode) #store #categoryCards .categoryCard,
+ body:not(.member-mode) #store #categoryCards .categoryCard:nth-child(n),
+ body:not(.member-mode) #store #categoryCards .categoryCard:nth-child(even){
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;text-align:center!important;
+  gap:7px!important;width:auto!important;height:auto!important;min-height:124px!important;
+  max-height:148px!important;padding:9px 4px!important;overflow:hidden!important;
+  border:1px solid #dbe8e1!important;border-radius:20px!important;
+  background:linear-gradient(155deg,#ffffff 0%,#f8fcf9 100%)!important;
+  color:#10251a!important;box-shadow:0 7px 18px rgba(15,57,35,.12),inset 0 1px #fff!important;
+ }
+ body:not(.member-mode) #store #categoryCards .categoryIcon{
+  display:grid!important;place-items:center!important;flex:0 0 50px!important;
+  width:50px!important;height:50px!important;min-width:50px!important;
+  border-radius:14px!important;padding:0!important;overflow:hidden!important;
+  border:2px solid #62e9a0!important;
+  background:radial-gradient(circle at 35% 25%,#5affb6 0%,#087d42 45%,#001e16 100%)!important;
+  color:#fff!important;box-shadow:0 0 12px #00c76c66,inset 0 0 10px #b9ffda55!important;
+ }
+ body:not(.member-mode) #store #categoryCards .categoryBadgeArt{width:100%!important;height:100%!important;display:block!important}
+ body:not(.member-mode) #store #categoryCards .categoryCard>span:not(.categoryIcon){display:block!important;max-width:100%!important}
+ body:not(.member-mode) #store #categoryCards .categoryCard b{display:block!important;font-size:11px!important;line-height:1.35!important;color:#11251a!important;font-weight:900!important;overflow-wrap:anywhere!important}
+ body:not(.member-mode) #store #categoryCards .categoryCard small{display:block!important;margin-top:3px!important;font-size:9px!important;line-height:1.3!important;color:#64786c!important}
+ body:not(.member-mode) #store #categoryCards .categoryArrow{display:none!important}
+}
+@media(max-width:390px){
+ body:not(.member-mode) #store #categoryCards.categoryGrid{gap:7px!important}
+ body:not(.member-mode) #store #categoryCards .categoryCard,
+ body:not(.member-mode) #store #categoryCards .categoryCard:nth-child(n){min-height:116px!important;padding:7px 3px!important;border-radius:17px!important}
+ body:not(.member-mode) #store #categoryCards .categoryIcon{width:46px!important;height:46px!important;min-width:46px!important;flex-basis:46px!important}
+ body:not(.member-mode) #store #categoryCards .categoryCard b{font-size:10px!important}
+}
