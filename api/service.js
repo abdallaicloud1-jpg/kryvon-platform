@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
   try {
     const service = await readRow("services", id, "id,name,name_ar,slug,description,description_ar,price,currency,status,is_active,estimated_time,requirements,requirements_ar,image_url,category_id");
     const publicText = [service?.name, service?.name_ar, service?.description, service?.description_ar, service?.slug].filter(Boolean).join(" ");
-    if (!service || /(bypass|\\bfrp\\b|remove.{0,25}account|account.{0,25}remove|icloud.{0,25}(unlock|bypass)|mi.{0,25}(remove|unlock)|mdm.{0,25}(remove|bypass)|تجاوز.{0,15}(حماية|حساب|قفل)|تخطي.{0,15}(حماية|حساب|قفل)|إزالة.{0,15}(حساب|قفل)|ازالة.{0,15}(حساب|قفل)|فك.{0,15}(حساب|قفل|حماية))/i.test(publicText)) {
+    if (!service || /(bypass|\bfrp\b|remove.{0,25}account|account.{0,25}remove|icloud.{0,25}(unlock|bypass)|mi.{0,25}(remove|unlock)|mdm.{0,25}(remove|bypass)|تجاوز.{0,15}(حماية|حساب|قفل)|تخطي.{0,15}(حماية|حساب|قفل)|إزالة.{0,15}(حساب|قفل)|ازالة.{0,15}(حساب|قفل)|فك.{0,15}(حساب|قفل|حماية))/i.test(publicText)) {
       res.status(404).setHeader("Content-Type", "text/html; charset=utf-8");
       return res.end("<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><title>الخدمة غير موجودة | KRYVON</title><h1>الخدمة غير موجودة</h1><a href='/'>العودة إلى KRYVON</a></html>");
     }

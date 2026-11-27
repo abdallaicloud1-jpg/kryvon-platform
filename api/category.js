@@ -21,12 +21,12 @@ module.exports = async function handler(req, res) {
   try {
     const rows = await readRows("service_categories", { id: "eq." + id, limit: "1" }, "id,name,name_ar,slug,description,description_ar,parent_category_id,image_url,is_active");
     const category = rows[0];
-    if (!category) return res.status(404).end("Not found");
+    if (!category || category.is_active === false) return res.status(404).end("Not found");
     const [children, rawServices] = await Promise.all([
       readRows("service_categories", { parent_category_id: "eq." + id, is_active: "eq.true", order: "sort_order.asc" }, "id,name,name_ar,slug"),
-      readRows("services", { category_id: "eq." + id, order: "sort_order.asc" }, "id,name,name_ar,slug,description,description_ar,price,currency,status,is_active,image_url")
+      readRows("services", { category_id: "eq." + id, is_active: "eq.true", order: "sort_order.asc" }, "id,name,name_ar,slug,description,description_ar,price,currency,status,is_active,image_url")
     ]);
-    const services = rawServices.filter(x => !/(bypass|\\bfrp\\b|remove.{0,25}account|account.{0,25}remove|icloud.{0,25}(unlock|bypass)|mi.{0,25}(remove|unlock)|mdm.{0,25}(remove|bypass)|تجاوز.{0,15}(حماية|حساب|قفل)|تخطي.{0,15}(حماية|حساب|قفل)|إزالة.{0,15}(حساب|قفل)|ازالة.{0,15}(حساب|قفل)|فك.{0,15}(حساب|قفل|حماية))/i.test([x.name,x.name_ar,x.description,x.description_ar,x.slug].filter(Boolean).join(" ")));
+    const services = rawServices.filter(x => !/(bypass|\bfrp\b|remove.{0,25}account|account.{0,25}remove|icloud.{0,25}(unlock|bypass)|mi.{0,25}(remove|unlock)|mdm.{0,25}(remove|bypass)|تجاوز.{0,15}(حماية|حساب|قفل)|تخطي.{0,15}(حماية|حساب|قفل)|إزالة.{0,15}(حساب|قفل)|ازالة.{0,15}(حساب|قفل)|فك.{0,15}(حساب|قفل|حماية))/i.test([x.name,x.name_ar,x.description,x.description_ar,x.slug].filter(Boolean).join(" ")));
     const title = category.name_ar || category.name || "قسم KRYVON";
     const description = category.description_ar || category.description || "قسم من كتالوج خدمات KRYVON GSM.";
     const canonical = SITE + "/category/" + category.id;
