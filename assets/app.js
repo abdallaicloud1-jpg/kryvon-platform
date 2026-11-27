@@ -177,7 +177,7 @@ async function overview(){
  const e=$('#dashContent');
  e.innerHTML='<div class="empty">جارٍ تجهيز لوحة حسابك…</div>';
  const [r,w,tg]=await Promise.all([
-  db.from('orders').select('id,status,service_name,created_at,amount,currency').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(5).abortSignal(AbortSignal.timeout(15000)),
+  db.from('orders').select('id,status,service_name,created_at,amount,currency').eq('user_id',session.user.id).order('created_at',{ascending:false}).abortSignal(AbortSignal.timeout(15000)),
   db.from('wallet_accounts').select('balance,currency').eq('user_id',session.user.id).abortSignal(AbortSignal.timeout(15000)),
   telegramCall({action:'link_status'})
  ]);
