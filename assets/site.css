@@ -1500,3 +1500,10 @@ body.member-mode .memberAlert,body.member-mode .memberSecurity{background:#fff;c
 .bottomNav{left:6px;right:6px;bottom:calc(5px + env(safe-area-inset-bottom));padding:5px}.bottomNav button{font-size:9px;padding:5px 1px}
 body.member-mode #dashboard{padding-top:6px}body.member-mode #dashTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}body.member-mode #dashTabs button{min-height:60px;font-size:9px;padding:4px 1px}body.member-mode #dashTabs button span{font-size:19px}body.member-mode .memberWelcome{padding:15px}body.member-mode .memberTopGrid{grid-template-columns:1fr 1fr;gap:6px}body.member-mode .memberOrderStats{gap:5px}body.member-mode .memberOrderStats .accountStat{padding:10px 3px}body.member-mode .memberOrderStats .accountStat b{font-size:18px}
 }
+
+/* Dashboard quick actions matching the signed-in reference */
+body.member-mode .memberQuickNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+body.member-mode .memberQuickNav button{min-width:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #e0e9e3;border-radius:17px;background:#fff;color:#17271e;font-size:10px;font-weight:800}
+body.member-mode .memberQuickNav button span{font-size:22px;color:#087d49}
+body.member-mode .memberQuickNav button:active{background:#dff6e8}
+@media(max-width:700px){body.member-mode .memberQuickNav{gap:5px}body.member-mode .memberQuickNav button{min-height:62px;font-size:9px;padding:5px 1px}body.member-mode .memberQuickNav button span{font-size:20px}}
