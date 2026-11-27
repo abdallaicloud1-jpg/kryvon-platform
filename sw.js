@@ -1,5 +1,5 @@
-const CACHE='kryvon-shell-v18';
-const SHELL=['/','/manifest.json','/icon.svg','/assets/site.css','/assets/app.js','/terms.html','/privacy.html','/refunds.html'];
+const CACHE='kryvon-shell-v19';
+const SHELL=['/','/manifest.json','/icon.svg','/assets/site.css','/assets/kryvon-reference.css','/assets/app.js','/terms.html','/privacy.html','/refunds.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
