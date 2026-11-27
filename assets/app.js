@@ -1,7 +1,7 @@
 
 (() => {
 const URL='https://jdvhiavdpscimbndmygd.supabase.co',KEY='sb_publishable_SL2GK8lz9nqfKxACPE8VoQ_8kGK2oL6',db=window.supabase.createClient(URL,KEY),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let lang='ar',currency='EGP',session=null,profile=null,settings={default_currency:'EGP',usdt_to_egp:null,featured_service_ids:[],announcement_text:''},categories=[],services=[],category='all',catalogAvailability='available',selected=null,orderIdempotencyKey=null,mode='signin',tab='overview',serviceStatusFilter='all',favoritesOnly=false,favoriteIds=new Set(JSON.parse(localStorage.getItem('kryvon_favorites_v1')||'[]')),userTheme=localStorage.getItem('kryvon_theme_v1')||'light',installPrompt=null,loginGateDismissed=false,pendingModalAuth=null,pendingGateAuth=null,pendingServiceRequestId=null,memberTheme=localStorage.getItem('kryvon_member_theme_v1')||'frost';
+let lang='ar',currency='EGP',session=null,profile=null,settings={default_currency:'EGP',usdt_to_egp:null,featured_service_ids:[],announcement_text:''},categories=[],services=[],category='all',catalogAvailability='available',selected=null,orderIdempotencyKey=null,mode='signin',tab='overview',serviceStatusFilter='all',favoritesOnly=false,favoriteIds=new Set(JSON.parse(localStorage.getItem('kryvon_favorites_v1')||'[]')),userTheme=localStorage.getItem('kryvon_theme_v1')||'dark',installPrompt=null,loginGateDismissed=false,pendingModalAuth=null,pendingGateAuth=null,pendingServiceRequestId=null,memberTheme=localStorage.getItem('kryvon_member_theme_v1')||'emerald';
 const RENTAL_CATEGORY_ID='a8f98393-426c-48fa-ac65-4db0cb025701';
 const RENTAL_TOOL_ORDER=['DFT PRO Tool','UnlockTool','TSM-Tool-PRO','Octoplus','CM2 Dongle','TFM Tool','AndroidWinTool (AWT)','AMT Android Multi Tool','MDM FIX Tool','CP-Tools','SK Unlocker','CF Tools','SIGMA PLUS','Pandora Tool','EFT PRO','UMT BOX','MST MobileSea','MRST PRO','Samsung Tool CellTool','Hydra Tool','KG Killer Tool','AnonySHU Tool','Griffin-Unlocker','TR-TOOLS','Z3X -- SamsTool','TMT Pro'];
 let rentalOrderStep=1;
@@ -95,10 +95,10 @@ function storefrontCategoryCards(){
   {key:'carrier',re:/iphone carrier|carrier unlock|carrier|network|شبكات|فك الشبكات/i,ar:'فك الشبكات',en:'Carrier Unlock',glyph:'🔒'},
   {key:'android',re:/android|أندرويد/i,ar:'خدمات Android',en:'Android',glyph:'🤖',search:'Android'},
   {key:'iphone',re:/iphone.*ipad|iphone-ipad-support|آيفون|ايفون|ايباد/i,ar:'خدمات iPhone و iPad',en:'iPhone · iPad',glyph:''},
-  {key:'xiaomi',re:/xiaomi|mi account|شاومي/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠'},
-  {key:'samsung',re:/samsung|سامسونج/i,ar:'خدمات Samsung',en:'Samsung',glyph:'📱',search:'Samsung'},
+  {key:'more',re:/more services|other services|أخرى|متنوعة|device services|خدمات الأجهزة/i,ar:'خدمات أخرى',en:'More Services',glyph:'⚙️'},
   {key:'huawei',re:/huawei|هواوي/i,ar:'خدمات Huawei',en:'Huawei',glyph:'🌺',search:'Huawei'},
-  {key:'more',re:/more services|other services|أخرى|متنوعة|device services|خدمات الأجهزة/i,ar:'خدمات أخرى',en:'More Services',glyph:'⚙️'}
+  {key:'samsung',re:/samsung|سامسونج/i,ar:'خدمات Samsung',en:'Samsung',glyph:'📱',search:'Samsung'},
+  {key:'xiaomi',re:/xiaomi|mi account|شاومي/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠'}
  ];
  const used=new Set();
  return profiles.map(p=>{
