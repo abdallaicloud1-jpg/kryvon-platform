@@ -1291,3 +1291,85 @@ body:not(.member-mode) #orderModal .empty{
 }
 body:not(.member-mode) #serviceDetailsModal .divider,
 body:not(.member-mode) #orderModal .divider{border-color:rgba(45,106,79,.15)}
+
+
+/* KRYVON light storefront refresh — isolated branch */
+:root{--bg:#f5f6f7;--panel:#fff;--panel2:#f8faf9;--line:#e4e8e6;--cyan:#087f63;--violet:#12a27e;--white:#17211e;--muted:#68756f;--green:#087f63}
+html{background:#f5f6f7}
+body{background:#f5f6f7;color:#17211e}
+.top{background:#ffffffed;border-bottom:1px solid #e7ebe9;box-shadow:0 3px 18px #10251a08}
+.brand{color:#13221c}.mark{background:radial-gradient(circle,#d8f6e9,#fff 68%);box-shadow:0 5px 18px #087f6320}
+.mark:before{background:radial-gradient(circle at 35% 30%,#fff 0,#a4f0d0 17%,#078563 55%,#064e42 100%);box-shadow:0 0 12px #087f6360,0 0 25px #087f6325}
+.mark:after{filter:drop-shadow(0 0 4px #087f63)}
+.btn{background:#fff;color:#17211e;border-color:#e2e8e4;border-radius:28px}
+.btn.primary{background:linear-gradient(120deg,#0c9875,#08745d);color:#fff;box-shadow:0 8px 22px #087f6326}
+.btn.ghost{background:#f1f5f2;color:#26352e}
+.links a,.navlink{color:#52635a}.links a:hover,.navlink:hover{color:#087f63}
+.heroSimple{padding:52px 0 24px}
+.heroSimple h1{font-size:clamp(34px,5vw,54px);line-height:1.35;color:#111a16}
+.heroSimple h1 span{background:linear-gradient(90deg,#087f63,#19aa86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroAudience{color:#68716d;font-size:clamp(16px,2vw,21px)}
+.heroSimple .eyebrow,.eyebrow,.kicker{color:#087f63}
+.heroPositionTag{background:#e8f6ef;color:#087f63;border:1px solid #cfeadd}
+.heroSearch .storeSearch,.storeSearch{background:#fff;color:#1b2922;border:1px solid #e0e7e2;border-radius:30px;box-shadow:0 8px 22px #14291d0c}
+.heroSearch .storeSearch{height:58px;padding-inline:22px}
+.heroActionRow .btn.ghost{color:#087f63}
+.heroGlassConsole{background:radial-gradient(circle at 50% 45%,#d8f6e9,#f6fbf8 60%,#fff);border:1px solid #dcebe3;box-shadow:0 18px 50px #0b6b4b14}
+.heroTrustLine{color:#617068}
+.section{color:#17211e}
+.sectionHead h2,.section h2{color:#111a16}
+.sub{color:#6a7770}
+.panel,.service{background:#fff;color:#17211e;border:1px solid #e5eae7;box-shadow:0 7px 22px #17291d08}
+.categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.categoryCard{min-height:142px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:18px 12px;background:#fff;color:#17211e;border:1px solid #e5e9e7;border-radius:24px;box-shadow:0 5px 16px #182b2008}
+.categoryCard:hover{background:#fafffc;border-color:#b6dfca;transform:translateY(-3px)}
+.categoryIcon{width:68px;height:68px;flex-basis:68px;border-radius:18px;background:linear-gradient(145deg,#e5fff1,#e5f2eb);border:1px solid #d0ecdc;color:#087f63;font-size:30px}
+.categoryCard b{font-size:14px;color:#18231e}.categoryCard small{color:#718078;font-size:11px}
+.catalogTrust>div,.accountStat,.memberWalletCard,.memberDepositCard{background:#fff;color:#17211e;border:1px solid #e5eae7;box-shadow:0 5px 18px #15251c08}
+.catalogAvailabilityTabs button{color:#53635a;border-color:#dfe8e2}
+.catalogAvailabilityTabs button.active{background:#e7f6ee;color:#087f63;border-color:#b9e2ca}
+#serviceGrid .service,#featuredGrid .service{background:#fff!important;color:#17211e!important;border-color:#e5eae7!important;box-shadow:0 8px 22px #14251b0a}
+#serviceGrid .service:nth-child(3n+2),#featuredGrid .service:nth-child(3n+2),#serviceGrid .service:nth-child(3n),#featuredGrid .service:nth-child(3n){background:#fff!important;border-color:#e5eae7!important}
+#serviceGrid .service h3,#featuredGrid .service h3{color:#17211e}
+#serviceGrid .service .sub,#featuredGrid .service .sub{color:#69766f}
+body.member-mode{background:#f5f7f6;color:#17211e}
+body.member-mode #dashboard{padding:18px 0 100px}
+body.member-mode #dashContent{gap:14px}
+.memberWelcome{background:linear-gradient(115deg,#087f63,#0b624e 88%);border:1px solid #0a795d;color:#fff;border-radius:24px;box-shadow:0 12px 30px #087f6320}
+.memberWelcome .memberTag{background:#fff2c8;color:#765300;border:0;font-weight:800}
+.memberTopGrid{gap:12px}
+.memberWalletCard,.memberDepositCard{border-radius:20px}
+.accountHero{background:linear-gradient(115deg,#087f63,#0a624e);border:0;border-radius:24px;color:#fff}
+.accountHero .sub{color:#e0f4eb}
+.accountBalance{color:#fff}
+.accountStat{border-radius:18px}.accountStat b{color:#087f63}
+.dashboard .side button{color:#53645b}
+.dashboard .side button.active,.dashboard .side button:hover{background:#e8f6ef;border-color:#c5e7d3;color:#087f63}
+.bottomNav{background:#ffffffed;border-top:1px solid #e5eae7;box-shadow:0 -8px 24px #14251b0a;backdrop-filter:blur(18px)}
+.bottomNav button{color:#77857d;border-radius:14px;font-size:11px}
+.bottomNav button.active{color:#087f63;background:#e4f5eb}
+.supportFloat{background:linear-gradient(110deg,#0c9875,#08745d);color:#fff}
+.footer{background:#14231d;color:#c6d4cc}
+.modalbox,.loginGateCard,.installCard{background:#fff;color:#17211e;border-color:#e4eae6}
+.field input,.field textarea,.field select,.tablewrap select{background:#fff;color:#17211e;border-color:#dfe7e2}
+@media(max-width:700px){
+ .shell{padding-inline:16px}
+ .top{height:auto;min-height:66px}
+ .top .nav{gap:8px}
+ .top .actions{gap:5px}
+ .top .actions .btn{font-size:11px;padding:9px 11px}
+ .heroSimple{padding:34px 0 18px}
+ .heroSimple h1{font-size:34px;line-height:1.4}
+ .heroAudience{font-size:16px;line-height:1.8}
+ .heroSearch{margin-top:18px}
+ .heroActionRow{gap:8px;flex-wrap:wrap}
+ .heroActionRow .btn{min-width:0;flex:1}
+ .heroGlassConsole{min-height:260px;margin-top:20px}
+ .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .categoryCard{min-height:136px;border-radius:22px;padding:14px 8px}
+ .categoryIcon{width:62px;height:62px;flex-basis:62px}
+ .section#store{padding-bottom:105px}
+ .bottomNav{grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 7px calc(8px + env(safe-area-inset-bottom))}
+ .bottomNav button{font-size:10px;padding:7px 2px}
+}
+@media(prefers-reduced-motion:reduce){.categoryCard,.btn{transition:none}}
