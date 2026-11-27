@@ -727,3 +727,11 @@ body.member-mode[data-member-theme="frost"] .memberThemeOpen{background:#e8f8ef!
  body.member-mode[data-member-theme="frost"] .memberCategoryCard{min-height:116px!important;padding:9px 4px!important;border-radius:17px!important}
  body.member-mode[data-member-theme="frost"] .memberCategoryIcon{width:54px!important;height:54px!important}
 }
+
+
+/* One-tap customer dark mode: preserve the Frost / Emerald visual language */
+.memberDarkToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 13px;border:1px solid #a9ddbf;border-radius:999px;background:linear-gradient(135deg,#e7f8ee,#d4f1e1);color:#075b35;font:700 12px inherit;white-space:nowrap;cursor:pointer;box-shadow:0 5px 15px #0a75401a;transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.memberDarkToggle:focus-visible,.memberThemeOpen:focus-visible{outline:3px solid #29b96f;outline-offset:3px}
+body.member-mode[data-member-theme="emerald"] .memberDarkToggle{background:linear-gradient(135deg,#d8f7e6,#b8edcf);color:#064126;border-color:#4dd58a;box-shadow:0 0 17px #19d87835}
+body.member-mode[data-member-theme="frost"] .memberDarkToggle{background:linear-gradient(135deg,#e8f8ef,#d8f2e3);color:#075b35;border-color:#a9ddbf}
+@media(max-width:600px){.memberDarkToggle{font-size:10px;min-height:35px;padding:7px 10px}.memberWelcome{column-gap:7px}.memberWelcomeText{flex:1 1 42%}.memberThemeOpen{flex:0 0 auto}}
