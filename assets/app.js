@@ -81,36 +81,27 @@ function storefrontIcon(key,fallback){
  return common.replace('</svg>','<g>'+ (art[key]||'<text x="36" y="48" text-anchor="middle" font-size="34" fill="#fff">'+(fallback||'◈')+'</text>')+'</g></svg>');
 }
 function storefrontCategoryCards(){
- const active=categories.filter(x=>x.is_active!==false&&categoryCounts(x.id).total>0);
- const roots=active.filter(x=>!x.parent_category_id);
- const pool=[...roots,...active.filter(x=>x.parent_category_id)];
+ const active=categories.filter(x=>x.is_active!==false);
+ const roots=active.filter(x=>!x.parent_category_id),pool=[...roots,...active.filter(x=>x.parent_category_id)];
  const profiles=[
   {key:'rent',re:/rent|rental|tool|box|إيجار|تأجير|أدوات/i,ar:'أدوات للإيجار',en:'Tools for Rent',glyph:'🛠️'},
-  {key:'carrier',re:/carrier|network|شبكات|فك الشبكات/i,ar:'فك الشبكات',en:'Carrier Unlock',glyph:'🔒'},
-  {key:'android',re:/android|أندرويد/i,ar:'خدمات Android',en:'Android',glyph:'🤖'},
-  {key:'iphone',re:/iphone|ipad|ios|آيفون|ايفون|ايباد/i,ar:'خدمات iPhone و iPad',en:'iPhone · iPad',glyph:''},
-  {key:'xiaomi',re:/xiaomi|mi account|شاومي|مي account/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠'},
-  {key:'samsung',re:/samsung|سامسونج/i,ar:'خدمات Samsung',en:'Samsung',glyph:'📱'},
-  {key:'huawei',re:/huawei|هواوي/i,ar:'خدمات Huawei',en:'Huawei',glyph:'🌺'},
-  {key:'more',re:/more services|other services|أخرى|متنوعة|خدمات الأجهزة/i,ar:'خدمات أخرى',en:'More Services',glyph:'⚙️'}
+  {key:'carrier',re:/iphone carrier|carrier unlock|carrier|network|شبكات|فك الشبكات/i,ar:'فك الشبكات',en:'Carrier Unlock',glyph:'🔒'},
+  {key:'android',re:/android|أندرويد/i,ar:'خدمات Android',en:'Android',glyph:'🤖',search:'Android'},
+  {key:'iphone',re:/iphone \/ ipad|iphone-ipad|iphone.*ipad|آيفون|ايفون|ايباد/i,ar:'خدمات iPhone و iPad',en:'iPhone · iPad',glyph:'',search:'iPhone'},
+  {key:'xiaomi',re:/xiaomi|mi account|شاومي/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠',search:'Xiaomi'},
+  {key:'samsung',re:/samsung|سامسونج/i,ar:'خدمات Samsung',en:'Samsung',glyph:'📱',search:'Samsung'},
+  {key:'huawei',re:/huawei|هواوي/i,ar:'خدمات Huawei',en:'Huawei',glyph:'🌺',search:'Huawei'},
+  {key:'more',re:/more services|other services|أخرى|متنوعة|device services|خدمات الأجهزة/i,ar:'خدمات أخرى',en:'More Services',glyph:'⚙️'}
  ];
- const used=new Set(),out=[];
- for(const p of profiles){
+ const used=new Set();
+ return profiles.map(p=>{
   let item=pool.find(x=>!used.has(x.id)&&p.re.test([x.slug,x.name,x.name_ar].filter(Boolean).join(' ')));
-  if(!item&&p.key==='more')item=roots.find(x=>!used.has(x.id));
-  if(!item)continue;
-  used.add(item.id);
-  const count=categoryCounts(item.id);
-  out.push({...p,item,count});
- }
- if(out.length<4){
-  roots.filter(x=>!used.has(x.id)).slice(0,8-out.length).forEach((item,i)=>{
-   used.add(item.id);out.push({key:'extra-'+i,ar:item.name_ar||item.name,en:item.name||item.name_ar,glyph:categoryGlyph(item.slug,item.name_ar||item.name),item,count:categoryCounts(item.id)});
-  });
- }
- return out;
+  if(p.key==='carrier'&&!item)item=pool.find(x=>!used.has(x.id)&&/usa-carrier|شبكات أمريكا/i.test([x.slug,x.name,x.name_ar].join(' ')));
+  if(p.key==='more'&&!item)item=pool.find(x=>!used.has(x.id)&&/device-services|خدمات الأجهزة/i.test([x.slug,x.name,x.name_ar].join(' ')));
+  if(item)used.add(item.id);
+  return {...p,item:item||null,count:item?categoryCounts(item.id):{orderable:0,upcoming:0,total:0}};
+ });
 }
-
 function serviceArtwork(s,cat){const glyph=categoryGlyph(cat?.slug||s?.slug,cat?.name_ar||cat?.name||s?.name_ar||s?.name),title=String(s?.name_ar||s?.name||'KRYVON').slice(0,34),safe=title.replace(/[&<>"]/g,' '),svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102c47"/><stop offset=".52" stop-color="#172347"/><stop offset="1" stop-color="#080e1b"/></linearGradient><radialGradient id="r"><stop stop-color="#00d4ff" stop-opacity=".45"/><stop offset="1" stop-color="#765bff" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" rx="30" fill="url(#g)"/><circle cx="500" cy="80" r="210" fill="url(#r)"/><path d="M0 285 Q180 180 330 280 T640 230 V360 H0Z" fill="#00d4ff" opacity=".07"/><g fill="none" stroke="#65dfff" stroke-opacity=".35"><circle cx="490" cy="150" r="90"/><circle cx="490" cy="150" r="120" stroke-dasharray="5 10"/><path d="M365 150h250M490 25v250" opacity=".5"/></g><text x="490" y="180" text-anchor="middle" font-size="92" fill="#e5faff">'+glyph+'</text><text x="36" y="288" font-size="23" font-family="Arial,sans-serif" font-weight="700" fill="#f4f7fc">'+safe+'</text><text x="38" y="323" font-size="13" letter-spacing="4" font-family="Arial,sans-serif" fill="#00d4ff">KRYVON · GSM SERVICES</text></svg>';return '<img src="data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)+'" alt="'+esc(title)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">'}
 function attachServiceImageFallbacks(root){
  if(!root)return;
@@ -132,12 +123,12 @@ function categoryTreeIds(id){const ids=[id],queue=[id];while(queue.length){const
 function categoryCounts(id){const ids=categoryTreeIds(id),items=services.filter(s=>ids.includes(s.category_id)),orderable=items.filter(isOrderableService);return {total:items.length,orderable:orderable.length,upcoming:items.length-orderable.length,children:categories.filter(x=>x.parent_category_id===id&&x.is_active!==false).length}}
 function serviceMatchesAvailability(s){return catalogAvailability==='available'?isOrderableService(s):!isOrderableService(s)}
 function setCatalogAvailability(value){catalogAvailability=value==='upcoming'?'upcoming':'available';category='all';favoritesOnly=false;serviceStatusFilter='all';$$('[data-catalog-availability]').forEach(b=>{const active=b.dataset.catalogAvailability===catalogAvailability;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});renderFilters();renderServices()}
-function navigateCategory(id,push=true){category=id||'all';favoritesOnly=false;if(push){const url=category==='all'?'/':'/category/'+encodeURIComponent(category);history.pushState({kryvonRoute:'category',id:category},'',url)}renderFilters();renderServices()}
+function navigateCategory(id,push=true){if(String(id||'').startsWith('virtual:')){const key=String(id).slice(8),p=storefrontCategoryCards().find(x=>x.key===key);category='all';favoritesOnly=false;$('#serviceSearch').value=p?.search||p?.en||'';if(push)history.pushState({kryvonRoute:'virtual-category',key},'','/?catalog='+encodeURIComponent(key));renderFilters();renderServices();return}category=id||'all';favoritesOnly=false;if(push){const url=category==='all'?'/':'/category/'+encodeURIComponent(category);history.pushState({kryvonRoute:'category',id:category},'',url)}renderFilters();renderServices()}
 function applyDeepLink(){const parts=location.pathname.split('/').filter(Boolean),params=new URLSearchParams(location.search),routeType=parts[0],routeId=parts[1],serviceId=routeType==='service'?routeId:params.get('service'),categoryId=routeType==='category'?routeId:params.get('category');if(serviceId){const item=services.find(s=>s.id===serviceId||s.slug===serviceId);if(item){showServiceDetails(item,false);$('#store')?.scrollIntoView({behavior:'smooth'});return}}if(categoryId){const item=categories.find(x=>x.id===categoryId||x.slug===categoryId);if(item){catalogAvailability='available';$$('[data-catalog-availability]').forEach(b=>{const active=b.dataset.catalogAvailability==='available';b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});navigateCategory(item.id,false);$('#store')?.scrollIntoView({behavior:'smooth'});return}}if(routeType==='service'||routeType==='category'||params.has('service')||params.has('category'))history.replaceState({},'','/');if(category!=='all'||favoritesOnly){category='all';favoritesOnly=false;renderFilters();renderServices()}}
 function renderFilters(){
  const cg=$('#categoryCards'),search=$('#serviceSearch')?.value.trim().toLowerCase()||'',parentId=category==='all'?null:category;
- let visibleCats=category==='all'?storefrontCategoryCards().map(p=>({...p.item,__labelAr:p.ar,__labelEn:p.en,__glyph:p.glyph,__key:p.key,__count:p.count})):categories.filter(x=>x.is_active!==false&&(x.parent_category_id||null)===parentId);
- visibleCats=visibleCats.filter(x=>(lang==='ar'?(x.__labelAr||x.name_ar||x.name):(x.__labelEn||x.name||x.name_ar)).toLowerCase().includes(search)).filter(x=>{const counts=x.__count||categoryCounts(x.id);return catalogAvailability==='available'?counts.orderable>0:counts.upcoming>0});
+ let visibleCats=category==='all'?storefrontCategoryCards().map(p=>({...p.item,id:p.item?.id||('virtual:'+p.key),__labelAr:p.ar,__labelEn:p.en,__glyph:p.glyph,__key:p.key,__search:p.search||'',__count:p.count})):categories.filter(x=>x.is_active!==false&&(x.parent_category_id||null)===parentId);
+ visibleCats=visibleCats.filter(x=>(lang==='ar'?(x.__labelAr||x.name_ar||x.name):(x.__labelEn||x.name||x.name_ar)).toLowerCase().includes(search)).filter(x=>{if(String(x.id).startsWith('virtual:'))return true;const counts=x.__count||categoryCounts(x.id);return catalogAvailability==='available'?counts.orderable>0:counts.upcoming>0});
  cg.innerHTML=visibleCats.map(x=>{const counts=x.__count||categoryCounts(x.id),label=catalogAvailability==='available'?(lang==='ar'?formatCount(counts.orderable)+' خدمة متاحة':counts.orderable+' available'):(lang==='ar'?formatCount(counts.upcoming)+' خدمة قريبًا':counts.upcoming+' coming soon'),ico=x.image_url?'<img src="'+esc(safeHttpUrl(x.image_url))+'" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;border-radius:10px">':(x.__glyph?storefrontIcon(x.__key,x.__glyph):categoryGlyph(x.slug,x.name_ar||x.name)),title=lang==='ar'?(x.__labelAr||x.name_ar||x.name):(x.__labelEn||x.name||x.name_ar);return '<a class="categoryCard" data-cat="'+x.id+'" href="/category/'+encodeURIComponent(x.id)+'"><span class="categoryIcon">'+ico+'</span><span><b>'+esc(title)+'</b><small>'+label+'</small></span><span class="categoryArrow" aria-hidden="true">›</span></a>'}).join('')||'<div class="empty">'+(lang==='ar'?(catalogAvailability==='available'?'لا توجد أقسام بها خدمات جاهزة للطلب حاليًا.':'لا توجد خدمات قيد التجهيز في هذا النطاق.'):'No matching categories')+'</div>';
  $$('#categoryCards [data-cat]').forEach(btn=>btn.onclick=e=>{e.preventDefault();navigateCategory(btn.dataset.cat)});
  $('#backCategories').textContent=lang==='ar'?'← العودة إلى الأقسام':'← Back to categories';$('#backCategories').onclick=()=>{let current=categories.find(x=>x.id===category);navigateCategory(current?.parent_category_id||'all')};$('#backCategories').classList.toggle('hidden',category==='all');
@@ -238,8 +229,9 @@ async function overview(){
  $('#sidebarUser').textContent=displayName;
  const memberCategories=storefrontCategoryCards();
  const categoryCards=memberCategories.map(p=>{
-  const image=p.item.image_url?'<img src="'+esc(safeHttpUrl(p.item.image_url))+'" alt="" loading="lazy">':storefrontIcon(p.key,p.glyph);
-  return '<button type="button" class="memberCategoryCard" data-member-category="'+esc(p.item.id)+'"><span class="memberCategoryIcon">'+image+'</span><b>'+esc(p.ar)+'<small>'+esc(p.en)+'</small></b></button>';
+  const image=p.item?.image_url?'<img src="'+esc(safeHttpUrl(p.item.image_url))+'" alt="" loading="lazy">':storefrontIcon(p.key,p.glyph);
+  const target=p.item?.id||('virtual:'+p.key);
+  return '<button type="button" class="memberCategoryCard" data-member-category="'+esc(target)+'"><span class="memberCategoryIcon">'+image+'</span><b>'+esc(p.ar)+'<small>'+esc(p.en)+'</small></b></button>';
  }).join('');
  const labels={pending:'قيد الانتظار',confirmed:'تم التأكيد',processing:'قيد التنفيذ',completed:'مكتمل',cancelled:'ملغي',rejected:'مرفوض'};
  const latest=orders.slice(0,3).map(o=>{
@@ -258,7 +250,7 @@ async function overview(){
  '<section class="memberLatestSection"><div class="memberSectionHeading"><h3>أحدث الطلبات</h3><button type="button" data-member-tab="orders">عرض الكل ‹</button></div><div class="memberLatestList">'+latest+'</div></section>'+
  '<section class="memberSecurityCompact"><div><b>أمان حسابك</b><small>اكتمل '+done+' من 4 متطلبات</small></div><span class="pill '+(done===4?'':'maintenance')+'">'+done+'/4</span><button type="button" id="memberSecurityJump">مراجعة الأمان</button></section>';
  $$('[data-member-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.memberTab));
- $('[data-member-category]').forEach(b=>b.onclick=()=>{document.body.classList.add('member-catalog-open');category=b.dataset.memberCategory;favoritesOnly=false;$('#serviceSearch').value='';renderFilters();renderServices();$('#store').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('[data-member-category]').forEach(b=>b.onclick=()=>{document.body.classList.add('member-catalog-open');navigateCategory(b.dataset.memberCategory);$('#store').scrollIntoView({behavior:'smooth',block:'start'})});
  $('#memberAllCategories').onclick=()=>{document.body.classList.add('member-catalog-open');$('#store').scrollIntoView({behavior:'smooth',block:'start'});category='all';renderFilters();renderServices()};
  $('#memberLedger').onclick=()=>showTab('ledger');
  $('#memberDeposit').onclick=()=>showTab('wallet');
