@@ -1373,3 +1373,51 @@ body.member-mode #dashContent{gap:14px}
  .bottomNav button{font-size:10px;padding:7px 2px}
 }
 @media(prefers-reduced-motion:reduce){.categoryCard,.btn{transition:none}}
+
+
+/* Customer workspace polish aligned with the KRYVON reference */
+body.member-mode .top{background:#fff;border-bottom:1px solid #e4ece7}
+body.member-mode .top .brand{color:#11271e}
+body.member-mode .memberWelcome{position:relative;overflow:hidden;padding:22px 22px 20px;border-radius:24px;background:linear-gradient(115deg,#087c5d 0%,#0a674e 62%,#064936 100%);border:1px solid #0a7759;box-shadow:0 14px 32px #087f6320}
+body.member-mode .memberWelcome:after{content:"K";position:absolute;inset-inline-end:22px;top:50%;transform:translateY(-50%);width:88px;height:88px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:50%;color:#fff;font:700 46px 'Space Grotesk';opacity:.2;pointer-events:none}
+body.member-mode .memberWelcome .kicker{color:#baf4d7}
+body.member-mode .memberWelcome .sub{color:#e4f6ed}
+body.member-mode .memberWelcome .welcomeName{font-size:clamp(21px,3vw,28px);color:#fff;margin:7px 0}
+body.member-mode .memberWelcome .memberTag{display:inline-flex;background:#f4c84a;color:#473400;border:0;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:800}
+body.member-mode .membershipBenefits{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+body.member-mode .membershipBenefits span{background:#ffffff18;border:1px solid #ffffff35;color:#f4fff8;border-radius:30px;padding:5px 9px;font-size:11px}
+body.member-mode .memberTopGrid{grid-template-columns:minmax(0,1.35fr) minmax(150px,.8fr)}
+body.member-mode .memberWalletCard,body.member-mode .memberDepositCard{border-radius:20px;padding:17px;background:#fff;border:1px solid #e2ebe5;box-shadow:0 7px 20px #13281b08}
+body.member-mode .memberWalletCard .systemLine b{color:#1d3428}
+body.member-mode .memberWalletValue{font:800 clamp(22px,4vw,30px) 'Space Grotesk';color:#087f63;letter-spacing:-.5px}
+body.member-mode .memberDepositCard{display:flex;flex-direction:column;justify-content:center;gap:10px}
+body.member-mode .memberDepositCard .btn{align-self:stretch}
+body.member-mode .memberOrderStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.member-mode .memberOrderStats .accountStat{background:#fff;border:1px solid #e4ebe6;border-radius:18px;text-align:center;padding:15px 10px}
+body.member-mode .memberOrderStats .accountStat b{font-size:24px;color:#087f63}
+body.member-mode .memberAlert,body.member-mode .memberSecurity{background:#fff;color:#26372e;border:1px solid #e4ebe6;border-radius:20px;padding:17px;box-shadow:0 6px 18px #14251b07}
+body.member-mode .memberAlert p{color:#718078}
+body.member-mode .memberSecurityList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+body.member-mode .memberSecurityItem{background:#f6faf7;border:1px solid #e6eee8;border-radius:12px;padding:11px;color:#3b5145}
+body.member-mode #dashContent h3,body.member-mode #dashContent h2{color:#17251d}
+body.member-mode #dashContent .panel{background:#fff;color:#17251d}
+body.member-mode #dashTabs{background:#fff;border:1px solid #e5ebe7;border-radius:20px;padding:12px;box-shadow:0 6px 18px #14251b07}
+body.member-mode #dashTabs .sideIdentity{border-bottom:1px solid #e9efeb;padding:10px 8px 14px}
+body.member-mode #dashTabs .sideIdentity b{color:#17251d}
+body.member-mode #dashTabs .sideIdentity small{color:#77857c}
+body.member-mode #dashTabs .navGroupTitle{color:#8a978f}
+body.member-mode #dashTabs button{border-radius:12px}
+body.member-mode #dashTabs button.active,body.member-mode #dashTabs button:hover{background:#e8f6ee;border-color:#cce8d6;color:#087f63}
+body.member-mode .statusBadge{border-radius:30px}
+@media(max-width:700px){
+ body.member-mode #dashboard{padding-top:14px}
+ body.member-mode #dashContent{gap:11px}
+ body.member-mode .memberWelcome{padding:18px 17px}
+ body.member-mode .memberWelcome:after{width:64px;height:64px;font-size:34px;inset-inline-end:14px}
+ body.member-mode .memberTopGrid{grid-template-columns:1fr}
+ body.member-mode .memberOrderStats{gap:7px}
+ body.member-mode .memberOrderStats .accountStat{padding:12px 5px}
+ body.member-mode .memberOrderStats .accountStat b{font-size:21px}
+ body.member-mode .memberSecurityList{grid-template-columns:1fr}
+ body.member-mode #dashContent{padding-bottom:18px}
+}
