@@ -1468,3 +1468,65 @@ body.member-mode .memberQuickNav button{min-width:0;min-height:68px;display:flex
 body.member-mode .memberQuickNav button span{font-size:22px;color:#087d49}
 body.member-mode .memberQuickNav button:active{background:#dff6e8}
 @media(max-width:700px){body.member-mode .memberQuickNav{gap:5px}body.member-mode .memberQuickNav button{min-height:62px;font-size:9px;padding:5px 1px}body.member-mode .memberQuickNav button span{font-size:20px}}
+
+
+/* KRYVON dark mode: explicit overrides for the public storefront and member workspace */
+body[data-theme="dark"]:not(.member-mode){
+  --bg:#080f0c;--panel:#111d17;--panel2:#17271e;--line:#2a4435;--white:#effaf2;--muted:#a8b9ae;
+  background:radial-gradient(ellipse at 50% -12%,#123a29 0,transparent 44%),#080f0c!important;
+  color:#effaf2!important;color-scheme:dark;
+}
+body[data-theme="dark"]:not(.member-mode) .top{background:linear-gradient(105deg,#061b14,#0b3524)!important;border-color:#28513b!important;color:#f2fff6!important}
+body[data-theme="dark"]:not(.member-mode) .brand,
+body[data-theme="dark"]:not(.member-mode) .heroSimple h1,
+body[data-theme="dark"]:not(.member-mode) .referenceHero h1,
+body[data-theme="dark"]:not(.member-mode) .section h2,
+body[data-theme="dark"]:not(.member-mode) .sectionHead h2{color:#f0fff5!important}
+body[data-theme="dark"]:not(.member-mode) .heroAudience,
+body[data-theme="dark"]:not(.member-mode) .heroSimple .lead,
+body[data-theme="dark"]:not(.member-mode) .sub,
+body[data-theme="dark"]:not(.member-mode) .section .sub{color:#afc2b5!important}
+body[data-theme="dark"]:not(.member-mode) .heroGlassConsole,
+body[data-theme="dark"]:not(.member-mode) .panel,
+body[data-theme="dark"]:not(.member-mode) .service,
+body[data-theme="dark"]:not(.member-mode) .categoryCard,
+body[data-theme="dark"]:not(.member-mode) .featuredTableWrap,
+body[data-theme="dark"]:not(.member-mode) .catalogTrust>div{
+  background:linear-gradient(145deg,#14251b,#0e1913)!important;border-color:#2c4b37!important;color:#eaf7ee!important;box-shadow:0 12px 30px #0005!important
+}
+body[data-theme="dark"]:not(.member-mode) .categoryCard b,
+body[data-theme="dark"]:not(.member-mode) #serviceGrid .service h3,
+body[data-theme="dark"]:not(.member-mode) #featuredGrid .service h3{color:#f0fff5!important}
+body[data-theme="dark"]:not(.member-mode) .categoryCard small,
+body[data-theme="dark"]:not(.member-mode) #serviceGrid .service .sub,
+body[data-theme="dark"]:not(.member-mode) #featuredGrid .service .sub{color:#a9bdb0!important}
+body[data-theme="dark"]:not(.member-mode) .storeSearch,
+body[data-theme="dark"]:not(.member-mode) .field input,
+body[data-theme="dark"]:not(.member-mode) .field textarea,
+body[data-theme="dark"]:not(.member-mode) .field select{
+  background:#0b1710!important;color:#effaf2!important;border-color:#31523d!important
+}
+body[data-theme="dark"]:not(.member-mode) .btn{background:#14251b!important;color:#eaf7ee!important;border-color:#31523d!important}
+body[data-theme="dark"]:not(.member-mode) .btn.primary{background:linear-gradient(120deg,#0d9560,#08633f)!important;color:#fff!important;border-color:#31b77c!important}
+body[data-theme="dark"]:not(.member-mode) .bottomNav{background:#0b1712f2!important;border-color:#31523d!important}
+body[data-theme="dark"]:not(.member-mode) .bottomNav button{color:#c0d3c6!important}
+body[data-theme="dark"]:not(.member-mode) .bottomNav button.active{background:#174a31!important;color:#eafff1!important}
+body[data-theme="dark"]:not(.member-mode) .footer{background:#07140d!important;color:#bdcfc2!important;border-color:#294533!important}
+body[data-theme="dark"]:not(.member-mode) .modalbox,
+body[data-theme="dark"]:not(.member-mode) .loginGateCard,
+body[data-theme="dark"]:not(.member-mode) .installCard{background:#101d15!important;color:#effaf2!important;border-color:#31523d!important}
+body.member-mode[data-member-theme="emerald"] #dashContent .panel,
+body.member-mode[data-member-theme="emerald"] #dashTabs,
+body.member-mode[data-member-theme="emerald"] #dashTabs button,
+body.member-mode[data-member-theme="emerald"] .memberQuickNav button,
+body.member-mode[data-member-theme="emerald"] .memberCategoryCard,
+body.member-mode[data-member-theme="emerald"] .accountStat,
+body.member-mode[data-member-theme="emerald"] .memberLatestOrder,
+body.member-mode[data-member-theme="emerald"] .memberSearchWrap{
+  background:linear-gradient(145deg,#102219,#09150e)!important;color:#eafff0!important;border-color:#28543a!important
+}
+body.member-mode[data-member-theme="emerald"] #dashContent h2,
+body.member-mode[data-member-theme="emerald"] #dashContent h3,
+body.member-mode[data-member-theme="emerald"] #dashTabs button{color:#eafff0!important}
+body.member-mode[data-member-theme="emerald"] #dashContent .sub,
+body.member-mode[data-member-theme="emerald"] .memberCategoryCard small{color:#afc7b7!important}
