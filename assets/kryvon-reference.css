@@ -548,3 +548,117 @@ body.member-mode[data-member-theme="frost"] .bottomNav{background:#ffffffed;bord
 body.member-mode[data-member-theme="frost"] .bottomNav button{color:#426252}
 body.member-mode[data-member-theme="frost"] .bottomNav button.active,body.member-mode[data-member-theme="frost"] .bottomNav button[aria-current="page"]{background:#d9f6e7;color:#075b35}
 @media(max-width:600px){.memberWelcome{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.memberWelcomeText{min-width:0;flex:1}.memberThemeOpen{font-size:10px;padding:8px 10px}.memberThemeChoices{gap:7px}.memberThemeChoice{padding:8px}.memberThemeHeading{align-items:flex-start;flex-direction:column}}
+
+
+/* KRYVON guest storefront — Emerald & Obsidian reference layout */
+body:not(.member-mode){--bg:#030b08;--panel:#101914;--panel2:#17221c;--line:#304239;--white:#f5fff8;--muted:#b1c2b7;background:#030907!important;color:#f5fff8!important;color-scheme:dark}
+body:not(.member-mode) main{background:radial-gradient(ellipse at 50% 5%,#073a25 0,transparent 34%),linear-gradient(180deg,#020806,#07120c 56%,#020705);padding-bottom:100px}
+body:not(.member-mode) .top{position:sticky;top:0;z-index:110;background:linear-gradient(100deg,#020b07f5,#063522f5 54%,#020b07f5)!important;border:0;border-bottom:1px solid #1d7145;box-shadow:0 8px 25px #0008}
+body:not(.member-mode) .top .nav{min-height:70px;padding-inline:14px;gap:8px}
+body:not(.member-mode) .top .brand{color:#fff;font-size:17px;font-weight:900;gap:8px}
+body:not(.member-mode) .top .brand .mark{width:43px;height:43px;flex-basis:43px}
+body:not(.member-mode) .top .actions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+body:not(.member-mode) .top .navExtras{display:flex;align-items:center;gap:7px}
+body:not(.member-mode) .top #themeToggleBtn,body:not(.member-mode) .top #favoritesJumpBtn,body:not(.member-mode) .top #langBtn,body:not(.member-mode) .top #currencyBtn,body:not(.member-mode) .top #installAppBtn{display:none!important}
+body:not(.member-mode) .top #signupBtn,body:not(.member-mode) .top #authBtn{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:8px 15px;border-radius:26px;font-size:12px;font-weight:900;white-space:nowrap}
+body:not(.member-mode) .top #signupBtn{background:linear-gradient(120deg,#20a96b,#075b37)!important;border:1px solid #6ce5a6!important;color:#fff!important;box-shadow:0 4px 16px #00a95b38}
+body:not(.member-mode) .top #authBtn{background:linear-gradient(145deg,#303a35,#141b17)!important;border:1px solid #64736a!important;color:#fff!important}
+body:not(.member-mode) .top .mobileMenuToggle{display:none!important}
+body:not(.member-mode) .memberHeaderTools{display:none!important}
+body:not(.member-mode) .referenceHero{position:relative;isolation:isolate;display:block!important;max-width:100%;width:100%;min-height:0;padding:30px 14px 25px;margin:0;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 48%,#e8fff2 0,#8be7b3 12%,#0b6741 31%,#03170f 62%,#020806 100%);border:0}
+body:not(.member-mode) .referenceHero:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(151deg,transparent 0 82px,#20ff9a0d 83px,#20ff9a0d 84px,transparent 85px 150px),radial-gradient(ellipse at 50% 65%,#9affc52a,transparent 46%);pointer-events:none}
+body:not(.member-mode) .referenceHeroCopy{position:relative;z-index:2;max-width:760px;margin:auto}
+body:not(.member-mode) .referenceEyebrow{display:none}
+body:not(.member-mode) .referenceHero h1{margin:0 auto 10px;max-width:660px;font-size:clamp(31px,7.8vw,48px)!important;line-height:1.25!important;font-weight:950;letter-spacing:-.8px;color:#050d08!important;text-shadow:0 1px 0 #ffffff66}
+body:not(.member-mode) .referenceHero h1 span{color:#087d43!important}
+body:not(.member-mode) .referenceHeroLead{max-width:600px;margin:0 auto 15px;color:#06130b!important;font-size:clamp(13px,3.5vw,18px);font-weight:900;line-height:1.75}
+body:not(.member-mode) .referenceSearch{position:relative;max-width:680px;margin:18px auto 16px}
+body:not(.member-mode) .referenceSearch input{height:54px;padding:0 48px 0 58px;border-radius:30px;background:linear-gradient(145deg,#27332d,#101914);border:1px solid #8a9d91;color:#fff;box-shadow:inset 0 1px #ffffff19,0 10px 24px #0006;text-align:center;font-size:13px}
+body:not(.member-mode) .referenceSearch input::placeholder{color:#d0d9d3}
+body:not(.member-mode) .referenceSearch span{right:auto;left:18px;top:6px;color:#62d995;font-size:31px}
+body:not(.member-mode) .referenceSearch:after{content:"AI";position:absolute;right:10px;top:10px;width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#173c2a;border:1px solid #5ce89b;color:#a9ffc9;font:900 10px Inter,Arial;box-shadow:0 0 12px #00e77c55}
+body:not(.member-mode) .referenceHeroActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:650px;margin:0 auto}
+body:not(.member-mode) .referenceHeroActions .btn{min-width:0;min-height:48px;border-radius:28px;font-size:14px;font-weight:900}
+body:not(.member-mode) .referenceHeroActions #gsmHeroLogin{display:none!important}
+body:not(.member-mode) .referenceHeroActions .btn.primary{background:linear-gradient(120deg,#16a866,#075c38)!important;border:1px solid #6ff0a8!important;color:#fff!important;box-shadow:0 8px 22px #00a45a3b}
+body:not(.member-mode) .referenceHeroActions .btn.ghost{background:linear-gradient(145deg,#1c2721,#101713)!important;border:1px solid #52645a!important;color:#a9e7c0!important}
+body:not(.member-mode) .referenceBenefits{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px auto 0;max-width:700px}
+body:not(.member-mode) .referenceBenefits article{min-height:78px;padding:8px 3px;border:1px solid #53635a;border-radius:16px;background:linear-gradient(145deg,#202a24,#101713)!important;color:#f5fff8!important;box-shadow:inset 0 1px #ffffff12,0 8px 20px #0005!important;font-size:clamp(9px,2.6vw,12px)}
+body:not(.member-mode) .referenceBenefits b{font-size:23px;color:#55d98b}
+body:not(.member-mode) .referenceHeroArt{position:absolute;z-index:0;inset:0;min-height:100%;max-height:none;opacity:.88;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,#f2fff4 0,#a4efbd 12%,#0b7146 33%,transparent 65%)}
+body:not(.member-mode) .referenceHeroLogo{display:none!important}
+body:not(.member-mode) .referenceDevice{position:absolute;top:44%;width:clamp(60px,15vw,115px);height:clamp(145px,35vw,245px);border:3px solid #81968a;border-radius:23px;background:linear-gradient(135deg,#243b32,#050d09 48%,#1a4b35);box-shadow:0 12px 34px #000b,inset 0 0 0 2px #ffffff26;opacity:.9;font-size:0;overflow:hidden}
+body:not(.member-mode) .referenceDevice:before{content:"";position:absolute;inset:8px 5px;border-radius:16px;background:radial-gradient(circle at 28% 18%,#111 0 5px,transparent 6px),radial-gradient(circle at 52% 18%,#111 0 5px,transparent 6px),linear-gradient(145deg,#286e50,#07120d 48%,#142c21);border:1px solid #ffffff2b}
+body:not(.member-mode) .referenceDevice:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#b8ffe42e 38%,transparent 52%)}
+body:not(.member-mode) .referenceDevice.left{left:1%;top:47%;transform:rotate(-15deg)}
+body:not(.member-mode) .referenceDevice.right{right:1%;top:43%;transform:rotate(15deg)}
+body:not(.member-mode) #promotions{padding:4px 0 8px;background:#030907}
+body:not(.member-mode) #promotions:empty{display:none}
+body:not(.member-mode) #store{padding:18px 0 10px;background:transparent}
+body:not(.member-mode) #store>.shell{width:min(100% - 22px,980px);max-width:980px;padding-inline:0}
+body:not(.member-mode) #store .sectionHead{display:flex;align-items:end;justify-content:space-between;margin:0 0 12px}
+body:not(.member-mode) #store .sectionHead .kicker,body:not(.member-mode) #store .sectionHead .sub{display:none!important}
+body:not(.member-mode) #store .sectionHead h2{margin:0;color:#f7fff9;font-size:25px;font-weight:950}
+body:not(.member-mode) #store .catalogTrust,body:not(.member-mode) #store .catalogAvailabilityTabs,body:not(.member-mode) #store #categoryFilters{display:none!important}
+body:not(.member-mode) #store #catalogCount{color:#65d993;font-size:11px}
+body:not(.member-mode) #categoryCards.categoryGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+body:not(.member-mode) #categoryCards .categoryCard,body:not(.member-mode) #categoryCards .categoryCard:nth-child(n){position:relative;display:flex;min-width:0;min-height:145px!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 5px!important;border:1px solid #3a4b41!important;border-radius:19px!important;background:linear-gradient(145deg,#202a24,#101713 72%)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff14,0 10px 24px #0006!important;text-align:center;text-decoration:none}
+body:not(.member-mode) #categoryCards .categoryIcon{display:grid;width:64px!important;height:64px!important;min-width:64px;flex:0 0 64px!important;place-items:center;border:1px solid #40564a;border-radius:17px!important;background:radial-gradient(circle at 30% 20%,#4a6b58,#18271e 65%)!important;color:#eafff1!important;font-size:31px!important;box-shadow:inset 0 1px #ffffff30,0 5px 14px #0006}
+body:not(.member-mode) #categoryCards .categoryIcon img{width:100%!important;height:100%!important;object-fit:contain;border-radius:inherit}
+body:not(.member-mode) #categoryCards .categoryCard>span:nth-child(2){display:grid;gap:3px;min-width:0}
+body:not(.member-mode) #categoryCards .categoryCard b{display:block;color:#f8fff9!important;font-size:clamp(9px,2.65vw,13px)!important;line-height:1.45;font-weight:900}
+body:not(.member-mode) #categoryCards .categoryCard small{display:block;color:#b7c8bd!important;font-size:9px!important;line-height:1.35}
+body:not(.member-mode) #categoryCards .categoryArrow{display:none!important}
+body:not(.member-mode) #featured{padding:16px 0 8px}
+body:not(.member-mode) #featured>.shell{width:min(100% - 22px,980px);max-width:980px;padding-inline:0}
+body:not(.member-mode) #featured .sectionHead{margin:0 0 10px}
+body:not(.member-mode) #featured .sectionHead .kicker,body:not(.member-mode) #featured .sectionHead .sub{display:none!important}
+body:not(.member-mode) #featured .sectionHead h2{font-size:24px;color:#f6fff8;font-weight:950}
+body:not(.member-mode) #featured .featuredTableWrap{border:1px solid #35463c;border-radius:19px;background:linear-gradient(145deg,#202a24,#101713);box-shadow:0 10px 25px #0006}
+body:not(.member-mode) #featured .featuredTable{color:#f5fff8}
+body:not(.member-mode) #featured .featuredTable th{background:#15251b;color:#a7e9bd}
+body:not(.member-mode) #featured .featuredTable td{border-color:#ffffff14}
+body:not(.member-mode) #ramadanPromo{padding:10px 0 24px}
+body:not(.member-mode) #ramadanPromo .ramadanBanner{position:relative;overflow:hidden;min-height:125px;border:1px solid #148b56;border-radius:22px;background:radial-gradient(ellipse at 50% 100%,#0c8550,#003a29 66%,#00170f)!important;box-shadow:inset 0 0 35px #00e67c25,0 12px 28px #0008}
+body:not(.member-mode) #ramadanPromo .ramadanCopy b{color:#f8d66b!important;text-shadow:0 2px 8px #0008}
+body:not(.member-mode) #ramadanPromo .ramadanCopy strong{color:#fff!important}
+body:not(.member-mode) .bottomNav{background:#080f0bf0!important;border:1px solid #35473d!important;box-shadow:0 10px 32px #000b!important;backdrop-filter:blur(20px)}
+body:not(.member-mode) .bottomNav button{color:#a9b8af!important}
+body:not(.member-mode) .bottomNav button span{color:#c8d9ce!important}
+body:not(.member-mode) .bottomNav button.active{background:#103e28!important;color:#66dc96!important}
+body:not(.member-mode) .bottomNav button.active span{color:#57e38d!important}
+body:not(.member-mode) .supportFloat{display:none!important}
+@media(max-width:600px){
+ body:not(.member-mode) .top .nav{min-height:64px;padding-inline:10px}
+ body:not(.member-mode) .top .brand{font-size:14px;gap:5px}
+ body:not(.member-mode) .top .brand .mark{width:37px;height:37px;flex-basis:37px}
+ body:not(.member-mode) .top #signupBtn,body:not(.member-mode) .top #authBtn{min-height:36px;padding:7px 10px;font-size:10px}
+ body:not(.member-mode) .referenceHero{padding:25px 12px 20px}
+ body:not(.member-mode) .referenceHero h1{font-size:clamp(29px,8.3vw,36px)!important}
+ body:not(.member-mode) .referenceHeroArt{opacity:.75}
+ body:not(.member-mode) .referenceDevice{top:52%;width:54px;height:140px;border-radius:17px}
+ body:not(.member-mode) .referenceDevice.left{left:-2%;top:52%}
+ body:not(.member-mode) .referenceDevice.right{right:-2%;top:49%}
+ body:not(.member-mode) .referenceSearch{margin:16px auto 14px}
+ body:not(.member-mode) .referenceSearch input{height:49px;font-size:11px}
+ body:not(.member-mode) .referenceBenefits{gap:5px;margin-top:13px}
+ body:not(.member-mode) .referenceBenefits article{min-height:68px;border-radius:14px;font-size:9px}
+ body:not(.member-mode) .referenceBenefits b{font-size:20px}
+ body:not(.member-mode) #store .sectionHead h2{font-size:21px}
+ body:not(.member-mode) #categoryCards.categoryGrid{gap:7px!important}
+ body:not(.member-mode) #categoryCards .categoryCard,body:not(.member-mode) #categoryCards .categoryCard:nth-child(n){min-height:116px!important;padding:8px 3px!important;border-radius:16px!important}
+ body:not(.member-mode) #categoryCards .categoryIcon{width:49px!important;height:49px!important;min-width:49px;flex-basis:49px!important;border-radius:14px!important;font-size:24px!important}
+ body:not(.member-mode) #categoryCards .categoryCard b{font-size:10px!important}
+ body:not(.member-mode) #categoryCards .categoryCard small{font-size:8px!important}
+ body:not(.member-mode) #featured .sectionHead h2{font-size:21px}
+ body:not(.member-mode) #ramadanPromo .ramadanBanner{min-height:112px;padding:12px}
+ body:not(.member-mode) .bottomNav{left:7px;right:7px;bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 5px;border-radius:24px}
+ body:not(.member-mode) .bottomNav button{font-size:10px}
+ body:not(.member-mode) .bottomNav button span{font-size:21px}
+}
+@media(min-width:850px){
+ body:not(.member-mode) .referenceHero{min-height:490px;padding:58px 24px 38px}
+ body:not(.member-mode) .referenceHeroArt{inset:0}
+ body:not(.member-mode) .referenceHeroCopy{padding-top:8px}
+ body:not(.member-mode) #store>.shell,body:not(.member-mode) #featured>.shell{width:min(100% - 48px,1080px)}
+}
