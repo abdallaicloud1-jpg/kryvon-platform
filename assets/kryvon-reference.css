@@ -350,3 +350,27 @@ body.member-mode .memberSecurityCompact{border-radius:18px!important;background:
 .kryvonFeatureGrid article>b{font-size:13px;color:#123a27}
 .kryvonFeatureGrid article>small{font-size:10px;color:#65786d}
 @media(max-width:850px){.kryvonFeatureGrid{gap:7px}.kryvonFeatureGrid article{min-height:82px;padding:9px;border-radius:15px;grid-template-columns:34px 1fr;column-gap:7px}.kryvonFeatureGrid article>span{width:34px;height:34px;font-size:20px}.kryvonFeatureGrid article>b{font-size:10px}.kryvonFeatureGrid article>small{font-size:8px}}
+
+.memberHeaderTools{display:none;align-items:center;gap:8px;direction:ltr}
+body.member-mode .memberHeaderTools{display:flex}
+.memberHeaderIcon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #c8f2d9;border-radius:50%;background:#fff;color:#075d37;font-size:22px;text-decoration:none;box-shadow:0 5px 14px #001d121c}
+.memberHeaderBalance{min-width:110px;padding:8px 12px;border:1px solid #c7ead4;border-radius:25px;background:linear-gradient(145deg,#fff,#f0faf4);color:#153d2b;font:800 12px Inter,Arial;text-align:center;white-space:nowrap;box-shadow:0 5px 15px #001d1218}
+body.member-mode .top .nav{gap:8px}
+body.member-mode .top .actions{display:flex;align-items:center;gap:8px}
+body.member-mode .top .mobileMenuToggle{width:36px;height:36px;min-width:36px;display:grid!important;place-items:center;padding:0;border-radius:50%;font-size:0;background:#ffffff16!important;color:#fff!important;border:1px solid #ffffff35!important}
+body.member-mode .top .mobileMenuToggle:after{content:"☰";font-size:19px}
+body.member-mode .top #authBtn{display:none!important}
+@media(max-width:850px){
+ body.member-mode .top{height:66px}
+ body.member-mode .top .nav{padding-inline:9px;gap:6px}
+ body.member-mode .top .brand{font-size:12px}
+ body.member-mode .memberHeaderTools{gap:5px}
+ body.member-mode .memberHeaderIcon{width:31px;height:31px;font-size:17px}
+ body.member-mode .memberHeaderBalance{min-width:86px;padding:7px 8px;font-size:9px}
+ body.member-mode .top .mobileMenuToggle{width:31px;height:31px;min-width:31px}
+ body.member-mode .top .mobileMenuToggle:after{font-size:17px}
+}
+@media(max-width:390px){
+ body.member-mode .top .brand{font-size:10px}
+ body.member-mode .memberHeaderBalance{min-width:78px;padding:6px 6px;font-size:8px}
+}
