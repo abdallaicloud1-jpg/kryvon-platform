@@ -1530,3 +1530,9 @@ body.member-mode[data-member-theme="emerald"] #dashContent h3,
 body.member-mode[data-member-theme="emerald"] #dashTabs button{color:#eafff0!important}
 body.member-mode[data-member-theme="emerald"] #dashContent .sub,
 body.member-mode[data-member-theme="emerald"] .memberCategoryCard small{color:#afc7b7!important}
+
+
+/* FIX: restore public storefront sections for signed-out visitors.
+   The previous global .guestOnly hide rule unintentionally blanked the entire storefront. */
+body:not(.member-mode) .guestOnly{display:block!important}
+body:not(.member-mode) .guestOnly.referenceHero{display:grid!important}
