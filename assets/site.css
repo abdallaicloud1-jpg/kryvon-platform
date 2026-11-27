@@ -626,45 +626,6 @@ body .btn.primary,body .heroConsoleButton{background:linear-gradient(110deg,#176
 }
 
 
-/* KRYVON ORANGE GLASS — stronger warm orange bubbles, dark readable type */
-:root{--kv-orange:#f28a32;--kv-orange-deep:#d96b1d;--kv-orange-light:#ffc27d;--kv-ink:#49301e;--kv-muted:#74533a;--kv-line:#efb477}
-body .memberSecurity,body .gsmQuickLink,body .gsmStatusCard,body .heroConsoleSteps>div,body .heroConsoleStats>div,
-body .stat,body .accountStat,body .memberWalletCard,body .memberDepositCard,body .orderCard,
-body .categoryCard,body #categoryCards .categoryCard,body #serviceGrid .service,body #featuredGrid .service,
-body .promoSlide,body .promoSlideCard,body .promoCategoryCard,body .walletCard,body .balanceCard,
-body .quickAction,body .floatingBubble,body .glassBubble,body .bubbleCard{
- color:var(--kv-ink)!important;border:1px solid rgba(195,104,31,.34)!important;
- background:linear-gradient(145deg,#ffd49f 0%,#ffbd78 48%,#f59a49 100%)!important;
- box-shadow:0 13px 32px rgba(172,91,29,.18),inset 0 1px rgba(255,255,255,.72)!important;
- backdrop-filter:blur(16px) saturate(125%)!important;-webkit-backdrop-filter:blur(16px) saturate(125%)!important;
-}
-body .memberSecurity{border-radius:20px!important}
-body .memberSecurity :is(h1,h2,h3,h4,b,strong,.memberSecurityHead),
-body .gsmQuickLink :is(b,strong,h1,h2,h3,h4),body .gsmStatusCard :is(b,strong,h1,h2,h3,h4),
-body .accountStat :is(b,strong),body .memberWalletCard :is(b,strong),body .memberDepositCard :is(b,strong),
-body .orderCard :is(b,strong),body .categoryCard :is(b,strong),body #categoryCards .categoryCard :is(b,strong),
-body #serviceGrid .service :is(b,strong,h3),body #featuredGrid .service :is(b,strong,h3){color:#482b16!important;font-weight:850!important}
-body .memberSecurity :is(p,small,.hint),body .gsmQuickLink :is(p,small),body .gsmStatusCard :is(p,small),
-body .accountStat small,body .memberWalletCard :is(p,small),body .memberDepositCard :is(p,small),
-body .orderCard :is(p,small),body .categoryCard small,body #serviceGrid .service :is(p,small){color:#70482a!important;opacity:1!important}
-body .memberSecurityItem{background:rgba(255,249,239,.72)!important;border:1px solid rgba(153,83,32,.22)!important;color:#56351d!important}
-body .memberSecurityItem :is(b,strong,span,small){color:#56351d!important}
-body .memberSecurity .btn,body .memberSecurity button{background:linear-gradient(110deg,#bd5718,#e87825)!important;color:#fff!important;border:1px solid #b95d20!important}
-body .securityNotice{background:linear-gradient(135deg,#ffd49f,#f6a653)!important;border:1px solid #e5a05d!important;color:#513018!important}
-body .securityNotice p{color:#704522!important}
-body .modalbox,body #serviceDetailsModal .modalbox,body .installCard,body .loginGateCard,body .telegramRequiredGate .loginGateCard{
- background:linear-gradient(150deg,#fffaf3 0%,#fff0dc 58%,#ffe0b9 100%)!important;color:#49301e!important;
- border:1px solid #efbd88!important;box-shadow:0 28px 85px rgba(113,61,25,.25),inset 0 1px #fff!important;
-}
-body .modalbox :is(h1,h2,h3,h4),body .installCard :is(h1,h2,h3,h4),body .loginGateCard :is(h1,h2,h3,h4){color:#633714!important}
-body .modalbox :is(p,small,label,.hint,.sub),body .installCard :is(p,small,label,.hint),body .loginGateCard :is(p,small,label,.hint){color:#76543a!important}
-body .modalbox input,body .modalbox textarea,body .modalbox select,body .installCard input,body .loginGateCard input{background:#fffdf9!important;color:#49301e!important;border-color:#e8c29c!important}
-body .modalbox .close,body .installClose{background:#ffead3!important;color:#75431e!important;border-color:#e9bd8e!important}
-body .detailHero,body .detailCell{background:linear-gradient(130deg,#ffe4c5,#fff6e9)!important;border-color:#edc89f!important;color:#603b1f!important}
-body .pill,body .statusBadge.isAvailable,body .publicStatus{color:#6a3b19!important;background:#fff0dc!important;border-color:#e7b47f!important}
-@media(max-width:600px){body .memberSecurity,body .gsmQuickLink,body .gsmStatusCard,body .memberWalletCard,body .memberDepositCard,body .orderCard,body .categoryCard,body #serviceGrid .service{border-radius:18px!important}}
-
-
 /* Rental tools storefront — light reference cards and green checkout */
 body.rental-tools-mode #store{background:#f4f5f6;color:#182d25;border-radius:28px}
 body.rental-tools-mode #store .sectionHead h2,body.rental-tools-mode #store .sectionHead .kicker{color:#183d30}
@@ -1291,3 +1252,219 @@ body:not(.member-mode) #orderModal .empty{
 }
 body:not(.member-mode) #serviceDetailsModal .divider,
 body:not(.member-mode) #orderModal .divider{border-color:rgba(45,106,79,.15)}
+
+
+/* KRYVON light storefront refresh — isolated branch */
+:root{--bg:#f5f6f7;--panel:#fff;--panel2:#f8faf9;--line:#e4e8e6;--cyan:#087f63;--violet:#12a27e;--white:#17211e;--muted:#68756f;--green:#087f63}
+html{background:#f5f6f7}
+body{background:#f5f6f7;color:#17211e}
+.top{background:#ffffffed;border-bottom:1px solid #e7ebe9;box-shadow:0 3px 18px #10251a08}
+.brand{color:#13221c}.mark{background:radial-gradient(circle,#d8f6e9,#fff 68%);box-shadow:0 5px 18px #087f6320}
+.mark:before{background:radial-gradient(circle at 35% 30%,#fff 0,#a4f0d0 17%,#078563 55%,#064e42 100%);box-shadow:0 0 12px #087f6360,0 0 25px #087f6325}
+.mark:after{filter:drop-shadow(0 0 4px #087f63)}
+.btn{background:#fff;color:#17211e;border-color:#e2e8e4;border-radius:28px}
+.btn.primary{background:linear-gradient(120deg,#0c9875,#08745d);color:#fff;box-shadow:0 8px 22px #087f6326}
+.btn.ghost{background:#f1f5f2;color:#26352e}
+.links a,.navlink{color:#52635a}.links a:hover,.navlink:hover{color:#087f63}
+.heroSimple{padding:52px 0 24px}
+.heroSimple h1{font-size:clamp(34px,5vw,54px);line-height:1.35;color:#111a16}
+.heroSimple h1 span{background:linear-gradient(90deg,#087f63,#19aa86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroAudience{color:#68716d;font-size:clamp(16px,2vw,21px)}
+.heroSimple .eyebrow,.eyebrow,.kicker{color:#087f63}
+.heroPositionTag{background:#e8f6ef;color:#087f63;border:1px solid #cfeadd}
+.heroSearch .storeSearch,.storeSearch{background:#fff;color:#1b2922;border:1px solid #e0e7e2;border-radius:30px;box-shadow:0 8px 22px #14291d0c}
+.heroSearch .storeSearch{height:58px;padding-inline:22px}
+.heroActionRow .btn.ghost{color:#087f63}
+.heroGlassConsole{background:radial-gradient(circle at 50% 45%,#d8f6e9,#f6fbf8 60%,#fff);border:1px solid #dcebe3;box-shadow:0 18px 50px #0b6b4b14}
+.heroTrustLine{color:#617068}
+.section{color:#17211e}
+.sectionHead h2,.section h2{color:#111a16}
+.sub{color:#6a7770}
+.panel,.service{background:#fff;color:#17211e;border:1px solid #e5eae7;box-shadow:0 7px 22px #17291d08}
+.categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.categoryCard{min-height:142px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:18px 12px;background:#fff;color:#17211e;border:1px solid #e5e9e7;border-radius:24px;box-shadow:0 5px 16px #182b2008}
+.categoryCard:hover{background:#fafffc;border-color:#b6dfca;transform:translateY(-3px)}
+.categoryIcon{width:68px;height:68px;flex-basis:68px;border-radius:18px;background:linear-gradient(145deg,#e5fff1,#e5f2eb);border:1px solid #d0ecdc;color:#087f63;font-size:30px}
+.categoryCard b{font-size:14px;color:#18231e}.categoryCard small{color:#718078;font-size:11px}
+.catalogTrust>div,.accountStat,.memberWalletCard,.memberDepositCard{background:#fff;color:#17211e;border:1px solid #e5eae7;box-shadow:0 5px 18px #15251c08}
+.catalogAvailabilityTabs button{color:#53635a;border-color:#dfe8e2}
+.catalogAvailabilityTabs button.active{background:#e7f6ee;color:#087f63;border-color:#b9e2ca}
+#serviceGrid .service,#featuredGrid .service{background:#fff!important;color:#17211e!important;border-color:#e5eae7!important;box-shadow:0 8px 22px #14251b0a}
+#serviceGrid .service:nth-child(3n+2),#featuredGrid .service:nth-child(3n+2),#serviceGrid .service:nth-child(3n),#featuredGrid .service:nth-child(3n){background:#fff!important;border-color:#e5eae7!important}
+#serviceGrid .service h3,#featuredGrid .service h3{color:#17211e}
+#serviceGrid .service .sub,#featuredGrid .service .sub{color:#69766f}
+body.member-mode{background:#f5f7f6;color:#17211e}
+body.member-mode #dashboard{padding:18px 0 100px}
+body.member-mode #dashContent{gap:14px}
+.memberWelcome{background:linear-gradient(115deg,#087f63,#0b624e 88%);border:1px solid #0a795d;color:#fff;border-radius:24px;box-shadow:0 12px 30px #087f6320}
+.memberWelcome .memberTag{background:#fff2c8;color:#765300;border:0;font-weight:800}
+.memberTopGrid{gap:12px}
+.memberWalletCard,.memberDepositCard{border-radius:20px}
+.accountHero{background:linear-gradient(115deg,#087f63,#0a624e);border:0;border-radius:24px;color:#fff}
+.accountHero .sub{color:#e0f4eb}
+.accountBalance{color:#fff}
+.accountStat{border-radius:18px}.accountStat b{color:#087f63}
+.dashboard .side button{color:#53645b}
+.dashboard .side button.active,.dashboard .side button:hover{background:#e8f6ef;border-color:#c5e7d3;color:#087f63}
+.bottomNav{background:#ffffffed;border-top:1px solid #e5eae7;box-shadow:0 -8px 24px #14251b0a;backdrop-filter:blur(18px)}
+.bottomNav button{color:#77857d;border-radius:14px;font-size:11px}
+.bottomNav button.active{color:#087f63;background:#e4f5eb}
+.supportFloat{background:linear-gradient(110deg,#0c9875,#08745d);color:#fff}
+.footer{background:#14231d;color:#c6d4cc}
+.modalbox,.loginGateCard,.installCard{background:#fff;color:#17211e;border-color:#e4eae6}
+.field input,.field textarea,.field select,.tablewrap select{background:#fff;color:#17211e;border-color:#dfe7e2}
+@media(max-width:700px){
+ .shell{padding-inline:16px}
+ .top{height:auto;min-height:66px}
+ .top .nav{gap:8px}
+ .top .actions{gap:5px}
+ .top .actions .btn{font-size:11px;padding:9px 11px}
+ .heroSimple{padding:34px 0 18px}
+ .heroSimple h1{font-size:34px;line-height:1.4}
+ .heroAudience{font-size:16px;line-height:1.8}
+ .heroSearch{margin-top:18px}
+ .heroActionRow{gap:8px;flex-wrap:wrap}
+ .heroActionRow .btn{min-width:0;flex:1}
+ .heroGlassConsole{min-height:260px;margin-top:20px}
+ .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .categoryCard{min-height:136px;border-radius:22px;padding:14px 8px}
+ .categoryIcon{width:62px;height:62px;flex-basis:62px}
+ .section#store{padding-bottom:105px}
+ .bottomNav{grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 7px calc(8px + env(safe-area-inset-bottom))}
+ .bottomNav button{font-size:10px;padding:7px 2px}
+}
+@media(prefers-reduced-motion:reduce){.categoryCard,.btn{transition:none}}
+
+
+/* Customer workspace polish aligned with the KRYVON reference */
+body.member-mode .top{background:#fff;border-bottom:1px solid #e4ece7}
+body.member-mode .top .brand{color:#11271e}
+body.member-mode .memberWelcome{position:relative;overflow:hidden;padding:22px 22px 20px;border-radius:24px;background:linear-gradient(115deg,#087c5d 0%,#0a674e 62%,#064936 100%);border:1px solid #0a7759;box-shadow:0 14px 32px #087f6320}
+body.member-mode .memberWelcome:after{content:"K";position:absolute;inset-inline-end:22px;top:50%;transform:translateY(-50%);width:88px;height:88px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:50%;color:#fff;font:700 46px 'Space Grotesk';opacity:.2;pointer-events:none}
+body.member-mode .memberWelcome .kicker{color:#baf4d7}
+body.member-mode .memberWelcome .sub{color:#e4f6ed}
+body.member-mode .memberWelcome .welcomeName{font-size:clamp(21px,3vw,28px);color:#fff;margin:7px 0}
+body.member-mode .memberWelcome .memberTag{display:inline-flex;background:#f4c84a;color:#473400;border:0;border-radius:30px;padding:6px 13px;font-size:12px;font-weight:800}
+body.member-mode .membershipBenefits{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+body.member-mode .membershipBenefits span{background:#ffffff18;border:1px solid #ffffff35;color:#f4fff8;border-radius:30px;padding:5px 9px;font-size:11px}
+body.member-mode .memberTopGrid{grid-template-columns:minmax(0,1.35fr) minmax(150px,.8fr)}
+body.member-mode .memberWalletCard,body.member-mode .memberDepositCard{border-radius:20px;padding:17px;background:#fff;border:1px solid #e2ebe5;box-shadow:0 7px 20px #13281b08}
+body.member-mode .memberWalletCard .systemLine b{color:#1d3428}
+body.member-mode .memberWalletValue{font:800 clamp(22px,4vw,30px) 'Space Grotesk';color:#087f63;letter-spacing:-.5px}
+body.member-mode .memberDepositCard{display:flex;flex-direction:column;justify-content:center;gap:10px}
+body.member-mode .memberDepositCard .btn{align-self:stretch}
+body.member-mode .memberOrderStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.member-mode .memberOrderStats .accountStat{background:#fff;border:1px solid #e4ebe6;border-radius:18px;text-align:center;padding:15px 10px}
+body.member-mode .memberOrderStats .accountStat b{font-size:24px;color:#087f63}
+body.member-mode .memberAlert,body.member-mode .memberSecurity{background:#fff;color:#26372e;border:1px solid #e4ebe6;border-radius:20px;padding:17px;box-shadow:0 6px 18px #14251b07}
+body.member-mode .memberAlert p{color:#718078}
+body.member-mode .memberSecurityList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+body.member-mode .memberSecurityItem{background:#f6faf7;border:1px solid #e6eee8;border-radius:12px;padding:11px;color:#3b5145}
+body.member-mode #dashContent h3,body.member-mode #dashContent h2{color:#17251d}
+body.member-mode #dashContent .panel{background:#fff;color:#17251d}
+body.member-mode #dashTabs{background:#fff;border:1px solid #e5ebe7;border-radius:20px;padding:12px;box-shadow:0 6px 18px #14251b07}
+body.member-mode #dashTabs .sideIdentity{border-bottom:1px solid #e9efeb;padding:10px 8px 14px}
+body.member-mode #dashTabs .sideIdentity b{color:#17251d}
+body.member-mode #dashTabs .sideIdentity small{color:#77857c}
+body.member-mode #dashTabs .navGroupTitle{color:#8a978f}
+body.member-mode #dashTabs button{border-radius:12px}
+body.member-mode #dashTabs button.active,body.member-mode #dashTabs button:hover{background:#e8f6ee;border-color:#cce8d6;color:#087f63}
+body.member-mode .statusBadge{border-radius:30px}
+@media(max-width:700px){
+ body.member-mode #dashboard{padding-top:14px}
+ body.member-mode #dashContent{gap:11px}
+ body.member-mode .memberWelcome{padding:18px 17px}
+ body.member-mode .memberWelcome:after{width:64px;height:64px;font-size:34px;inset-inline-end:14px}
+ body.member-mode .memberTopGrid{grid-template-columns:1fr}
+ body.member-mode .memberOrderStats{gap:7px}
+ body.member-mode .memberOrderStats .accountStat{padding:12px 5px}
+ body.member-mode .memberOrderStats .accountStat b{font-size:21px}
+ body.member-mode .memberSecurityList{grid-template-columns:1fr}
+ body.member-mode #dashContent{padding-bottom:18px}
+}
+
+/* KRYVON GSM reference screen redesign */
+:root{--bg:#f4f8f6;--panel:#fff;--panel2:#f7faf8;--line:#dce8e0;--cyan:#07834f;--violet:#16a36b;--white:#14231b;--muted:#697970;--green:#087f4d}
+body{background:linear-gradient(180deg,#f4faf6,#edf4f0);color:#14231b;font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+.top{background:linear-gradient(105deg,#062d25,#07523a);border:0;box-shadow:0 5px 22px #062e2518}
+.top .brand{color:#fff;letter-spacing:1px}.brandGsm{font:800 10px Inter,Arial;color:#a7f1c6;letter-spacing:1px}
+.top .actions .btn{border-radius:28px;background:#fff;color:#16412c;border-color:#d8eee1;font-weight:800}
+.top .actions .btn.primary{background:linear-gradient(120deg,#14b968,#08763f);color:#fff;border:1px solid #7ce4a6}
+.referenceHero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:30px;padding-bottom:28px;min-height:470px}
+.referenceHeroCopy{text-align:center;position:relative;z-index:2}
+.referenceEyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:#e5f8ed;color:#087c49;border:1px solid #bde8ce;font:800 10px Inter,Arial;letter-spacing:1px}
+.referenceEyebrow i{width:8px;height:8px;border-radius:50%;background:#12b96b;box-shadow:0 0 0 5px #12b96b20}
+.referenceHero h1{font-size:clamp(34px,5vw,56px);line-height:1.25;color:#111e16;font-weight:900;margin:16px 0 8px}
+.referenceHero h1 span{color:#087e43}
+.referenceHeroLead{font-size:clamp(14px,1.7vw,18px);font-weight:700;line-height:1.9;color:#3a4d41}
+.referenceSearch{position:relative;margin:18px auto 12px;max-width:650px}
+.referenceSearch input{width:100%;height:52px;border-radius:32px;padding:0 52px 0 20px;background:#fff;color:#1b2b22;border:1px solid #d8e5dd;box-shadow:0 7px 22px #1b382313}
+.referenceSearch span{position:absolute;right:18px;top:5px;color:#087b42;font-size:34px}
+.referenceHeroActions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.referenceHeroActions .btn{border-radius:30px;min-width:145px;padding:12px 18px;font-weight:800}
+.referenceHeroActions .btn.primary{background:linear-gradient(120deg,#10b95d,#006b39);color:white;box-shadow:0 7px 20px #008a4b38}
+.referenceHeroActions .btn.ghost{background:#fff;border:1px solid #d9e6de;color:#16412c}
+.referenceBenefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.referenceBenefits article{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:65px;border:1px solid #e0eae4;border-radius:17px;background:#fff;box-shadow:0 6px 18px #173c2710;padding:8px 4px;color:#17281e;font-size:11px;font-weight:800}
+.referenceBenefits b{font-size:22px;color:#07864a}
+.referenceHeroArt{position:relative;min-height:340px;display:grid;place-items:center;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at center,#0b8253 0,#06412f 42%,#03231d 78%);border:1px solid #20bd7b;box-shadow:0 20px 50px #063d2a30}
+.referenceHeroArt:before,.referenceHeroArt:after{content:"";position:absolute;inset:18px;border:1px solid #27db8a55;border-radius:50%;transform:rotate(-24deg) scaleY(.42);box-shadow:0 0 30px #00e78a24}
+.referenceHeroArt:after{transform:rotate(35deg) scaleY(.5);inset:40px}
+.referenceHeroLogo{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;color:#fff;text-shadow:0 3px 18px #001a10}
+.referenceHeroLogo strong{width:65px;height:65px;display:grid;place-items:center;border:2px solid #a4ffd0;border-radius:50%;font:800 46px 'Space Grotesk';box-shadow:0 0 22px #18ff9a}
+.referenceHeroLogo b{font:800 27px Inter,Arial;letter-spacing:1px;margin-top:10px}
+.referenceHeroLogo small{font:600 11px Inter,Arial;margin-top:3px;color:#d8f9e7}
+.referenceHeroLogo em{font:800 9px Inter,Arial;letter-spacing:2px;margin-top:18px;color:#8af4bd}
+.referenceDevice{position:absolute;z-index:2;width:76px;height:140px;border:3px solid #93c5b0;border-radius:19px;background:linear-gradient(145deg,#182c36,#050d12 60%,#23434a);box-shadow:0 10px 25px #00140d;bottom:25px;color:#a6f7c6;font:800 24px Inter;display:flex;align-items:end;justify-content:end;padding:12px}
+.referenceDevice.left{left:20px;transform:rotate(-13deg)}.referenceDevice.right{right:20px;transform:rotate(13deg)}
+.section{padding:24px 0}.section h2{color:#17251d;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:900}
+.catalogTrust,.catalogAvailabilityTabs{display:none!important}
+.categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.categoryCard,.categoryCard:nth-child(n){display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:130px;padding:10px 5px;border:1px solid #e0e9e4;border-radius:20px;background:linear-gradient(160deg,#fff,#f4f8f6);box-shadow:0 7px 17px #102e1b13;color:#14231b}
+.categoryCard:hover{transform:translateY(-3px);border-color:#74d49a;background:#fff}
+.categoryIcon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#052d1f,#078a4b 55%,#042b20);border:2px solid #6ce5a0;color:#fff;font-size:26px;box-shadow:inset 0 0 12px #8dffc244,0 4px 10px #003c252c}
+.categoryCard b{font-size:11px;line-height:1.4}.categoryCard small{font-size:9px;color:#6d7d73}
+.promoSection{padding:8px 0 18px}.promoSlide{min-height:145px;flex-basis:100%;border-radius:23px;background:linear-gradient(110deg,#032c21,#08794b 60%,#032b20);border:1px solid #31c985}.promoSlide h3,.promoSlide p{color:#fff}.promoGeneratedVisual{background:linear-gradient(130deg,#06271e,#075d3d 60%,#031c17);border-color:#43d994}
+.kryvonStoreTrust,.gsmStatusSection{display:none!important}
+.bottomNav{position:fixed;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));width:auto;max-width:900px;margin:auto;z-index:80;border:1px solid #e1e9e4;border-radius:27px;background:#ffffffed;box-shadow:0 8px 28px #15372320;backdrop-filter:blur(18px);padding:7px 9px}
+.bottomNav button{border-radius:17px;color:#26372d;font-weight:800}.bottomNav button.active{background:#dff6e8;color:#087c45}
+body.member-mode{background:linear-gradient(180deg,#f5faf7,#edf4f0);color:#15231b}
+body.member-mode .top{background:linear-gradient(105deg,#062d25,#064b37)}
+body.member-mode #dashboard{padding-top:12px;padding-bottom:110px}
+body.member-mode .dashboard{grid-template-columns:1fr;gap:10px}
+body.member-mode #dashContent{display:flex;flex-direction:column;gap:11px;background:transparent;border:0;padding:0}
+body.member-mode .memberWelcome{padding:18px 20px;min-height:115px}
+body.member-mode .memberTopGrid{grid-template-columns:1fr 1fr}
+body.member-mode .memberWalletCard,body.member-mode .memberDepositCard,body.member-mode .accountStat{background:#fff;color:#15231b;border:1px solid #e0e9e3;box-shadow:0 7px 18px #15372310}
+body.member-mode .memberWalletValue,body.member-mode .accountStat b{color:#087d49}
+body.member-mode .memberOrderStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.member-mode #dashTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;order:2;background:transparent;border:0;padding:0;box-shadow:none;overflow:auto}
+body.member-mode #dashTabs .sideIdentity,body.member-mode #dashTabs .navGroupTitle{display:none}
+body.member-mode #dashTabs .navGroup{display:contents}
+body.member-mode #dashTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:66px;padding:7px 2px;background:#fff;border:1px solid #e0e9e3;border-radius:16px;color:#17271e;font-size:10px;font-weight:800;white-space:nowrap}
+body.member-mode #dashTabs button span{font-size:21px;color:#087d49}
+body.member-mode #dashTabs button.active{background:#dff6e8;color:#076b3d;border-color:#b5e7c9}
+body.member-mode .dashboardMain{order:1}
+body.member-mode .memberSearchWrap input{background:#fff;border:1px solid #dce8e0;color:#1b2b22;border-radius:30px;padding:14px 18px;width:100%}
+body.member-mode .memberSearchWrap{background:#fff;border:1px solid #e0e9e3;border-radius:19px;padding:13px;box-shadow:0 6px 16px #1537230b}
+body.member-mode .memberAlert,body.member-mode .memberSecurity{background:#fff;color:#17251d;border:1px solid #e0e9e3}
+@media(max-width:700px){
+.referenceHero{grid-template-columns:1fr;gap:12px;padding-top:22px;padding-bottom:16px;min-height:0}.referenceHeroArt{min-height:165px;border-radius:24px;order:2}.referenceHeroCopy{order:1}
+.referenceHero h1{font-size:clamp(29px,8vw,38px);margin:11px 0 6px}.referenceHeroLead{font-size:13px;line-height:1.8}
+.referenceSearch{margin:12px auto 9px}.referenceSearch input{height:47px;font-size:12px}
+.referenceHeroActions{gap:6px}.referenceHeroActions .btn{flex:1;min-width:0;padding:10px 7px;font-size:10px}
+.referenceBenefits{gap:5px;margin-top:12px}.referenceBenefits article{min-height:61px;border-radius:14px;font-size:9px}.referenceBenefits b{font-size:19px}
+.referenceHeroLogo b{font-size:20px}.referenceHeroLogo strong{width:47px;height:47px;font-size:33px}.referenceDevice{width:52px;height:94px;bottom:12px}.referenceDevice.left{left:9px}.referenceDevice.right{right:9px}
+.top{min-height:64px;height:auto}.top .nav{gap:5px}.top .brand{font-size:13px;gap:5px;letter-spacing:0}.top .brand .mark{width:33px;height:33px;flex-basis:33px}.top .actions{gap:4px}.top .actions .btn{font-size:9px;padding:8px}.top #authBtn{font-size:9px}
+.categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.categoryCard,.categoryCard:nth-child(n){min-height:108px;padding:6px 2px;border-radius:15px;gap:4px}.categoryIcon{width:43px;height:43px;flex-basis:43px;border-radius:12px;font-size:20px}.categoryCard b{font-size:9px;line-height:1.3}.categoryCard small{font-size:8px}
+.section{padding:16px 0}.section h2{font-size:21px}.promoSlide{grid-template-columns:1fr;gap:8px;padding:14px;min-height:0}.promoGeneratedVisual{min-height:100px}
+.bottomNav{left:6px;right:6px;bottom:calc(5px + env(safe-area-inset-bottom));padding:5px}.bottomNav button{font-size:9px;padding:5px 1px}
+body.member-mode #dashboard{padding-top:6px}body.member-mode #dashTabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}body.member-mode #dashTabs button{min-height:60px;font-size:9px;padding:4px 1px}body.member-mode #dashTabs button span{font-size:19px}body.member-mode .memberWelcome{padding:15px}body.member-mode .memberTopGrid{grid-template-columns:1fr 1fr;gap:6px}body.member-mode .memberOrderStats{gap:5px}body.member-mode .memberOrderStats .accountStat{padding:10px 3px}body.member-mode .memberOrderStats .accountStat b{font-size:18px}
+}
+
+/* Dashboard quick actions matching the signed-in reference */
+body.member-mode .memberQuickNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+body.member-mode .memberQuickNav button{min-width:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #e0e9e3;border-radius:17px;background:#fff;color:#17271e;font-size:10px;font-weight:800}
+body.member-mode .memberQuickNav button span{font-size:22px;color:#087d49}
+body.member-mode .memberQuickNav button:active{background:#dff6e8}
+@media(max-width:700px){body.member-mode .memberQuickNav{gap:5px}body.member-mode .memberQuickNav button{min-height:62px;font-size:9px;padding:5px 1px}body.member-mode .memberQuickNav button span{font-size:20px}}
