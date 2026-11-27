@@ -680,75 +680,8 @@ if(p==='providers'){
  const assignedServices=new Set(providers.filter(x=>x.service_id).map(x=>x.service_id));
  e.innerHTML='<style>'+
  '.apiHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}.apiEyebrow{font-size:10px;letter-spacing:2px;color:#00d4ff;font-weight:900}.apiHead h2{margin:5px 0}.apiStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.apiStat{padding:16px;border:1px solid #2c4565;border-radius:17px;background:linear-gradient(145deg,#172a43,#0b1525);box-shadow:0 12px 32px #0003}.apiStat small{display:block;color:#91a4bd}.apiStat b{display:block;font-size:26px;margin-top:6px}.apiTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.apiTools input{max-width:420px}.apiCategory{margin:14px 0;border:1px solid #2b4565;border-radius:18px;background:linear-gradient(145deg,#14243aee,#0b1423ee);box-shadow:0 14px 36px #0003;overflow:hidden;transition:border-color .2s,transform .2s}.apiCategory[open]{border-color:#00d4ff66;box-shadow:0 18px 45px #00d4ff0c,0 16px 36px #0004}.apiCategory summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;align-items:center;gap:14px}.apiCategory summary::-webkit-details-marker{display:none}.apiCatIcon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#00d4ff24,#765bff35);border:1px solid #00d4ff35;color:#8deaff;font-size:18px}.apiCatTitle{flex:1;min-width:0}.apiCatTitle b{display:block;font-size:15px}.apiCatTitle small{display:block;color:#879ab4;font-size:11px;margin-top:4px}.apiCatMeta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.apiMini{font-size:10px;border:1px solid #405674;border-radius:30px;padding:5px 9px;color:#b8c8dc}.apiChevron{color:#00d4ff;font-size:19px;transition:transform .2s}.apiCategory[open] .apiChevron{transform:rotate(180deg)}.apiCatBody{padding:0 16px 17px;border-top:1px solid #ffffff10}.apiSub{margin:14px 0 8px;color:#9fb1c8;font-size:11px;font-weight:800}.apiServiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.apiService{min-width:0;padding:14px;border:1px solid #30445f;border-radius:15px;background:linear-gradient(145deg,#101e31,#0a1422);box-shadow:0 8px 20px #0002}.apiServiceTop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.apiServiceName{font-weight:800;font-size:13px;line-height:1.6}.apiServiceMeta{font-size:10px;color:#8396b0;margin-top:4px}.apiLinkState{font-size:10px;border-radius:30px;padding:5px 8px;white-space:nowrap;border:1px solid #53657c55;color:#a8b5c8;background:#64748b12}.apiLinkState.linked{color:#51dca8;border-color:#51dca855;background:#51dca812}.apiProviderList{display:grid;gap:7px;margin-top:12px}.apiProviderItem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid #263b55;border-radius:11px;background:#091523}.apiProviderItem .apiProviderInfo{flex:1;min-width:130px}.apiProviderItem b{display:block;font-size:11px}.apiProviderItem small{display:block;color:#8092aa;font-size:10px;overflow-wrap:anywhere;margin-top:3px}.apiProviderActions{display:flex;gap:5px;flex-wrap:wrap}.apiProviderActions .btn{padding:6px 9px;font-size:10px}.apiEmpty{padding:14px;border:1px dashed #3a506c;border-radius:12px;color:#8092aa;font-size:11px;text-align:center}.apiAdd{margin-top:11px;width:100%;border:1px dashed #00d4ff55;background:#00d4ff08;color:#83e8ff;padding:10px;border-radius:11px}.apiModal{position:fixed;inset:0;z-index:22000;background:#020712d9;backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}.apiDialog{width:min(680px,100%);max-height:92vh;overflow:auto;padding:20px;border:1px solid #365778;border-radius:20px;background:linear-gradient(145deg,#172a43,#0a1423);box-shadow:0 30px 100px #000b}.apiDialog h3{margin:0}.apiUnassigned{margin-top:20px;padding:16px;border:1px solid #354966;border-radius:16px;background:#0d1929}.apiHint{font-size:11px;color:#8da0b9;line-height:1.7}.apiCategory[hidden],.apiService[hidden]{display:none!important}@media(max-width:720px){.apiStats{grid-template-columns:repeat(2,minmax(0,1fr))}.apiServiceGrid{grid-template-columns:1fr}.apiCategory summary{padding:13px}.apiCatMeta{display:none}.apiCatBody{padding:0 11px 13px}.apiDialog{padding:15px}}'+
- '
-/* Owner workspace clarity pass — consistent light glass, strong Arabic hierarchy */
-#appView :is(.card,.panel,.stat,.notice,.settingsCard,.apiStat,.apiCategory,.apiService,
-.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard,
-.serviceEditDialog,.promoGlassDialog,.promoCategoryDialog,.categoryEditPanel,.tablewrap){
- color:#193a2b!important;
- border-color:#d7e7db!important;
- background:linear-gradient(145deg,rgba(255,255,255,.985),rgba(239,248,241,.97) 68%,rgba(255,247,235,.96))!important;
- box-shadow:0 13px 34px rgba(31,83,51,.09),inset 0 1px rgba(255,255,255,.96)!important;
-}
-#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,
-.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard) :is(h1,h2,h3,h4,b,strong){
- color:#194b34!important;font-weight:800!important;line-height:1.55;
-}
-#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,
-.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard) :is(p,small,.hint,.muted){
- color:#536d5d!important;line-height:1.85;
-}
-#appView .notice{background:linear-gradient(130deg,#fff8ee,#f4faf5)!important;border-color:#ead8bd!important;color:#77532f!important;font-size:15px!important;line-height:1.85}
-#appView .notice :is(b,strong){color:#68431f!important}
-#appView .stat b,#appView .apiStat b{color:#176b4b!important;font-weight:850!important}
-#appView .apiCategory summary,#appView .apiServiceName,#appView .apiCatTitle b{color:#194b34!important;font-weight:800!important}
-#appView .apiCategory[open],#appView .apiService:hover,#appView .ownerServiceCard:hover,#appView .ownerBubbleCard:hover{
- border-color:#e7b77f!important;box-shadow:0 17px 38px rgba(31,83,51,.13),0 0 0 1px rgba(232,137,54,.12)!important
-}
-#appView .serviceEditOverlay,#appView .promoCategoryOverlay,#appView .apiModal{
- background:rgba(28,67,44,.62)!important;backdrop-filter:blur(14px) saturate(125%)!important;
-}
-#appView .serviceEditDialog,#appView .promoGlassDialog,#appView .promoCategoryDialog{
- color:#193a2b!important;background:linear-gradient(150deg,#fff 0%,#f3f9f4 70%,#fff6e9 100%)!important;
- border:1px solid #d5e6d9!important;border-radius:24px!important;
- box-shadow:0 30px 95px rgba(20,62,37,.25),inset 0 1px #fff!important;
-}
-#appView .serviceEditDialog .toolbar,#appView .promoGlassDialog .toolbar{
- background:linear-gradient(180deg,#fff 75%,transparent)!important;
-}
-#appView .serviceEditDialog :is(h1,h2,h3,h4),#appView .promoGlassDialog :is(h1,h2,h3,h4),
-#appView .promoCategoryDialog :is(h1,h2,h3,h4){color:#194b34!important;font-weight:850!important}
-#appView .serviceEditDialog .hint,#appView .serviceEditDialog label,
-#appView .promoGlassDialog .hint,#appView .promoCategoryDialog small{color:#536d5d!important}
-#appView .serviceEditDialog input,#appView .serviceEditDialog textarea,#appView .serviceEditDialog select,
-#appView .promoGlassDialog input,#appView .promoGlassDialog textarea,#appView .promoGlassDialog select,
-#appView .promoCategoryDialog input,#appView .promoCategoryDialog select{
- color:#193a2b!important;background:#fff!important;border:1px solid #d5e4d9!important;
-}
-#appView .serviceEditDialog .notice,#appView .promoGlassDialog .notice,
-#appView .promoCategoryDialog .notice{
- display:block;color:#315b43!important;background:linear-gradient(130deg,#edf7f0,#fff5e8)!important;
- border:1px solid #dce9df!important;font-size:14px!important;
-}
-#appView .serviceEditDialog .actions{background:linear-gradient(0deg,#f8fbf8 75%,transparent)!important}
-#appView .serviceEditDialog .btn.primary,#appView .promoGlassDialog .btn.primary{
- color:#fff!important;background:linear-gradient(110deg,#176b4b,#27865e 76%,#e88936)!important;
-}
-#appView .serviceEditDialog .btn:not(.primary),#appView .promoGlassDialog .btn:not(.primary){
- color:#315a43!important;background:#fff!important;border:1px solid #d7e5da!important;
-}
-#appView .tablewrap{background:#fff!important}
-#appView table{background:#fff!important}
-#appView th{background:#edf6ef!important;color:#315b43!important}
-#appView td{color:#294c39!important;border-color:#e6eee8!important}
-#appView tr:hover td{background:#fffaf3!important}
-#appView .pill,#appView .statusBadge{font-weight:750}
-@media(max-width:600px){
- #appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.ownerServiceCard,.ownerBubbleCard){border-radius:18px!important}
- #appView .serviceEditDialog,#appView .promoGlassDialog,#appView .promoCategoryDialog{border-radius:21px!important;padding:18px!important}
-}
-
-</style>'+
+ "\n/* Owner workspace clarity pass — consistent light glass, strong Arabic hierarchy */\n#appView :is(.card,.panel,.stat,.notice,.settingsCard,.apiStat,.apiCategory,.apiService,\n.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard,\n.serviceEditDialog,.promoGlassDialog,.promoCategoryDialog,.categoryEditPanel,.tablewrap){\n color:#193a2b!important;\n border-color:#d7e7db!important;\n background:linear-gradient(145deg,rgba(255,255,255,.985),rgba(239,248,241,.97) 68%,rgba(255,247,235,.96))!important;\n box-shadow:0 13px 34px rgba(31,83,51,.09),inset 0 1px rgba(255,255,255,.96)!important;\n}\n#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,\n.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard) :is(h1,h2,h3,h4,b,strong){\n color:#194b34!important;font-weight:800!important;line-height:1.55;\n}\n#appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,\n.apiProviderItem,.ownerServiceCard,.ownerBubbleCard,.promoSlideCard,.promoCategoryCard) :is(p,small,.hint,.muted){\n color:#536d5d!important;line-height:1.85;\n}\n#appView .notice{background:linear-gradient(130deg,#fff8ee,#f4faf5)!important;border-color:#ead8bd!important;color:#77532f!important;font-size:15px!important;line-height:1.85}\n#appView .notice :is(b,strong){color:#68431f!important}\n#appView .stat b,#appView .apiStat b{color:#176b4b!important;font-weight:850!important}\n#appView .apiCategory summary,#appView .apiServiceName,#appView .apiCatTitle b{color:#194b34!important;font-weight:800!important}\n#appView .apiCategory[open],#appView .apiService:hover,#appView .ownerServiceCard:hover,#appView .ownerBubbleCard:hover{\n border-color:#e7b77f!important;box-shadow:0 17px 38px rgba(31,83,51,.13),0 0 0 1px rgba(232,137,54,.12)!important\n}\n#appView .serviceEditOverlay,#appView .promoCategoryOverlay,#appView .apiModal{\n background:rgba(28,67,44,.62)!important;backdrop-filter:blur(14px) saturate(125%)!important;\n}\n#appView .serviceEditDialog,#appView .promoGlassDialog,#appView .promoCategoryDialog{\n color:#193a2b!important;background:linear-gradient(150deg,#fff 0%,#f3f9f4 70%,#fff6e9 100%)!important;\n border:1px solid #d5e6d9!important;border-radius:24px!important;\n box-shadow:0 30px 95px rgba(20,62,37,.25),inset 0 1px #fff!important;\n}\n#appView .serviceEditDialog .toolbar,#appView .promoGlassDialog .toolbar{\n background:linear-gradient(180deg,#fff 75%,transparent)!important;\n}\n#appView .serviceEditDialog :is(h1,h2,h3,h4),#appView .promoGlassDialog :is(h1,h2,h3,h4),\n#appView .promoCategoryDialog :is(h1,h2,h3,h4){color:#194b34!important;font-weight:850!important}\n#appView .serviceEditDialog .hint,#appView .serviceEditDialog label,\n#appView .promoGlassDialog .hint,#appView .promoCategoryDialog small{color:#536d5d!important}\n#appView .serviceEditDialog input,#appView .serviceEditDialog textarea,#appView .serviceEditDialog select,\n#appView .promoGlassDialog input,#appView .promoGlassDialog textarea,#appView .promoGlassDialog select,\n#appView .promoCategoryDialog input,#appView .promoCategoryDialog select{\n color:#193a2b!important;background:#fff!important;border:1px solid #d5e4d9!important;\n}\n#appView .serviceEditDialog .notice,#appView .promoGlassDialog .notice,\n#appView .promoCategoryDialog .notice{\n display:block;color:#315b43!important;background:linear-gradient(130deg,#edf7f0,#fff5e8)!important;\n border:1px solid #dce9df!important;font-size:14px!important;\n}\n#appView .serviceEditDialog .actions{background:linear-gradient(0deg,#f8fbf8 75%,transparent)!important}\n#appView .serviceEditDialog .btn.primary,#appView .promoGlassDialog .btn.primary{\n color:#fff!important;background:linear-gradient(110deg,#176b4b,#27865e 76%,#e88936)!important;\n}\n#appView .serviceEditDialog .btn:not(.primary),#appView .promoGlassDialog .btn:not(.primary){\n color:#315a43!important;background:#fff!important;border:1px solid #d7e5da!important;\n}\n#appView .tablewrap{background:#fff!important}\n#appView table{background:#fff!important}\n#appView th{background:#edf6ef!important;color:#315b43!important}\n#appView td{color:#294c39!important;border-color:#e6eee8!important}\n#appView tr:hover td{background:#fffaf3!important}\n#appView .pill,#appView .statusBadge{font-weight:750}\n@media(max-width:600px){\n #appView :is(.card,.panel,.stat,.settingsCard,.apiStat,.apiCategory,.apiService,.apiProviderItem,.ownerServiceCard,.ownerBubbleCard){border-radius:18px!important}\n #appView .serviceEditDialog,#appView .promoGlassDialog,#appView .promoCategoryDialog{border-radius:21px!important;padding:18px!important}\n}\n\n\n"+
+ '</style>'+
  '<div class="apiHead"><div><div class="apiEyebrow">KRYVON INTEGRATION CENTER</div><h2>مركز API والمزوّدين</h2><div class="hint">كل قسم يضم خدماته، وكل خدمة لها مزوّد أو أكثر وإعداد ربط مستقل</div></div><button type="button" class="btn primary" id="apiAddProvider">＋ إضافة مزوّد جديد</button></div>'+
  '<div class="apiStats"><div class="apiStat"><small>الأقسام</small><b>'+topCategories.length+'</b></div><div class="apiStat"><small>الخدمات</small><b>'+allServices.length+'</b></div><div class="apiStat"><small>تعيينات المزوّدين</small><b>'+linkedCount+'</b></div><div class="apiStat"><small>إعدادات مفعّلة</small><b>'+enabledCount+'</b></div></div>'+
  '<div class="notice">مفاتيح API السرية لا تُحفظ في المتصفح. هذه الشاشة تدير بيانات المزوّد وتعيينه للخدمة وحالة إعداد الربط؛ تشغيل الطلبات الفعلي واختبار الاتصال يحتاج إعداد الخادم ووثائق كل مزوّد.</div>'+
