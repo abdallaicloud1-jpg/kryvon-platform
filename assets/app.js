@@ -87,8 +87,8 @@ function storefrontCategoryCards(){
   {key:'rent',re:/rent|rental|tool|box|إيجار|تأجير|أدوات/i,ar:'أدوات للإيجار',en:'Tools for Rent',glyph:'🛠️'},
   {key:'carrier',re:/iphone carrier|carrier unlock|carrier|network|شبكات|فك الشبكات/i,ar:'فك الشبكات',en:'Carrier Unlock',glyph:'🔒'},
   {key:'android',re:/android|أندرويد/i,ar:'خدمات Android',en:'Android',glyph:'🤖',search:'Android'},
-  {key:'iphone',re:/iphone \/ ipad|iphone-ipad|iphone.*ipad|آيفون|ايفون|ايباد/i,ar:'خدمات iPhone و iPad',en:'iPhone · iPad',glyph:'',search:'iPhone'},
-  {key:'xiaomi',re:/xiaomi|mi account|شاومي/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠',search:'Xiaomi'},
+  {key:'iphone',re:/KRYVON_NO_CATEGORY_MATCH/i,ar:'خدمات iPhone و iPad',en:'iPhone · iPad',glyph:'',search:'iPhone'},
+  {key:'xiaomi',re:/KRYVON_NO_CATEGORY_MATCH/i,ar:'خدمات Xiaomi',en:'Xiaomi',glyph:'🟠',search:'Xiaomi'},
   {key:'samsung',re:/samsung|سامسونج/i,ar:'خدمات Samsung',en:'Samsung',glyph:'📱',search:'Samsung'},
   {key:'huawei',re:/huawei|هواوي/i,ar:'خدمات Huawei',en:'Huawei',glyph:'🌺',search:'Huawei'},
   {key:'more',re:/more services|other services|أخرى|متنوعة|device services|خدمات الأجهزة/i,ar:'خدمات أخرى',en:'More Services',glyph:'⚙️'}
