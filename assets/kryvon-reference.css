@@ -856,3 +856,69 @@ body[data-theme="dark"]:not(.member-mode) .empty{background:#122219!important;co
 @media(min-width:1100px){.referenceSiteMain>section:not(.referenceSidebar) .shell{max-width:calc(1240px - 270px);margin-left:max(18px,calc((100vw - 1320px)/2));margin-right:calc(max(18px,calc((100vw - 1320px)/2)) + 270px)}.referenceHero{grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);min-height:370px;padding-top:24px}.referenceHeroArt{min-height:300px}.referenceUsedStrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1099px){.referenceSidebar{display:none}.referenceDesktopNav{display:none}.referenceSiteMain>section:not(.referenceSidebar) .shell{max-width:1240px;margin-inline:auto}}
 @media(max-width:650px){.referenceUsedStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.referenceUsedVisual{height:84px}.referenceUsedCard{padding:7px}.referenceUsedCard b{font-size:11px}.referenceReviews{padding:8px 0 16px}}
+
+/* Exact desktop composition from the supplied monitor reference */
+@media(min-width:1100px){
+ body{background:#f2e7c9!important;color:#28271d!important}
+ .top{height:78px!important;background:linear-gradient(100deg,#152b12 0%,#263d18 48%,#14270f 100%)!important;border-bottom:2px solid #b79a55!important;box-shadow:0 4px 14px #2d24121c!important}
+ .top .nav{max-width:100%!important;padding-inline:22px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:18px!important}
+ .top .brand{grid-column:3;grid-row:1;color:#f7edce!important;justify-self:end;font-size:19px!important;letter-spacing:1px!important}
+ .top .brand .mark{width:43px;height:43px;flex-basis:43px;border:2px solid #d4b76c!important;background:radial-gradient(circle,#1b3617,#0b1c0b)!important;box-shadow:0 0 0 3px #d3b76b44!important}
+ .top .brand .mark:before{content:"K";inset:0!important;background:none!important;box-shadow:none!important;color:#e9d18d!important;font:800 29px Georgia!important;display:grid;place-items:center}
+ .top .brand .mark:after{display:none!important}
+ .brandGsm{color:#e5d49f!important}
+ .referenceDesktopNav{grid-column:2;grid-row:1;justify-content:center;gap:clamp(10px,1.4vw,22px)!important}
+ .referenceDesktopNav a{font-size:14px!important;color:#f3e8c9!important;padding:13px 0!important;border-bottom:2px solid transparent}
+ .referenceDesktopNav a:first-child{color:#e8c975!important;border-color:#d5b466}
+ .top .actions{grid-column:1;grid-row:1;justify-self:start;display:flex!important;gap:8px!important}
+ .top .actions .navExtras{display:none!important}
+ .top #authBtn,.top #signOutBtn{display:inline-flex!important;background:#efe3bd!important;color:#26341b!important;border:1px solid #d4bf83!important;border-radius:22px!important;padding:9px 17px!important;font-weight:900!important}
+ .top .memberHeaderTools{display:flex!important;align-items:center;gap:9px!important}
+ .top .memberHeaderIcon{display:grid!important;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffffff12;border:1px solid #d2b66b;color:#f8edcf;text-decoration:none}
+ .top .memberHeaderBalance{display:inline-flex!important;background:#f4e9c9!important;color:#2d3a1e!important;border-radius:16px;padding:9px 12px;font-weight:900;font-size:12px}
+ .top .mobileMenuToggle,.top .actions>a{display:none!important}
+ .referenceSiteMain{display:grid!important;grid-template-columns:minmax(0,1fr) 270px!important;gap:18px!important;max-width:1320px!important;margin:0 auto!important;padding:18px 18px 0!important;direction:ltr}
+ .referenceSiteMain>.referenceSidebar{position:static!important;grid-column:2!important;grid-row:1/span 5!important;width:100%!important;display:grid!important;align-content:start!important;gap:10px!important;direction:rtl}
+ .referenceSiteMain>.referenceReviewSection,.referenceSiteMain>.referenceUsedSection{grid-column:1!important;direction:rtl!important;min-width:0!important}
+ .referenceSiteMain>.referenceReviewSection{grid-row:1!important}
+ .referenceSiteMain>.referenceUsedSection{grid-row:2!important}
+ .referenceSiteMain>.hero,.referenceSiteMain>.promoSection,.referenceSiteMain>#store,.referenceSiteMain>#featured,.referenceSiteMain>#ramadanPromo,.referenceSiteMain>#kryvonFeatures,.referenceSiteMain>.kryvonStoreTrust,.referenceSiteMain>#status{display:none!important}
+ .referenceSiteMain>.referenceUsedSection .shell,.referenceSiteMain>.referenceReviewSection .referenceContentShell{max-width:none!important;margin:0!important;padding:0!important}
+ .referenceSiteMain .sectionHead{margin-bottom:9px!important}
+ .referenceSiteMain .section h2,.referenceSiteMain h2{font-size:21px!important;color:#171d13!important}
+ .referenceSectionTitle{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+ .referenceSectionTitle h2{font-size:22px!important;font-weight:900;margin:0}
+ .referenceSectionTitle a{font-size:11px;color:#65623e;text-decoration:none}
+ .referenceReviewRail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;overflow:hidden}
+ .referenceReviewCard{min-height:95px;border:1px solid #d9c99e;border-radius:16px;background:linear-gradient(145deg,#fff7e4,#eee1bf);box-shadow:0 5px 12px #4b3b1c18;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:#292719}
+ .referenceReviewTop{display:flex;align-items:center;gap:7px;font-size:10px}
+ .referenceReviewAvatar{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#2b421e;color:#f5dfa3;font-weight:900}
+ .referenceStars{font-size:13px;letter-spacing:1px;color:#d7a52f}
+ .referenceReviewCard strong{font-size:12px}.referenceReviewCard small{font-size:9px;color:#777052}
+ .referenceUsedSection{padding:5px 0 8px!important}
+ .referenceUsedSection .sectionHead{align-items:center!important}
+ .referenceUsedSection .sectionHead h2{font-size:22px!important}
+ .referenceUsedSection .sectionHead .sub{display:none}
+ .referenceUsedStrip{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important}
+ .referenceUsedCard{padding:6px!important;border-radius:13px!important;background:linear-gradient(145deg,#fff8e7,#eadcb8)!important;border-color:#d7c49a!important;box-shadow:0 4px 10px #4c3b1a20!important}
+ .referenceUsedVisual{height:73px!important;border-radius:9px!important;background:linear-gradient(130deg,#d4c8a6,#f7edcf)!important;font-size:34px!important}
+ .referenceUsedCard b{font-size:10px!important;line-height:1.4}
+ .referenceUsedCard small{font-size:8px!important}
+ .referenceUsedAdd .referenceUsedVisual{background:linear-gradient(145deg,#2d491f,#152b13)!important}
+ .referenceSideCard{background:linear-gradient(145deg,#fff5dd,#e9d9b1)!important;border:1px solid #d5c18c!important;border-radius:14px!important;padding:10px!important;box-shadow:0 4px 12px #47361718!important}
+ .referenceSideHeading{margin-bottom:7px!important}
+ .referenceSideHeading b{font-size:17px!important}
+ .referenceTechnician{padding:7px!important;background:#f7edcf!important}
+ .referenceSideActions a{background:#344b20!important}
+ .referenceForumItem{padding:7px 2px!important}
+ .referenceSiteMain:after{content:"";display:block;grid-column:1;grid-row:3;height:80px;background:linear-gradient(100deg,#172d12,#30451b 55%,#15280f);border-top:5px solid #a58c4d;box-shadow:0 -5px 14px #26381822}
+ body.member-mode .referenceSiteMain>.referenceReviewSection,body.member-mode .referenceSiteMain>.referenceUsedSection{display:none!important}
+ body.member-mode .referenceSiteMain{display:block!important}
+ body.member-mode #dashboard{display:block!important}
+ .footer{background:#172d12!important;border-top:1px solid #b59b5c!important;color:#e8ddbd!important;padding:17px 0!important}
+ .footerrow{max-width:1320px!important}
+ .footerrow b{color:#f4e6c0!important}
+}
+@media(max-width:1099px){
+ .referenceReviewSection{display:none!important}
+}
