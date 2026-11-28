@@ -1,8 +1,13 @@
 {
   "rewrites": [
+    { "source": "/admin.html", "destination": "/api/admin-gate" },
+    { "source": "/private/:path*", "destination": "/api/not-found" },
     { "source": "/service/:id", "destination": "/api/service?id=:id" },
     { "source": "/category/:id", "destination": "/api/category?id=:id" }
   ],
+  "functions": {
+    "api/admin-gate.js": { "includeFiles": "private/admin-console.html" }
+  },
   "headers": [
     {
       "source": "/(.*)",
