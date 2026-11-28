@@ -922,3 +922,10 @@ body[data-theme="dark"]:not(.member-mode) .empty{background:#122219!important;co
 @media(max-width:1099px){
  .referenceReviewSection{display:none!important}
 }
+
+@media(min-width:1100px){
+ .contactPayments{display:none!important}
+ .top .memberHeaderIcon.hidden,.top .memberHeaderBalance.hidden{display:none!important}
+ .referenceStars{color:#c9a85f!important;letter-spacing:2px!important}
+ .referenceReviewCard small{color:#777052!important}
+}
