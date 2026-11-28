@@ -1,0 +1,28 @@
+/* KRYVON warm ivory + forest green visual system */
+:root{--bg:#f5ecd4;--panel:#fff8e8;--panel2:#efe3c4;--line:#d9cba8;--cyan:#c39b51;--violet:#31502b;--white:#20271c;--muted:#77735f;--green:#36572e;--red:#b84b3d;--amber:#c39b51;color-scheme:light}
+body{background:radial-gradient(ellipse at 82% -10%,#e7d7ad 0,transparent 43%),linear-gradient(180deg,#f7efd9,#f2e7cb);color:#20271c}
+.top{background:#243c20ed;border-bottom:1px solid #c6a66b;color:#fff;box-shadow:0 5px 22px #1b321b25}
+.top .brand,.top .links a,.top .navlink,.top .actions .btn.ghost{color:#f7efd9}
+.mark{background:radial-gradient(circle,#c5a15c33,transparent 70%);box-shadow:0 0 24px #c6a66b40}
+.mark:before{background:radial-gradient(circle at 35% 30%,#fff3d4,#c5a15c 45%,#36572e 82%);box-shadow:0 0 12px #d8b66f,0 0 28px #d8b66f77}
+.mark:after{background:repeating-conic-gradient(from 0deg,#e4c47e 0deg 2.5deg,transparent 2.5deg 18deg);filter:drop-shadow(0 0 5px #d8b66f)}
+.btn{border-color:#d8c9a7;background:#fff8e8;color:#24351f;box-shadow:0 3px 10px #56452510}
+.btn:hover{border-color:#b99550;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(115deg,#385a2e,#203e1d);color:#fff8e8;box-shadow:0 8px 22px #2a4a272c}
+.btn.ghost{background:#ffffff14;border-color:#ffffff30}
+.hero{padding:58px 0 46px;gap:34px}
+.heroCard,.service,.panel,.modalbox,.installCard{background:linear-gradient(145deg,#fff9eb,#efe2c1);border:1px solid #ddcda7;color:#20271c;box-shadow:0 12px 32px #65512a18}
+.heroCard{border-radius:28px}.orb{border-color:#c39b5177;box-shadow:inset 0 0 45px #c39b511c,0 0 60px #31502b18}.orb b{color:#36572e}
+.eyebrow,.kicker,.dot{color:#9b783c}.dot{background:#c39b51;box-shadow:0 0 14px #c39b51}
+h1 span{background:linear-gradient(100deg,#a17a39,#36572e);-webkit-background-clip:text;background-clip:text}
+.lead,.sub,.muted{color:#77735f}
+.service,.panel{border-color:#ded0ad;background:linear-gradient(145deg,#fff9ec,#f0e4c8);border-radius:18px}
+.service:hover{border-color:#bd9a56;box-shadow:0 12px 26px #55442120}
+input,select,textarea{background:#fffdf5;color:#273122;border-color:#d8c9a7}
+input:focus,select:focus,textarea:focus{border-color:#a88443;box-shadow:0 0 0 3px #c39b5120}
+.bottomNav{background:#f7efd9;border-top:1px solid #d8c9a7;box-shadow:0 -8px 24px #6b55251c}
+.bottomNav button{color:#526047}.bottomNav button.active{background:#2d4a27;color:#fff4d7}
+.supportFloat{background:#2d4a27;color:#fff4d7;border:1px solid #c6a66b}
+.modal{background:#17251688;backdrop-filter:blur(8px)}
+.modalbox{color:#20271c}.field label{color:#77735f}
+@media(max-width:760px){.hero{padding:38px 0 26px;grid-template-columns:1fr;gap:20px}.heroCard{min-height:230px}.shell{padding-inline:16px}.section{padding:36px 0}}
