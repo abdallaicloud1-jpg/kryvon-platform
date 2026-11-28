@@ -180,6 +180,51 @@ Deno.serve(async (req: Request) => {
       }
       await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "reset" });
       const userId = authData.user.id;
+      const { data: ownerProfile, error: ownerProfileError } = await admin.from("profiles").select("role").eq("id", userId).maybeSingle();
+      if (ownerProfileError || ownerProfile?.role !== "admin") {
+        await revokeSession(authData.access_token);
+        return json({ error: "غير مصرح بالدخول إلى مساحة المالك." }, 403);
+      }
+
+      // A trusted device is accepted only after password authentication and a server-side
+      // lookup of its hashed, revocable token. The raw token is never stored in the database.
+      const trustedDeviceToken = String(body.trusted_device_token || "");
+      if (trustedDeviceToken && trustedDeviceToken.length <= 256) {
+        const trustedHash = await sha256(trustedDeviceToken);
+        const { data: trustedDevice, error: trustedError } = await admin
+          .from("trusted_admin_devices")
+          .select("id,expires_at,revoked_at")
+          .eq("user_id", userId)
+          .eq("token_hash", trustedHash)
+          .maybeSingle();
+        if (!trustedError && trustedDevice && !trustedDevice.revoked_at &&
+            new Date(trustedDevice.expires_at).getTime() > Date.now()) {
+          const used = await admin.from("trusted_admin_devices")
+            .update({ last_used_at: nowIso() })
+            .eq("id", trustedDevice.id)
+            .eq("user_id", userId)
+            .is("revoked_at", null)
+            .gt("expires_at", nowIso())
+            .select("id")
+            .maybeSingle();
+          if (used.data) {
+            await admin.rpc("kryvon_login_throttle", { p_email_hash: emailHash, p_action: "reset" });
+            await recordActivity(userId, "auth", "trusted_device_login", "تم تسجيل دخول المالك من جهاز موثوق");
+            return json({
+              ok: true,
+              trusted_device: true,
+              session: {
+                access_token: authData.access_token,
+                refresh_token: authData.refresh_token,
+                token_type: authData.token_type,
+                expires_in: authData.expires_in,
+                expires_at: authData.expires_at,
+                user: authData.user
+              }
+            });
+          }
+        }
+      }
       await revokeSession(authData.access_token);
       const { data: link } = await admin.from("telegram_links").select("chat_id,telegram_username").eq("user_id", userId).maybeSingle();
       if (!link) return json({ error: "هذا الحساب غير مرتبط بتيليجرام بعد. إذا كان الحساب مفتوحًا على جهاز آخر، افتح أمان الحساب واربط تيليجرام أولاً." }, 409);
@@ -254,14 +299,33 @@ Deno.serve(async (req: Request) => {
         await revokeSession(authData.access_token);
         return json({ error: "بيانات الحساب لا تطابق طلب التحقق." }, 401);
       }
+      const { data: verifiedOwner, error: verifiedOwnerError } = await admin.from("profiles")
+        .select("role").eq("id", challenge.user_id).maybeSingle();
+      if (verifiedOwnerError || verifiedOwner?.role !== "admin") {
+        await revokeSession(authData.access_token);
+        return json({ error: "غير مصرح بالدخول إلى مساحة المالك." }, 403);
+      }
       const consumed = await admin.from("telegram_login_challenges").update({ consumed_at: nowIso() }).eq("pending_hash", pendingHash).is("consumed_at", null).select("pending_hash").maybeSingle();
       if (consumed.error || !consumed.data) {
         await revokeSession(authData.access_token);
         return json({ error: "كود التحقق تم استخدامه بالفعل. ابدأ تسجيل الدخول من جديد." }, 409);
       }
-      await recordActivity(challenge.user_id, "auth", "login_2fa_success", "نجح التحقق الثنائي لتسجيل الدخول");
+      let trustedDeviceToken: string | null = null;
+      if (body.trust_device === true) {
+        trustedDeviceToken = randomToken(32);
+        const trustedInsert = await admin.from("trusted_admin_devices").insert({
+          user_id: challenge.user_id,
+          token_hash: await sha256(trustedDeviceToken),
+          expires_at: new Date(Date.now() + 30 * 24 * 60 * 60_000).toISOString()
+        });
+        if (trustedInsert.error) trustedDeviceToken = null;
+      }
+      await recordActivity(challenge.user_id, "auth", "login_2fa_success", "نجح التحقق الثنائي لتسجيل الدخول", {
+        trusted_device_created: !!trustedDeviceToken
+      });
       return json({
         ok: true,
+        ...(trustedDeviceToken ? { trusted_device_token: trustedDeviceToken } : {}),
         session: {
           access_token: authData.access_token,
           refresh_token: authData.refresh_token,
