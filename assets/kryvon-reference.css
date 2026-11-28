@@ -999,3 +999,12 @@ body[data-theme="dark"]:not(.member-mode) .empty{background:#122219!important;co
  .footerrow{max-width:none!important;padding:0 28px!important}
 }
 @media(max-width:999px){.referenceSearchRow,.referenceLatestSection{display:none!important}}
+
+@media(min-width:1000px){
+ .referencePhonePhoto{height:65px!important;background:#e6dcc1!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+ .referencePhonePhoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%;border-radius:8px}
+ .referenceUsedCard>strong{font-variant-numeric:tabular-nums}
+ .referenceDemoNote{margin:5px 2px 0;color:#746b4f;font-size:8px;text-align:left}
+ .referenceReviewCard{justify-content:center}
+ .referenceReviewCard small{font-size:7px!important}
+}
