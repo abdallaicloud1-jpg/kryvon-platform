@@ -143,7 +143,7 @@ create policy used_phone_reports_insert on public.used_phone_reports for insert 
 
 grant select on public.used_phone_listings,public.used_phone_listing_images to anon,authenticated;
 grant insert,update,delete on public.used_phone_listings,public.used_phone_listing_images to authenticated;
-grant select,insert,delete on public.used_phone_favorites to authenticated;
+grant select,insert,update,delete on public.used_phone_favorites to authenticated;
 grant select,insert on public.used_phone_conversations,public.used_phone_messages to authenticated;
 grant select,insert on public.used_phone_reports to authenticated;
 grant update on public.used_phone_reports to authenticated;
