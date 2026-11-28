@@ -91,7 +91,10 @@ alter table public.used_phone_messages enable row level security;
 alter table public.used_phone_reports enable row level security;
 
 drop policy if exists used_phone_listings_read on public.used_phone_listings;
-create policy used_phone_listings_read on public.used_phone_listings for select to anon,authenticated
+drop policy if exists used_phone_listings_public_read on public.used_phone_listings;
+drop policy if exists used_phone_listings_authenticated_read on public.used_phone_listings;
+create policy used_phone_listings_public_read on public.used_phone_listings for select to anon using (status='published');
+create policy used_phone_listings_authenticated_read on public.used_phone_listings for select to authenticated
  using (status='published' or seller_id=(select auth.uid()) or (select private.is_admin()));
 drop policy if exists used_phone_listings_insert on public.used_phone_listings;
 create policy used_phone_listings_insert on public.used_phone_listings for insert to authenticated
@@ -105,7 +108,11 @@ create policy used_phone_listings_delete on public.used_phone_listings for delet
  using (seller_id=(select auth.uid()) or (select private.is_admin()));
 
 drop policy if exists used_phone_images_read on public.used_phone_listing_images;
-create policy used_phone_images_read on public.used_phone_listing_images for select to anon,authenticated
+drop policy if exists used_phone_images_public_read on public.used_phone_listing_images;
+drop policy if exists used_phone_images_authenticated_read on public.used_phone_listing_images;
+create policy used_phone_images_public_read on public.used_phone_listing_images for select to anon
+ using (exists(select 1 from public.used_phone_listings l where l.id=listing_id and l.status='published'));
+create policy used_phone_images_authenticated_read on public.used_phone_listing_images for select to authenticated
  using (exists(select 1 from public.used_phone_listings l where l.id=listing_id and (l.status='published' or l.seller_id=(select auth.uid()) or (select private.is_admin()))));
 drop policy if exists used_phone_images_insert on public.used_phone_listing_images;
 create policy used_phone_images_insert on public.used_phone_listing_images for insert to authenticated
