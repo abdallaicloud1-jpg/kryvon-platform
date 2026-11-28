@@ -24,6 +24,9 @@
   "functions": {
     "api/admin-gate.js": {
       "includeFiles": "private/admin-console.html"
+    },
+    "api/admin-marketplace.js": {
+      "includeFiles": "private/admin-marketplace.html"
     }
   },
   "headers": [
