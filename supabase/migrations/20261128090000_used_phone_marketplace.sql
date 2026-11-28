@@ -99,7 +99,7 @@ create policy used_phone_listings_insert on public.used_phone_listings for inser
 drop policy if exists used_phone_listings_update on public.used_phone_listings;
 create policy used_phone_listings_update on public.used_phone_listings for update to authenticated
  using (seller_id=(select auth.uid()) or (select private.is_admin()))
- with check (seller_id=(select auth.uid()) or (select private.is_admin()));
+ with check ((seller_id=(select auth.uid()) and status in ('draft','pending_review','paused','sold','archived')) or (select private.is_admin()));
 drop policy if exists used_phone_listings_delete on public.used_phone_listings;
 create policy used_phone_listings_delete on public.used_phone_listings for delete to authenticated
  using (seller_id=(select auth.uid()) or (select private.is_admin()));
@@ -123,7 +123,7 @@ create policy used_phone_conversations_read on public.used_phone_conversations f
  using (buyer_id=(select auth.uid()) or seller_id=(select auth.uid()) or (select private.is_admin()));
 drop policy if exists used_phone_conversations_create on public.used_phone_conversations;
 create policy used_phone_conversations_create on public.used_phone_conversations for insert to authenticated
- with check (buyer_id=(select auth.uid()) and buyer_id<>seller_id and exists(select 1 from public.used_phone_listings l where l.id=listing_id and l.seller_id=seller_id and l.status='published'));
+ with check (buyer_id=(select auth.uid()) and buyer_id<>seller_id and exists(select 1 from public.used_phone_listings l where l.id=listing_id and l.seller_id=used_phone_conversations.seller_id and l.status='published'));
 
 drop policy if exists used_phone_messages_read on public.used_phone_messages;
 create policy used_phone_messages_read on public.used_phone_messages for select to authenticated
@@ -136,6 +136,8 @@ drop policy if exists used_phone_reports_read on public.used_phone_reports;
 create policy used_phone_reports_read on public.used_phone_reports for select to authenticated
  using (reporter_id=(select auth.uid()) or (select private.is_admin()));
 drop policy if exists used_phone_reports_insert on public.used_phone_reports;
+drop policy if exists used_phone_reports_admin_update on public.used_phone_reports;
+create policy used_phone_reports_admin_update on public.used_phone_reports for update to authenticated using((select private.is_admin())) with check((select private.is_admin()));
 create policy used_phone_reports_insert on public.used_phone_reports for insert to authenticated
  with check (reporter_id=(select auth.uid()));
 
@@ -144,6 +146,7 @@ grant insert,update,delete on public.used_phone_listings,public.used_phone_listi
 grant select,insert,delete on public.used_phone_favorites to authenticated;
 grant select,insert on public.used_phone_conversations,public.used_phone_messages to authenticated;
 grant select,insert on public.used_phone_reports to authenticated;
+grant update on public.used_phone_reports to authenticated;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values('used-phone-photos','used-phone-photos',true,6291456,array['image/jpeg','image/png','image/webp'])
