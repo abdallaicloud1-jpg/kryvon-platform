@@ -98,7 +98,7 @@ create policy used_phone_listings_authenticated_read on public.used_phone_listin
  using (status='published' or seller_id=(select auth.uid()) or (select private.is_admin()));
 drop policy if exists used_phone_listings_insert on public.used_phone_listings;
 create policy used_phone_listings_insert on public.used_phone_listings for insert to authenticated
- with check (seller_id=(select auth.uid()));
+ with check (seller_id=(select auth.uid()) and status in ('draft','pending_review'));
 drop policy if exists used_phone_listings_update on public.used_phone_listings;
 create policy used_phone_listings_update on public.used_phone_listings for update to authenticated
  using (seller_id=(select auth.uid()) or (select private.is_admin()))
@@ -116,7 +116,7 @@ create policy used_phone_images_authenticated_read on public.used_phone_listing_
  using (exists(select 1 from public.used_phone_listings l where l.id=listing_id and (l.status='published' or l.seller_id=(select auth.uid()) or (select private.is_admin()))));
 drop policy if exists used_phone_images_insert on public.used_phone_listing_images;
 create policy used_phone_images_insert on public.used_phone_listing_images for insert to authenticated
- with check (owner_id=(select auth.uid()) and exists(select 1 from public.used_phone_listings l where l.id=listing_id and l.seller_id=(select auth.uid())));
+ with check (owner_id=(select auth.uid()) and storage_path like (select auth.uid())::text || '/%' and exists(select 1 from public.used_phone_listings l where l.id=listing_id and l.seller_id=(select auth.uid())));
 drop policy if exists used_phone_images_delete on public.used_phone_listing_images;
 create policy used_phone_images_delete on public.used_phone_listing_images for delete to authenticated
  using (owner_id=(select auth.uid()) or (select private.is_admin()));
@@ -159,7 +159,12 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
  values('used-phone-photos','used-phone-photos',true,6291456,array['image/jpeg','image/png','image/webp'])
  on conflict(id) do nothing;
 drop policy if exists used_phone_photo_public_read on storage.objects;
-create policy used_phone_photo_public_read on storage.objects for select to anon,authenticated using(bucket_id='used-phone-photos');
+create policy used_phone_photo_public_read on storage.objects for select to anon,authenticated
+ using(bucket_id='used-phone-photos' and (
+   exists(select 1 from public.used_phone_listing_images i join public.used_phone_listings l on l.id=i.listing_id where i.storage_path=name and l.status='published')
+   or (select auth.uid())::text=(storage.foldername(name))[1]
+   or (select private.is_admin())
+ ));
 drop policy if exists used_phone_photo_owner_insert on storage.objects;
 create policy used_phone_photo_owner_insert on storage.objects for insert to authenticated
  with check(bucket_id='used-phone-photos' and (storage.foldername(name))[1]=(select auth.uid())::text);
@@ -176,7 +181,7 @@ begin new.updated_at=now(); return new; end; $$;
 drop trigger if exists used_phone_listing_touch on public.used_phone_listings;
 create trigger used_phone_listing_touch before update on public.used_phone_listings for each row execute function public.touch_used_phone_listing();
 
-create or replace function public.touch_used_phone_conversation() returns trigger language plpgsql set search_path='' as $$
+create or replace function public.touch_used_phone_conversation() returns trigger language plpgsql security definer set search_path='' as $
 begin update public.used_phone_conversations set last_message_at=new.created_at where id=new.conversation_id; return new; end; $$;
 drop trigger if exists used_phone_message_touch on public.used_phone_messages;
 create trigger used_phone_message_touch after insert on public.used_phone_messages for each row execute function public.touch_used_phone_conversation();
